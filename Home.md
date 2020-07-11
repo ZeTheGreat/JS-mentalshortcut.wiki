@@ -6,71 +6,71 @@ Olá e bem-vindo ao meu resumo sobre os primeiros entendimentos sobre JavaScript
 
 Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 
-1. Introdução
-    1.1 Eu
-    1.2 Ponto de vista
-    1.3 Boas práticas  
-    1.4 Iniciando
-2. Variáveis
-    2.1 Introdução
-    2.2 Primitivos
-    2.3 Referência
-3. Operadores Aritiméticos
-    3.1 \+ Soma
-    3.2 \- Subtração
-    3.3 \* Multiplicação
-    3.4 / Divisão
-    3.5 % Resto
-    3.6 ** Potencialização
-    3.7 ++ Contagem positiva
-    3.8 -- Contagem negativa
-4. Operadores Atribuição
-    4.1 = Atribuição
-    4.2 += Atribuição de adição
-    4.3 -= Atribuição de subtração
-    4.4 *= Atribuição de multiplicação
-    4.5 /= Atribuição de divisão
-    4.6 %= Atribuição de resto
-    4.7 **= Atribuição de exponencial
-5. Operadores Comparação
-    5.1 == Igual
-    5.2 != Não igual
-    5.3 === Estritamente igual
-    5.4 !== Estritamente Diferente
-    5.5 > Maior
-    5.6 < menor
-    5.7 >= Maior ou igual 
-    5.8 <= Menor ou igual
-6. Operadores Lógicos
-    6.1 && AND
-    6.2 || OR
-    6.3 ! NOT
-7. Operadores Bits
-    7.1 & AND
-    7.2 | OR
-    7.3 ^ XOR
-    7.4 ~ NOT
-8. Condições
-    8.1 If e Else
-    8.2 Switch
-9. Função
-    9.1 Introdução
-    9.2 Funcionamento
-    9.3 Recursividade
-    9.4 Funções geradoras
-10. Repetição
-    10.1 For
-    10.2 While
-    10.4 break, cotinue
-11. Classe
-    11.1 Introdução
-    11.2 Estrutura
-    11.3 Funções
-12. Math
-13. Array
-14. Objetos
-15. Condição
-16. Date
+1. Introdução   
+    1.1 Eu    
+    1.2 Ponto de vista   
+    1.3 Boas práticas   
+    1.4 Iniciando   
+2. Variáveis   
+    2.1 Introdução  
+    2.2 Primitivos  
+    2.3 Referência  
+3. Operadores Aritiméticos  
+    3.1 \+ Soma  
+    3.2 \- Subtração  
+    3.3 \* Multiplicação  
+    3.4 / Divisão  
+    3.5 % Resto  
+    3.6 ** Potencialização  
+    3.7 ++ Contagem positiva  
+    3.8 -- Contagem negativa  
+4. Operadores Atribuição  
+    4.1 = Atribuição  
+    4.2 += Atribuição de adição  
+    4.3 -= Atribuição de subtração  
+    4.4 *= Atribuição de multiplicação  
+    4.5 /= Atribuição de divisão   
+    4.6 %= Atribuição de resto  
+    4.7 **= Atribuição de exponencial  
+5. Operadores Comparação  
+    5.1 == Igual  
+    5.2 != Não igual  
+    5.3 === Estritamente igual  
+    5.4 !== Estritamente Diferente  
+    5.5 > Maior  
+    5.6 < menor  
+    5.7 >= Maior ou igual   
+    5.8 <= Menor ou igual  
+6. Operadores Lógicos  
+    6.1 && AND  
+    6.2 || OR  
+    6.3 ! NOT  
+7. Operadores Bits  
+    7.1 & AND  
+    7.2 | OR  
+    7.3 ^ XOR  
+    7.4 ~ NOT  
+8. Condições  
+    8.1 If e Else  
+    8.2 Switch  
+9. Função  
+    9.1 Introdução  
+    9.2 Funcionamento  
+    9.3 Recursividade  
+    9.4 Funções geradoras  
+10. Repetição  
+    10.1 For  
+    10.2 While  
+    10.4 break, cotinue  
+11. Classe  
+    11.1 Introdução  
+    11.2 Estrutura  
+    11.3 Funções  
+12. Math  
+13. Array  
+14. Objetos  
+15. Condição  
+16. Date  
 
 ## Introdução
 
