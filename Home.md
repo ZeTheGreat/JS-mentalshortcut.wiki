@@ -7,8 +7,10 @@ Olá e bem-vindo ao meu resumo sobre os primeiros entendimentos sobre JavaScript
 Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 
 1. Introdução
-    1.1. Eu
-    1.2. Ponto de vista
+    1.1 Eu
+    1.2 Ponto de vista
+    1.3 Boas práticas  
+    1.4 Iniciando
 2. Variáveis
     2.1 Introdução
     2.2 Primitivos
@@ -56,8 +58,6 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     9.2 Funcionamento
     9.3 Recursividade
     9.4 Funções geradoras
-    9.5 Funções construtoras
-    9.6 Funções fábricas
 10. Repetição
     10.1 For
     10.2 While
@@ -86,21 +86,51 @@ Ganhar dinheiro? uma boa, mas não. Tornar-se importante para o mundo? Apenas o 
 
 Pois a tecnologia veio para facilitar a vida, não doutrinala. É de suma importancia ter um ponto de vista bem construido, então, antes de começar a ler o conteúdo te convido a descobrir o seu **PORQUE DESENVOLVER?**
 
+### Boas práticas
+
+Existem diverasas boas práticas e cada um acaba desenvolvendo as suas, porém, existe algumas que são muito básicas e eu vou citar e explicar elas para nós!
+
+##### Nome de variável tem que ter significado! 
+Muitas vezes na programação nós criamos variaveis com nome curtinho só para usar rapidinho, isso pode acelerar alguns segundos na hora de desenvolvimento... PORÉM VAI POR MIM QUERIDÃO, na hora de você fazer manutenção ou outra pessoa fazer... cara que inferno que voce vai fazer.
+
+##### camelCase
+Padrão camelCase, no mundo da programação a maioria dos códigos que eu ja vi, os programadores usam o mesmo. Que se resume a primeira letra da primera palavra minuscula, o resto maiuscula. Esse camelCase é utilizado para variáveis. Ex: camelCase kk.
+
+##### Classe com letra maiuscula
+Classes com primeira letra maiuscula, por padrão na programação nós colocamos a primeira letra de uma classe como maiuscula, para não confundir com as variáveis.
+
+##### Refatores e testar seu código
+Por ultimo refatore e teste seu código, muitas vezes até chegarmos a perfeição nossos primeiros códigos são feios, confusos e pouco perfomático, então sempre teste seus códigos e limpe muito bem eles através da refatoração.
+
+### Iniciando
+Imagine as nescessidades para uma execução de alguma atividade, no mundo real: 
+Pessoas, ferramentas, processos, decisões, ambiente, nomes,  etc...
+Na programação é parecido, existe:
+Thread, objetos, funções, condições, linguagens, variáveis,  etc...
+
+Essas nescessidades vão subindo sua complexibilidade, até um nivel ridiculamente alto, com isso vamos começar olhando de baixo. Esse inicio da programação pode ser feito em vários ambientes, porém, aqui nesta apostila de shortcuts nós usaremos o ambiente do JavaScript.
+
+Bom no nivel mais básico da programação em minha opnião as variaveis vamos começar este aprendizado.
+
 ## Variáveis 
 
 ### Introdução
-Imagine a execução de alguma atividade, no mundo real: 
-Pessoas, ferramentas, processos, decisões, ambiente, nomes etc...
-Na programação é parecido, existe:
-Thread, objetos, funções, condições, linguagens, variáveis etc...
 
-Tendo esse ponto de vista vamos começar pelo nível mais básico da progração, que são as váriaveis.
+Estas variáveis são nomes para valores, parecido com oque acontece nas nossas cabeça, por exemplo, quando eu vejo um objeto com formato parecido com um cilindro, de plástico que é oco e tem uma tampa, eu penso garrafa, ou seja ao valor cilindro de plastico eu tenho nome garrafa.
 
-Estas Variáveis são caixas de referencia aonde colocamos, identações, palavras, letras, listas, numeros etc...
+Na programação nós criamos variáveis como numeroDaConta e colocamos o valor 10.
+
+~~~javascript
+numeroDaConta = 10
+~~~
+
+E por padrão no javascript existe dois tipos de variáveis, as que são diretamente ligadas ao seu valor ou primitivas, e as que são ligados a referência do valor ou referência.
+
+O javascript é uma linguagem de tipagem dinâmica, ou seja, ao criar uma variável ela já vai entender qual tipo, seja ela qual for. Agora iremos mergulhar sobre os subtipos desses dois tipos de variável!
 
 Obs:**Não iremos nos apronfundar exatamente um por um, caso exista a importancia de se saber mais sobre o tipo de variável iremos explicar depois!**
 
-Então essas caixas tem valores que podem ser do tipo primitivo ou por referencia, agora iremos explicar cada tipo.
+O primeiro são os primitivos:
 
 ### Primitivos
 Variaveis de tipo primitivo são divididas em 6, sendo elas: 
@@ -113,29 +143,40 @@ Variaveis de tipo primitivo são divididas em 6, sendo elas:
 
 Os tipos primitivos quando são criados e referenciados por variáveis, são diretamente ligados sendo variável = valor.
 
-Boolean não se resume apenas a true e false, pois existe alguns valores que além de seu própios significados ainda tem outro valor de "verdadeiro" ou "falso", exemplo:
-    NaN - False
-    0 - False
-    "", '', `` - False
-    null/ undefined - False
-    resto - True
+**OBS**:Boolean não se resume apenas a true e false em javascript, pois existe alguns valores que além de seu própios significados ainda tem outro valor de "verdadeiro" ou "falso". O motivo disso é pelo fato de que obter esses valores na maioria das vezes quer dizer que algo deu "errado" kkkk. Bom vamos aos valores:
+* NaN - False
+* 0 - False
+* "", '', `` - False
+* null / undefined - False
+* resto - True
     
+
 ### Referência
-Variaveis de tipo de referência são do tipo Object sendo elas:
-* Objetos Ex: {nome:"Luiz", idade:19}. Formato de dado tendo valores própios, funções e muito mais;
-* Funções Ex: () =>{console.log(´Ola!´)}. Como se fosse um passo a passo para realizar alguma coisa;
+Variaveis de tipo de referência são as variáveis que não são ligadas diretamente ao valor.
+
+* Objetos Ex: {nome:"Luiz", idade:19}. Formato de dado que contem valores própios, funções e muito mais;
+* Funções Ex: () =>{console.log(´Ola!´)}. Como se fosse um passo a passo  para realizar alguma coisa;
 * Arrays Ex: [1,2,3], [1,"a",2]. Listas de variáveis primitivas ou de referência;
-* Regex Ex: /Olá/. Serve para pesquisar de forma mais rápida dentro de strings;
+* Regex Ex: /Olá/. Serve para pesquisar de forma mais rápida dentro de strings será explicada depois, isso aki é mt grande;
 * etc.
 
-Esse tipo tem por sua vez uma ligação por "caminho", ou seja eu posso criar várias variaveis para o valor sendo variável = referência = valor. Isso implicaria que ao por exemplo tentar copiar uma variável do tipo referência, eu não copiaria o valor e sim a referência.
+Esse tipo tem por sua vez uma ligação por "caminho", ou seja eu posso criar várias variaveis para um único valor sendo variável = referência = valor. Isso implicaria que ao, por exemplo, tentar copiar uma variável do tipo referência, eu não copiaria o valor e sim a referência.
 Ex:
 ~~~javascript
-    var variavel1 = [1,2,3]
-    var variavel2 = variavel1
-    variavel1 = [1,2]
+    var variavel1 = [1,2,3] // variavel aponta para o valor [1,2,3] na memória
+    var variavel2 = variavel1 // pego o apontamento da memória para o valor [1,2,3]
+    variavel1 = [1,2] // troco o valor para [1,2]
 ~~~
-O resultado da variavel2 será [1,2], pois oque foi copiado não foi o valor [1,2,3] e sim a referência ao valor [1,2,3]. 
+O resultado da variavel2 será [1,2], pois oque foi copiado não foi o valor [1,2,3] e sim a referência ao valor [1,2,3], no caso essa referencia é algum ID maluco para saber em que espaço da memória está a variável. 
+
+
+Só reforçando a diferença, pois muitas pessoas se perdem nesse momento de diferenciar os tipos de variáveis, os tipos primitivos são valores diretamente atrelados a primitivo:
+variavel = valor
+idade = 21
+
+Já os valores por referencia eles tem um vinculo pela alocação do valor na memória ex:
+variavel = referência = valor
+lista   =   89438     = [1,2,3]
 
 ### Criando Variáveis
 
@@ -143,7 +184,7 @@ Agora que entendemos os tipos de variaves que podemos criar, vamo aprender como 
 Parar criar as nossas variáveis é muito simples, temos quatro escolhas:
 * var Ex: var num = 2. É antiga e hoje em dia não é recomendada, seu contexto é de função;
 * let Ex: let num = 2. É a recomendada hoje em dia, seu contexto é de escopo;
-* const Ex: const num = 2. É para quando você quer que um valor seja fixo, seu contexto é de função;
+* const Ex: const num = 2. É para quando você quer que um valor seja fixo, seu contexto é de escopo;
 * global Ex: num = 2. É quando você quer que uma váriavel esteja disponível em todo o código.
 
 Para entender melhor a diferença entre var, let, global temos que entender oque é espoco. Escopo é uma área {dentro de chaves}, ou seja qualquer váriavel criada com **let** só vai ser acessivel dentro deste escopo de chaves. Por outro lado o **var** terá sua área de atuação dentro de uma função, ou seja a váriavel fica acessivel dentro de todos os escopos de uma função. Outro ponto é sempre que você criar uma váriavel e ela não for variar, CRIE COM CONST. Ps: Questão de boas práticas.
@@ -157,7 +198,7 @@ function func() {
         let numero4 = 4
         flag = false
     }
-    console.log(numero, numero2, numero3, numero4)
+    console.log(numero2, numero3, numero4)
     
 }
 ~~~
@@ -176,7 +217,7 @@ Os aritiméticos são operadores para executar contas mátematicas.
 * ++ Mais um. Ex: 1++ = 2. Serve para contar de um em um, apenas para números;
 * -- Menos um. Ex: 1-- = 0. Serve para de menos um em menos, apenas para números.
 
-Se pode "somar" string através da concatenação, caso tente usar os operadores aritiméticos errado você tera como retorno NaN, ou seja Not a Number.
+Se pode "somar" string através da concatenação, caso tente usar os operadores aritiméticos errado você tera como retorno NaN "aquele valor que é falso", ou seja Not a Number.
 Também há a possibilidade de concatenar Arrays ou listas, porém, o resultado sera em texto ou String.
 
 **OBS: Caso você tente somar dois dicionarios não tera o resultado que você espera. hahaha**
@@ -203,6 +244,12 @@ Ex:
     var2 =+10 // resultado> var1 = 10, var2 = 10
 ~~~~
  **OBS: Também funciona para o ++ e --**
+ ~~~javascript
+ x = 0
+ y = x++ // y será igual a zero
+ x = 0
+ y = ++x // y será igual a 1
+ ~~~
 Também existem os de atribuição bit-a-bit porém eles não seram abordados aqui, porque, eu não conheço eles! kkk
 
 ### Operadores de comparação
@@ -393,30 +440,7 @@ console.log(gen.next().value); // 2
 console.log(gen.next().value); // 3
 ~~~
 
-#### Funções construtoras
-Este tipo de função nescessita da palavra new antes, se não irá se referenciar a window, um objeto global do js.
-
-~~~javascript
-function Pessoa(nome){
-    this.nome = nome
-}
-const pessoa = new Pessoa("cleber")
- pessoa.__proto__.falar = function (){console.log(`Prazer! ${this.nome}`)}
-~~~
-
-#### Funções fábricas
-Este tipo de função não nescessita escrever new antes da função pois ela já volta um objeto.
-
-~~~javascript
-function Pessoa(nome){
-    return {nome: nome, 
-        falar: function(){
-            return "oi" + this.nome
-        }
-    }
-}
-const pessoa = Pessoa("cleber")
-~~~
+Existe mais dois tipos de funções as **contrutoras** e as **fábricas**, porém iremos abodalas na parte de 11.Classe  
 
 ### Repetição
 Na programação existe um meio de fazer loopings sem ser por funções recursivas e agora iremso abordalas
@@ -498,7 +522,175 @@ while(true){
 ~~~
 
 ### Classes
-Classes são formatos de dados criados afim de facilitar a programação, através da criaçao de objeto. Dentro do javascript não existe classe de verdade, essas classes são apenas abstrações.
+Classes são moldes para dados afim de facilitar a criação de objetos. Dentro do javascript **não existe classe**, essas classes são apenas abstrações.
 
 ##### Introdução
-As classes são como moldes, para criarmos multiplos objetos com o formato que desejamos. Abordamos algumas funções que podem criar  objetos para nós funções construtoras e fábricas. Agora iremos mergulhar numa nova forma de criar um objeto, e iremos detalhar sobre oque são objetos!
+
+Antes de irmos ao código temos que entender oque são objetos, objetos são como caixas, essas caixas são armazenamentos de propriedades, e objetos de uma mesma "classe" terão propriedades iguais, porém provavelmente valores diferentes. Uma observação, leia fluido essa parte de introdução iremos exemplificar melhora na hora de mostrar como se cria os objetos.
+
+~~~
+//   prop   valor    prop  valor
+    {nome: 'Rubens', idade: 19}
+    {nome: 'Giovana', idade: 21}
+~~~
+
+Por exemplo imagina uma caixa que tem dois atributos dentro dela: Nome e idade. Esta caixa é um objeto, podem existir muitas caixas, cada caixa tem um tipo de nome e idade ou não. Para que nós na programacão não tenhamos que ficar criando na mão toda vez que queremos usar algo com atributos de nome e idade, criamos uma classe que funciona como um molde para criar caixas que suportem tais propriedades.
+
+Essas propriedades na programação em javascript são chamadas de property do objeto, também existe a possibilidade de erdar caracteristicas de uma classe através da herança permitindo até ter polimorfismo.
+
+Essas propertys podem ser qualquer um dos valores primitivos ou por referencias que nós vimos anteriormente.
+
+Dentro dos objetos também existe duas formas para se mexer com as propriedades da mesma, a primeira é o get o qual permite você a entregar a propriedade da forma que você quiser, e a outra é o set, que permite você fazer uma função antes de alterar o valor da propriedade.
+
+Quando queremos definir melhor uma propriedade do objeto temos que usar uma função do JS, essa função está presente em uma classe de escopo global criada automáticamente pelo próprio JS. O nome dessa classe é Object e iremos utilizar um metodo dela chamada defineProperty ou quando é mais de um defineProperties. ela permite a nós configurarmos como a propriedade vai se comportar.
+
+Mais um fator dentro do JS, é que dentro dos objetos nós podemos usar o componente this, this é uma palavra reservada do JS para utilizar o dono do escopo dentro dele mesmo. Por exemplo, quando criamos uma classe nós estamos criando um padrão para objetos, quando estou dentro dessa classe, eu posso invocar o objeto dentro das funções com this.
+
+~~~javascript
+function Pessoa(nome, idade){
+    this.nome = nome
+    this.idade = idade
+}
+
+~~~
+
+Neste exemplo estamos criando um objeto pessoa utilizando através de uma função construtora, e nela eu pego o objeto através do this, pois this se refere ao objeto sendo criado pelo molde.
+
+Para finalizarmos essa parte introdutoria vou falar sobre o new, que também é uma palavra reservada do JS para criar um objeto vazio, alguns metodos usam o new para criar objetos pois eles apenas alteram o objeto não os cria.
+
+Agora que expliquei o básico sobre objetos vamos entender como se criar classes. Como dito antes, classe em JS não existe, porém, existe algumas formas de trabalhar de forma semelhante a linguagem do formato POO (Progamação orientada a Objetos). E esta forma de se trabalhar se divide em três.
+
+#### Funções construtoras
+Este tipo de função nescessita da palavra new antes, se não irá se referenciar a window, o objeto global do js.
+
+~~~javascript
+function Pessoa(nome, peso, altura){
+    // Variáveis privadas
+    const chamar_id = function(){
+        return 1 // imagina isso aqui faz um request a um servidor
+    };
+    const ID = chamar_id()
+    let alturaPrivada = altura
+    
+    // Variáveis públicas
+    this.peso = peso
+    this.falar = function(){
+        return `${this.nome} está falando.`
+    }
+    Object.defineProperties(this,{
+        nome:{
+        enumerable: true, // mostra o valor dentoro do objeto
+        value: nome, // seta o valor da propriedade
+        writable: true, // permite ou não a alteração do valor da propriedade
+        configurable: true // permite ou não a alteração sobre a propriedade 
+        },
+        altura:{
+            enumerable: true,
+            set: function(altura){
+                if(typeof(altura) == "string"){
+                    throw new TypeError("BadValue")
+                }
+                alturaPrivada = altura
+            },
+            get :function(){return alturaPrivada},
+            configurable: true 
+        }
+    })
+    Object.defineProperty(this, 'imc',{
+        enumerable: true,
+        configurable: true,
+        get: function(){
+            return this.peso / this.altura     
+        }
+    })
+}
+// Criação através do new
+const p1 = new Pessoa("Caio")
+const p1 = new Pessoa("Pedro")
+const pessoa = new Pessoa("cleber")
+~~~
+
+A função construtora ela é forma mais perfomática de se criar um objeto, pois ela é exatamentamente oque o java script faria para criar uma "classe". Neste exemplo estamos criando uma função que retorna para nós um objeto do tipo Pessoa.
+
+Agora vamos comentar sobre as peculiaridades, nas funções construtoras podemos criar variáveis e funções privadas, basta não colocar o this.propriedade. Podemos criar propriedades também mais definidas através da função defineProperties ou defineProperties da classe Object. Nela existe settings como enumerable, value, writable, configurable, get, set e não sei se tem mais! Honestidade é uma virtude.
+
+Quando se usa set e get não há nescessidade de usar value e writable.
+
+Uma dica é não usar o set na mesma variável do set. Isto não deve ser feito, pois você entrará num ciclo sem fim, pois, imagina você fará uma alteração em um valor do objeto e no final deste set você ira atribuir o valor no this, oque irá chamar o set novamente, então muito cuidado.
+
+#### Funções fábricas
+Este tipo de função não nescessita escrever new antes da função pois ela já volta um objeto.
+
+~~~javascript
+// Factory function (Função fábrica)
+// Constructor function (Função construtora)
+function criaPessoa(nome, sobrenome, a, p) {
+  return {
+    nome,
+    sobrenome,
+
+    // Getter
+    get nomeCompleto() {
+      return `${this.nome} ${this.sobrenome}`;
+    },
+
+    // Setter
+    set nomeCompleto(valor) {
+      valor = valor.split(' ');
+      this.nome = valor.shift();
+      this.sobrenome = valor.join(' ');
+    },
+
+    fala(assunto = 'falando sobre NADA') {
+      return `${this.nome} está ${assunto}.`;
+    },
+
+    altura: a,
+    peso: p,
+
+    // Getter
+    get imc() {
+      const indice = this.peso / (this.altura ** 2);
+      return indice.toFixed(2);
+    }
+  };
+}
+const p1 = criaPessoa('Luiz', 'Otávio', 1.8, 80);
+const p2 = criaPessoa('João', 'Otávio', 1.90, 57);
+const p3 = criaPessoa('Junior', 'Otávio', 1.5, 110)
+~~~
+
+
+Então agora, na nova forma de se escrever classe vamos criar uma
+
+~~~javascript
+
+class Pessoa(){
+    constructor(nome, idade){
+        this.nome = nome
+        this.idade = idade
+    }
+    falar(){
+        console.log(`Meu nome é ${nome} e eu tenho ${idade} anos`)
+    }
+}
+
+~~~
+
+É uma forma muito mais facil de se criar objetos, porém algumas vezes não é muito perfomática.
+
+Agora vamos entrar um pouco mais a fundo sobre como realmente funciona essas coisas de classe e objeto dentro do javascript.
+
+Como eu disse antes dentro do javascript não existem classes em sí, são apenas funções construtoras "antes abordadas", que por sua vez são apenas funções que devolvem um objeto no formato que você especificar.
+
+Quando você programa direto criando as funções construtoras, acaba-se economizando memória e CPU, além de abrir a possibilidade váriaveis e metodos privados. Porém o problema é que caso exista uma grande quantidade desses objetos essa economia será perdida, pois irá criar uma objeto inteiro diferente a cada vez que um objeto será instanciado. "Oque não acontece no class"
+
+E no caso da função das funções fábricas nós podemos criar objetos sem o uso do new, apenas, retornando um objeto puro, também são bem simples no código e restrigem o uso do this, que para alguns lugares é extremamente importante.
+
+No final você acabará tendo uma preferida, porém, é importante ter noção dos 3 meios, para sempre poder escolher.
+
+
+
+
+ 
+
