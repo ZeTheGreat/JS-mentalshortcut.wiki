@@ -645,12 +645,18 @@ Quando se usa set e get não há nescessidade de usar value e writable.
 
 Uma dica é não usar o set na mesma variável que se aplica. Isto não deve ser feito, pois você entrará num ciclo sem fim, pois, imagina você fará uma alteração em um valor do objeto e no final deste set você ira atribuir o valor no this, oque irá chamar o set novamente, então muito cuidado.
 
+**OBS:** Não é nescessario depois de se criar o get de usar () para chamar o valor da variavel.
+
+~~~javascript
+//apesar de altura ser uma função get ela nao precisa de () isso se aplica também as próximas!
+const p1 = new Pessoa("Pedro").altura
+~~~
+
 #### Funções fábricas
 Este tipo de função não nescessita escrever new antes da função pois ela já volta um objeto.
 
 ~~~javascript
 // Factory function (Função fábrica)
-// Constructor function (Função construtora)
 function criaPessoa(nome, sobrenome, a, p) {
   return {
     nome,
@@ -687,15 +693,38 @@ const p2 = criaPessoa('João', 'Otávio', 1.90, 57);
 const p3 = criaPessoa('Junior', 'Otávio', 1.5, 110)
 ~~~
 
+As coisas já ensinadas ali em cima se repetem aki só valte ressaltar duas coisas:
 
-Então agora, na nova forma de se escrever classe vamos criar uma
+-Não precisa de new para criar o objeto
+
+-Nesta nova forma podemos isolar valores e funções de dentro dos objetos utilizando eles dentro da função porém fora do retrun. 
+
+É uma forma diferente de se criar objetos, no final vai de gosto de cada um, eu mesmo por exemplo não gosto muito das factorys.
+
+### Classe
+
+Agora neste último exemplo, temos um simulador de Classe, ela tenta imitar o formato de classes de outras linguagens, afim de facilitar a vida dos programadores, porém, vale lembrar que no final ela sera apenas uma factory function desfarçada e facilitada para você
 
 ~~~javascript
-
-class Pessoa(){
+const _idade = Symbol('idade')
+class Pessoa{
     constructor(nome, idade){
         this.nome = nome
-        this.idade = idade
+        this[_idade] = idade
+    }
+    
+    get idade(){
+        return this[_idade]
+    }
+    
+    set idade(idade){
+    if(idade >= 100 || typeof idade !== 'number' || idade <= 0) return;
+        this[_idade] = idade
+    }
+    
+    aniversario(){
+        if(this[_idade] >= 100) return;
+        this[_idade]++
     }
     falar(){
         console.log(`Meu nome é ${nome} e eu tenho ${idade} anos`)
@@ -710,11 +739,9 @@ Agora vamos entrar um pouco mais a fundo sobre como realmente funciona essas coi
 
 Como eu disse antes dentro do javascript não existem classes em sí, são apenas funções construtoras "antes abordadas", que por sua vez são apenas funções que devolvem um objeto no formato que você especificar.
 
-Quando você programa direto criando as funções construtoras, acaba-se economizando memória e CPU, além de abrir a possibilidade váriaveis e metodos privados. Porém o problema é que caso exista uma grande quantidade desses objetos essa economia será perdida, pois irá criar uma objeto inteiro diferente a cada vez que um objeto será instanciado. "Oque não acontece no class"
+Neste exemplo que eu escolhi eu usei através de Symbol, aquele tipo primitivo que nós vimos lá tras uma forma de tranformar uma variável como idade em uma variável privada, pois mesmo se você tentasse usar pessoa.idade você não poderia acessar ela diretamente. Até existe alguma forma de acessar esta variável, eu creio, porém eu não sei kkk.
 
-E no caso da função das funções fábricas nós podemos criar objetos sem o uso do new, apenas, retornando um objeto puro, também são bem simples no código e restrigem o uso do this, que para alguns lugares é extremamente importante.
 
-No final você acabará tendo uma preferida, porém, é importante ter noção dos 3 meios, para sempre poder escolher.
 
 
 
