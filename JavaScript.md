@@ -701,7 +701,7 @@ As coisas já ensinadas ali em cima se repetem aki só valte ressaltar duas cois
 
 É uma forma diferente de se criar objetos, no final vai de gosto de cada um, eu mesmo por exemplo não gosto muito das factorys.
 
-### Classe
+#### Classe
 
 Agora neste último exemplo, temos um simulador de Classe, ela tenta imitar o formato de classes de outras linguagens, afim de facilitar a vida dos programadores, porém, vale lembrar que no final ela sera apenas uma factory function desfarçada e facilitada para você
 
