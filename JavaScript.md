@@ -113,21 +113,23 @@ Essas nescessidades vão subindo sua complexibilidade, até um nivel ridiculamen
 
 Bom no nivel mais básico da programação em minha opnião as variaveis vamos começar este aprendizado.
 
+Só uma nota: Essa apostila é mais uma revisão para quem já sabe algo, doque para aprender, então se voce aprender sozinho usando isso aki tu é mt pika!
+
 ## Variáveis 
 
 ### Introdução
 
-Estas variáveis são nomes para valores, parecido com oque acontece nas nossas cabeça, por exemplo, quando eu vejo um objeto com formato parecido com um cilindro, de plástico que é oco e tem uma tampa, eu penso garrafa, ou seja ao valor cilindro de plastico eu tenho nome garrafa.
+Estas variáveis são nomes para valores, parecido com oque acontece nas nossas cabeças, por exemplo, quando eu vejo um objeto com formato parecido com um cilindro de plástico que é oco e tem uma tampa, eu penso garrafa, ou seja para valor cilindro de plastico com tampa eu tenho nome garrafa e toda vez que eu quiser pensar no cilindro de plástico com tampa eu não tenho que chamar o cilindro de plático com tampa eu tenho apenas que chamar garrafa.
 
-Na programação nós criamos variáveis como numeroDaConta e colocamos o valor 10.
+Na programação nós criamos variáveis como numeroDaConta e colocamos o valor 10, pois, as vezes vai se mais facil chamarmos as variáveis doque o valor delas. Outra forma de se ver é que, também nem sempre quando programamos já temos todos os valores que serão utilizados pelo código.
 
 ~~~javascript
 numeroDaConta = 10
 ~~~
 
-E por padrão no javascript existe dois tipos de variáveis, as que são diretamente ligadas ao seu valor ou primitivas, e as que são ligados a referência do valor ou referência.
+E por padrão no Javascript existe dois tipos de variáveis, as que são diretamente ligadas ao seu valor ou primitivas, e as que são ligados a referência do valor ou referência.
 
-O javascript é uma linguagem de tipagem dinâmica, ou seja, ao criar uma variável ela já vai entender qual tipo, seja ela qual for. Agora iremos mergulhar sobre os subtipos desses dois tipos de variável!
+O Javascript é uma linguagem de tipagem dinâmica, ou seja, ao criar uma variável ela já vai entender qual tipo, seja ela qual for. Agora iremos mergulhar sobre os subtipos desses dois tipos de variável!
 
 Obs:**Não iremos nos apronfundar exatamente um por um, caso exista a importancia de se saber mais sobre o tipo de variável iremos explicar depois!**
 
@@ -144,16 +146,24 @@ Variaveis de tipo primitivo são divididas em 6, sendo elas:
 
 Os tipos primitivos quando são criados e referenciados por variáveis, são diretamente ligados sendo variável = valor.
 
-**OBS**:Boolean não se resume apenas a true e false em javascript, pois existe alguns valores que além de seu própios significados ainda tem outro valor de "verdadeiro" ou "falso". O motivo disso é pelo fato de que obter esses valores na maioria das vezes quer dizer que algo deu "errado" kkkk. Bom vamos aos valores:
+**OBS**:Boolean não se resume apenas a true e false em Javascript, pois existe alguns valores que além de seu própios significados ainda tem outro valor de "verdadeiro" ou "falso". O motivo disso é pelo fato de que obter esses valores na maioria das vezes quer dizer que algo deu "errado" kkkk. Bom vamos aos valores:
 * NaN - False
 * 0 - False
 * "", '', `` - False
 * null / undefined - False
 * resto - True
-    
+
+Outra coisa é que no JavaScript existe também alguns limites para valores matemáticos, eles são:
+
+* 1e308 quando se passa desse valor qualquer valor é infinity ou infinito
+* -1e308 quando se passa desse valor qualquer valor é -infinity ou -infinito
+* 1e323 quando se passa desse valor qualquer valor é 0 
+* -1e323 quando se passa desse valor qualquer valor é -0
+
+Os valores infinitos e zeros funcionam como na matemâtica.
 
 ### Referência
-Variaveis de tipo de referência são as variáveis que não são ligadas diretamente ao valor.
+Variáveis de tipo de referência são as variáveis que não são ligadas diretamente ao valor.
 
 * Objetos Ex: {nome:"Luiz", idade:19}. Formato de dado que contem valores própios, funções e muito mais;
 * Funções Ex: () =>{console.log(´Ola!´)}. Como se fosse um passo a passo  para realizar alguma coisa;
@@ -161,15 +171,17 @@ Variaveis de tipo de referência são as variáveis que não são ligadas direta
 * Regex Ex: /Olá/. Serve para pesquisar de forma mais rápida dentro de strings será explicada depois, isso aki é mt grande;
 * etc.
 
-Esse tipo tem por sua vez uma ligação por "caminho", ou seja eu posso criar várias variaveis para um único valor sendo variável = referência = valor. Isso implicaria que ao, por exemplo, tentar copiar uma variável do tipo referência, eu não copiaria o valor e sim a referência.
+Esse tipo tem por sua vez uma ligação por "caminho", ou seja eu posso criar várias variaveis para um único valor sendo variável = referência = valor. Isso implicaria que ao, por exemplo, tentar copiar uma variável do tipo referência, não se copiaria o valor e sim a referência.
 Ex:
 ~~~javascript
     var variavel1 = [1,2,3] // variavel aponta para o valor [1,2,3] na memória
     var variavel2 = variavel1 // pego o apontamento da memória para o valor [1,2,3]
     variavel1 = [1,2] // troco o valor para [1,2]
 ~~~
+
 O resultado da variavel2 será [1,2], pois oque foi copiado não foi o valor [1,2,3] e sim a referência ao valor [1,2,3], no caso essa referencia é algum ID maluco para saber em que espaço da memória está a variável. 
 
+**OBS:** Para se fazer comentários no javascript usamos //
 
 Só reforçando a diferença, pois muitas pessoas se perdem nesse momento de diferenciar os tipos de variáveis, os tipos primitivos são valores diretamente atrelados a primitivo:
 variavel = valor
@@ -205,7 +217,26 @@ function func() {
 ~~~
 Não se preocupe de entender oque é função em sí ou oque significa o while, apenas foque nas chaves {}, aquele comando chamado console.log() serve para escrever no console do javascript os seguintes valores "se quiser ai no seu computado, dar um inspect ou ctrl+shft+I no chrome, ir na aba de console e digitar console.log("ola mundo")". o resulto será um erro, pois a variável numero4 não está criada no contexto da função log.
 
+Já um dica para ja ir guardando na cabeça de todos, muitas vezes variáveis do tipo referência podem ser consts. Isso porque você normalmente não atribui um valor diferente a ela, apenas altera o seu valor.
+
+~~~javascript  
+const listaDeChamada = ["joão", "luiz", "Marinele"] // lista de chamada de uma classe
+listaDeChamada.push("Daniel") // o Daniel entra na classe
+console.log(listaDeChamada)
+~~~
+
+Neste caso nós podemos alterar o valor da lista, pois a variável constante não é o valor da lista, e sim a referência da lista com seus valores. Agora apenas um caso com primitivo para vocês entederem as paradas.
+
+~~~javascript
+const nota1= 6
+nota1 = 10
+~~~
+
+Esse código vai dar erro, pois o valor está diretamente atribuido a variável, então no caso dos primitivos é um pouco mais dificil de se usar const, porém, as vezes é muuuuuiito nescessário, exemplo para proteger seu sistemas de fraudes kkk.
+
 ### Operadores Aritiméticos
+
+Agora que aprendemos sobre as variáveis seus tipos e como crialas, vamos passar pelos operadores mais fáceis de se aprender, os aritiméticos, eles são mais fáceis no meu ponto de vista, pois eles são matemática simples que nós aprendemos no nosso sistema de ensino.
 
 Os aritiméticos são operadores para executar contas mátematicas. 
 
@@ -213,18 +244,27 @@ Os aritiméticos são operadores para executar contas mátematicas.
 * \- Subtração. Ex: 2-4=-2. Serve para subtrair valores, apenas números;
 * \* Multiplicação. Ex: 2*4=8. Serve para multiplicar valores, apenas para números;
 * / Divisão. Ex: 2/4=2. Serve para dividir valores, apenas para números;
-* % Rsto. Ex: 2%4=0. Serve para resto da divisão entre valores, apenas para números;
+* % Resto. Ex: 2%4=0. Serve para resto da divisão entre valores, apenas para números;
 * ** Elevação. Ex: 2**4=16. Serve para potencializar valores, apenas para números;
 * ++ Mais um. Ex: 1++ = 2. Serve para contar de um em um, apenas para números;
 * -- Menos um. Ex: 1-- = 0. Serve para de menos um em menos, apenas para números.
 
-Se pode "somar" string através da concatenação, caso tente usar os operadores aritiméticos errado você tera como retorno NaN "aquele valor que é falso", ou seja Not a Number.
+Existe a possibilidade de "somar" string através da concatenação, caso tente usar os operadores aritiméticos errado você tera como retorno NaN "aquele valor que é falso", ou seja Not a Number.
 Também há a possibilidade de concatenar Arrays ou listas, porém, o resultado sera em texto ou String.
+Vou agora fazer alguns exemplos 
 
-**OBS: Caso você tente somar dois dicionarios não tera o resultado que você espera. hahaha**
+~~~javascript
+2+"a" //= "2a"
+2+2 //= 4
+"a"+"a" //= "aa"
+2*"a", 2-"a", "aa"/2, "a"%2, "a"**2 //= NaN
+"1"/2 //= 0.5 isso porque o javascript entende sua inteção kk
+[1,2,3] + [4] //= "1,2,34"
+{bolo: 2} + {pasta:3} //= "[object Object][object Object]"
+~~~
 
 ### Operadores de atribuição
-Estes operadores existem para atribuir valores a variáveis e facilitar e encurtar os códigos, 
+Agora vamos aos atribuidores, já vimos um básico dele que é o igual, estes operadores nos auxiliam na hora de trazer um valor a uma variável.
 
 *  = Igual. Ex: variavel1 = 10. Serve para tranferir algum valor para alguma variável;
 *  += Mais igual. Ex: var1 += 5. Serve para somar algum valor já existente por outro valor;
@@ -254,7 +294,8 @@ Ex:
 Também existem os de atribuição bit-a-bit porém eles não seram abordados aqui, porque, eu não conheço eles! kkk
 
 ### Operadores de comparação
-Estes Operadores servem para verificar valores, o resultado desta comparação sera true ou false.
+
+Chegamos a uma parte muito importante da programação, estes operadores auxiliam nós a tomar decisões nos códigos, eles servem para comparar valores e variáveis afim de saber qual decisão tomar. O resltado dessas comparações é em bollean, ou true ou false.
 
 *  == Igual. Ex: var == 10. Esta verificando se var é igual a 10 ou "10";
 *  != Diferente. Ex: var1 != 10. Esta verificando se var1 é diferente de 10 ou "10";
@@ -266,19 +307,53 @@ Estes Operadores servem para verificar valores, o resultado desta comparação s
 *  <= Menos igual. Ex: var <= 5. Esta verificando se var é menor ou igual a 5;
 
 
-Eles são utilizados muitas vezes como fator de decisão de um laço de repetição, ou para se tomar uma ação. Aprenderemos depois sobre isso nos laçõs de repetição e condições
+Eles são utilizados muitas vezes como fator de decisão de um laço de repetição, ou para se tomar uma ação. Aprenderemos depois sobre isso nos laços de repetição e condições
+
+Uma coisa importante o valor Maior igual ou >= tem que ser assim mesmo, pois o valor => é outra coisa em JavaScript que será abordado depois
+
+Alguns exemplos apra vocês
+
+~~~javascript
+2 == "2" // true
+2 === "2" // false
+2 != "2" //  false
+2 !== "2" // true
+2 > 2 // false
+2 >= 1 // true
+2 < 2 // false
+2 <= 3 // true
+~~~
 
 ### Operadores Lógicos
-Estes operadores são utilizados para auxiliar os comparadores
+Após ver os comparadores, pode ter nascido uma duvida em sua cabeçá, mas e se exisitir mais de uma condição, ou pior, e se precisarmos de algo apenas quando algo não acontecer! Ai existem os operadores lógicos para nos ajudar. Eles emparelham condições ou até mesmo as invertem.
 
 *  && AND. Ex: True && False = False. Este operador verifica se os dois valores são ¨verdadeiros¨ ;
 *  || OR. Ex: True || False = True. Este operador verificar se um dos dois valores são ¨verdadeiros¨  ;
 *  ! NOT. Ex: !True = False.  Ele Inverte o valor.
 
-Eles trazem mais precisão as condicionais, pois permitem invertelas e emparelha-las.
+Só uma palinha para vocês
+
+~~~javascript
+(5==5 && 5==4) // false 
+(5==5 || 5==4) // true
+!(5==5 && 5==4) // false 
+~~~
+
+Existe um operador condicional ternário ele serve como um auxiliador nas comparações e faz um shortcut entre as linhas de código para atribuiçao de valor.
+
+Este operador é o ? e ele é usado assim
+
+~~~javascript
+let fazSol = true
+let dinheiro = false
+let vouParaPraia = (fazSol && dinheiro) ?  "VOU BORAAAA UHUL" : "Vai code mlk"  
+~~~
+
+No exemplo primeiro vem a condição que no caso é fazer sol e ter dinheiro, depois vem dois valores separador por : . O primeiro valor é caso de verdadeiro a condição e outro caso de falso.
+
 
 ### Operadores Bits
-Servem para comparar os bits. Bits para quem não sabe é o valor mais básico do computador, muitas vezes nós no mundo da programação recebemos os bits de um medidor, e temos que utilizar alguns operadores e conversões para podermos mecher com eles.
+Servem para comparar os bits. Bits para quem não sabe é o valor mais básico do computador 0 ou 1, muitas vezes nós no mundo da programação recebemos os bits de um medidor e temos que utilizar alguns operadores e conversões para podermos mecher com eles.
 
 *  & AND. Ex: 1001 & 1010 = 1000. Ele só aceitara o 1 quando for 1 nos dois valores
 *  | OR. Ex: 1001 & 1010 = 1011. Ele aceitara o 1 quando qualquer um dos valores tiver 1 
@@ -288,11 +363,13 @@ Servem para comparar os bits. Bits para quem não sabe é o valor mais básico d
 Estes operadores servem muitas vezes para comparar respostas binárias vindo de sensores, ele meche com a lógica de 0 ou 1.
 
 ### Condições
-Na programação as vezes nos deparamos com momentos aonde teremos dois ou mais tipos de soluções, no meio do caminho, e usamos dessas ferramentas de condições para poder executar de forma diferenciada cada uma dessas ocorrencias. Os tipos serão abordados agora.
+Na programação como falado um pouco antes nos operadores de comparação as vezes nos deparamos com momentos aonde teremos dois ou mais tipos de soluções, no meio do caminho, e usamos dessas ferramentas de condições para poder executar de forma diferenciada cada uma dessas ocorrencias. 
+
+Começando pelo básico de condições
 
 #### If e Else
 If é uma palavra reserva para fazer condições no código, o else é um complemento, ela serve para falar, caso não seja a ocorrencia do seu if então...
-Também podemos fazer uma cascata de if, esta casta pode ter relação ou não depende de como utilizarmos a palavra else.
+Também podemos fazer uma cascata de if, esta cascata pode ter relação ou não, depende de como utilizarmos a palavra else.
 ~~~javascript
 
 let x = 2
@@ -310,9 +387,9 @@ if(x==3){
 
 ~~~
 
-Por exemplo as duas frases que irão aparecer no log são a "X é igual a 2" e "X é equivalente a 3", porque, este if está fora do encadiamento de else.
+Por exemplo as duas frases que irão aparecer no log são a "X é igual a 2" e "X é equivalente a 3", porque, este if está fora do encadiamento de else e sera executado de qualquer jeito, diferente da frase "X é igual a 3" que está dentro do encadeamento de else.
 
-**OBS:** LEMBREM DE COLOCAR PARENTESES!!
+**OBS:** LEMBREM DE COLOCAR PARENTESES NA UTILIZAÇÃO DOS IF`S!!
 
 #### Switch 
 Esta forma de verificar valores não é muito utilizado, mas iremos abordalo, pois ele em alguns casos pode deixar o código mais bonito. :)
@@ -341,9 +418,10 @@ switch (x){
 ~~~
 
 ### Funções
-Funções são escopos aonde se alojam linhas de códigos que podem ser chamadas pelos nomes, assim facilitando e reduzindo a repetição de código.
+Funções são escopos aonde se alojam linhas de códigos que podem ser chamadas pelo nome da função, assim facilitando e reduzindo a repetição de código.
+
 ##### Introdução
-A função é como uma chave para abrir uma determinada porta. Mas como assim, adimito fica um pouco confuso, porém, imagina você esta em um quarto trancado e deseja sair. Você tem um problema, e a função é a chave para sair do quarto, ou seja, a função é um objeto contendo passo a passo de como executar uma ação para resolver um determinado problema.
+A função é como uma chave para abrir uma determinada porta. Adimito fica um pouco confuso, porém, imagina você esta em um quarto trancado e deseja sair. Você tem um problema, e a função é a chave para sair do quarto, ou seja, a função é um objeto contendo passo a passo de como executar uma ação para resolver um determinado problema.
 
 Um exemplo de função seria:
 
@@ -358,7 +436,6 @@ function func(variavel1, ...variavel2){
 
 Uma função só funciona assim que ser criada/instanciada e chamada, este processo pode ser feito de diversas formas, e vamos abordalas a seguir.
 
-##### Criar
 Para criarmos uma função devemos antes escrever a palavra reservada function. Está palavra irá aletar o javascript que vamos criar uma função. Apartir disso nós podemos criar ela dentro de uma variável para caso seja do nosso interesse deixar ela exclusiva a um escopo, ou podemos apenas colocar o nome dela depois da palavra function para deixar ela global. Depois de escolhermos como criar e nomear devemos colocar os (). Essa dupla de paresentes será o local aonde iremos instanciar variáveis para a função, ou seja iremos dentro delas falar todas as variáveis que devemos receber de fora para executar a função. E depois disso devemos criar o par de chaves {} para explicitar o contexto.
 
 ~~~javascript
@@ -397,9 +474,10 @@ dizerAlgo("JavaScript é muito bom quando ensinado por 1 completo aprendiz kkk")
 Também existe uma forma abreviada para se criar e executar funções pequenas, as chamadas arrow function e elas são usadas como funções de uma linha só. Quando há somente um input na função não são nescessarios os parenteses e se pode escrever sem o return. 
 
 ~~~javascript
-let elevarA2 = (var) => {return var**2}
+let elevarA2 = (var1) => {return var1**2}
 // ou 
-let elevarA2 = var => var**2
+let elevarA2 = var1 => var1**2
+elevarA2(5) // 25
 ~~~
 
 Fiquei atento também na hora de construir funções, sobre os parâmetros, as variáveis que entram dentro da função dentro do parênteses, neles voce pode instanciar variáveis default e até mesmo usar um spread operator, que nada mais é que uma váriavel que receberá vários valores.
@@ -408,15 +486,15 @@ Fiquei atento também na hora de construir funções, sobre os parâmetros, as v
 function func(a, b, c=10){
     return a+b+c
 }
-func(10,10) = 30
+func(10,10) // 30
 // spread operator sempre o último
 function func(a, b ...c){
     return c
 }
-func(1,2,3,4,5,6) = [3,4,5,6]
+func(1,2,3,4,5,6) // [3,4,5,6]
 ~~~~
 Por exemplo na primeira função nós definimos que, caso não haja valor para c, quando a função for chamada o valor sera igual a 10.
-E na segunda temos o c vindo logo após ... isto implica que depois dos dois primeiros valores, todos os outros serão jogados para dentro de c como uma lista.
+Na segunda temos o c vindo logo após o spread operator (...) isto implica que depois dos dois primeiros valores a e b, todos os outros serão jogados para dentro de c como uma lista.
 
 Em alguns casos extremos nós utilizamos um metodo chamado .bind() aonde ele insere uma váriavel dentro de uma func
 
@@ -467,10 +545,12 @@ console.log(gen.next().value); // 2
 console.log(gen.next().value); // 3
 ~~~
 
-Existe mais dois tipos de funções as **contrutoras** e as **fábricas**, porém iremos abodalas na parte de 11.Classe  
+Como visto está função ela pelo fato de estar em um while(true) ela sempre que ser chamada ira continuar o ciclo, porém, estas funções normalmente são muito boas para se usar em requests, pois, você separa a execução em etapas, como por exemplo, chamada do servidor, valor chegou, criação do output do valor
+
+Existe mais dois tipos de funções as **contrutoras** e as **fábricas**, porém iremos abodalas na parte de Classe  
 
 ### Repetição
-Na programação existe um meio de fazer loopings sem ser por funções recursivas e agora iremso abordalas
+Na programação existe um meio de fazer loopings sem ser por funções recursivas e agora iremos abordalas
 
 #### For
 Este laço de reptição que ocorrera até que a condição seja falsa e ele funciona por base a: Inicio, condição, e incremento
@@ -482,7 +562,16 @@ for(x=0; x>10; x++){
 //resp = 0 1 2 3 4 5 6 7 8 9 10
 ~~~
 
-Existe também dois tipos distintos de for, o for... of e o for ...in. a diferença entre os dois é que o "of" usa o valor e o "in" usa a chave
+Existe também outros dois tipos distintos de for, o for... of e o for ...in, eles só trabalham objetos iteráveis. a diferença entre os dois é que o "of" usa o valor e o "in" usa a chave
+
+~~~   
+//           0  1   2  Chaves
+let notas = [10,6,8] //  valores
+let alunosNotas = {Tomas:10,    Bijega:8,   Lucas:6}
+                 //chave:valor chave:valor chave:valor
+~~~
+
+**OBS:** Iteráveis são atos que se repetem, por exemplo, uma lista tem um padrão de repetição. 
 
 ~~~javascript
 for(x in [5,6,7]){
@@ -505,10 +594,10 @@ x.forEach(function func(valor, indice, listacompleta){
 ~~~
 O resultado no log será 10 0 [10, 20, 30], 20 1 [10, 20, 30], 30 2 [10, 20, 30]. É uma forma de fazer a reptição e ter todos os valores possiveis da lista.
 
-**OBS: for pode ser usado em array, dicionario, map etc...**
-
 #### while
-Este laço de iteração é normalmente usado, quando não sabemos quantos passos precisaremos para chegar ao ponto de parar.
+Este laço de iteração é normalmente usado, quando não sabemos quantos passos precisaremos para chegar ao ponto de parar. Ele é muito utilizado por exemplo em funções que esperam outra, nós deixamos em um while que espera por exemplo 5 em 5 segundos na função A que espera a função B terminar e tirar a função A do while de espera.
+
+É uma diferença pequena mas quando eu entedi fiquei UAAAAU. 
 
 ~~~javascript
 flag = true
@@ -521,7 +610,7 @@ while (flag){
 // resp = 2 3 pois parará de executar quando x for igual a 3
 ~~~
 
-Existe também uma forma de executar algo antes de entrar no ciclo com while
+Existe também uma forma de executar antes da condição do while usando o do while
 ~~~javascript
 flag = true
 do{
@@ -606,7 +695,7 @@ function Pessoa(nome, peso, altura){
     }
     Object.defineProperties(this,{
         nome:{
-        enumerable: true, // mostra o valor dentoro do objeto
+        enumerable: true, // mostra o valor dentoro do objeto quando evoca o objeto
         value: nome, // seta o valor da propriedade
         writable: true, // permite ou não a alteração do valor da propriedade
         configurable: true // permite ou não a alteração sobre a propriedade 
@@ -633,8 +722,11 @@ function Pessoa(nome, peso, altura){
 }
 // Criação através do new
 const p1 = new Pessoa("Caio")
-const p1 = new Pessoa("Pedro")
+const p2 = new Pessoa("Pedro")
 const pessoa = new Pessoa("cleber")
+p1.imc // não precisa do () pois é 1 get
+p1.altura = 200 // não precisa do () pois é 1 set
+p1.ID // volta nada pois é uma variável protegida
 ~~~
 
 A função construtora ela é forma mais perfomática de se criar um objeto, pois ela é exatamentamente oque o java script faria para criar uma "classe". Neste exemplo estamos criando uma função que retorna para nós um objeto do tipo Pessoa.
@@ -643,7 +735,7 @@ Agora vamos comentar sobre as peculiaridades, nas funções construtoras podemos
 
 Quando se usa set e get não há nescessidade de usar value e writable.
 
-Uma dica é não usar o set na mesma variável que se aplica. Isto não deve ser feito, pois você entrará num ciclo sem fim, pois, imagina você fará uma alteração em um valor do objeto e no final deste set você ira atribuir o valor no this, oque irá chamar o set novamente, então muito cuidado.
+Uma dica é não usar o set na mesma variável que se aplica. Isto não deve ser feito, pois você entrará num ciclo sem fim, pois, imagina você fará uma alteração em um valor do objeto e no final deste set você ira atribuir o valor no this, oque irá chamar o set novamente, então muito cuidado. Por exemplo eu altero a alturaPrivada não a this.altura e quando eu dou get da altura eu pego o valor da alturaPrivada.
 
 **OBS:** Não é nescessario depois de se criar o get de usar () para chamar o valor da variavel.
 
@@ -658,8 +750,10 @@ Este tipo de função não nescessita escrever new antes da função pois ela j�
 ~~~javascript
 // Factory function (Função fábrica)
 function criaPessoa(nome, sobrenome, a, p) {
-  return {
-    nome,
+    // privador
+    ID = 1 // imagina a função para pegar ID
+    return {
+    nome, // quando se atribuido assim o nome da variável se tornara o valor da chave
     sobrenome,
 
     // Getter
@@ -678,8 +772,8 @@ function criaPessoa(nome, sobrenome, a, p) {
       return `${this.nome} está ${assunto}.`;
     },
 
-    altura: a,
-    peso: p,
+    altura: a, // aqui por exemplo especifico a chave
+    peso: p,  // pois desejo ela diferente do nome da vaiável
 
     // Getter
     get imc() {
@@ -706,6 +800,7 @@ As coisas já ensinadas ali em cima se repetem aki só valte ressaltar duas cois
 Agora neste último exemplo, temos um simulador de Classe, ela tenta imitar o formato de classes de outras linguagens, afim de facilitar a vida dos programadores, porém, vale lembrar que no final ela sera apenas uma factory function desfarçada e facilitada para você
 
 ~~~javascript
+// Symbol para criar uma variável "protegida" 
 const _idade = Symbol('idade')
 class Pessoa{
     constructor(nome, idade){
@@ -735,13 +830,11 @@ class Pessoa{
 
 É uma forma muito mais facil de se criar objetos, porém algumas vezes não é muito perfomática.
 
-Agora vamos entrar um pouco mais a fundo sobre como realmente funciona essas coisas de classe e objeto dentro do javascript.
-
-Como eu disse antes dentro do javascript não existem classes em sí, são apenas funções construtoras "antes abordadas", que por sua vez são apenas funções que devolvem um objeto no formato que você especificar.
-
 Neste exemplo que eu escolhi eu usei através de Symbol, aquele tipo primitivo que nós vimos lá tras uma forma de tranformar uma variável como idade em uma variável privada, pois mesmo se você tentasse usar pessoa.idade você não poderia acessar ela diretamente. Até existe alguma forma de acessar esta variável, eu creio, porém eu não sei kkk.
 
+No final cabe a você conhecer as três e escolher a sua forma de programar, cada um com seu gosto e foco. Muitas vezes também vai depender muito do trabalho para quem você irá prestar...
 
+Bem agora que entendemos sobre objetos e classes vou falar sobre polimorfismo
 
 
 
