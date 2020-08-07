@@ -66,6 +66,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     11.1 Introdução  
     11.2 Estrutura  
     11.3 Funções  
+    11.4 Polimorfismo / Herança
 12. Math  
 13. Array  
 14. Objetos  
@@ -146,6 +147,8 @@ Variaveis de tipo primitivo são divididas em 6, sendo elas:
 
 Os tipos primitivos quando são criados e referenciados por variáveis, são diretamente ligados sendo variável = valor.
 
+Uma coisa também é, a diferençá entre null e undefined é que um eu já criei e outro ainda não foi criado, isso é bem recorrente quando se trabalha com coisas pré-estruturadas, que são mutáveis. Isso é algo que só fara mais sentindo depois, por agora entenda superficialmente, um é sem valor o outro é inexistente. Eles são similares até dentro do código a diferença só pode ser realizada com === que apredere-mos depois
+
 **OBS**:Boolean não se resume apenas a true e false em Javascript, pois existe alguns valores que além de seu própios significados ainda tem outro valor de "verdadeiro" ou "falso". O motivo disso é pelo fato de que obter esses valores na maioria das vezes quer dizer que algo deu "errado" kkkk. Bom vamos aos valores:
 * NaN - False
 * 0 - False
@@ -157,8 +160,8 @@ Outra coisa é que no JavaScript existe também alguns limites para valores mate
 
 * 1e308 quando se passa desse valor qualquer valor é infinity ou infinito
 * -1e308 quando se passa desse valor qualquer valor é -infinity ou -infinito
-* 1e323 quando se passa desse valor qualquer valor é 0 
-* -1e323 quando se passa desse valor qualquer valor é -0
+* 1e-323 quando se passa desse valor qualquer valor é 0 
+* -1e-323 quando se passa desse valor qualquer valor é -0
 
 Os valores infinitos e zeros funcionam como na matemâtica.
 
@@ -181,7 +184,7 @@ Ex:
 
 O resultado da variavel2 será [1,2], pois oque foi copiado não foi o valor [1,2,3] e sim a referência ao valor [1,2,3], no caso essa referencia é algum ID maluco para saber em que espaço da memória está a variável. 
 
-**OBS:** Para se fazer comentários no javascript usamos //
+**OBS:** // é uma forma de adcionarmos comentários ao javascript. Comentário é uma parte do código que o leitor do Javascript não vai ler.
 
 Só reforçando a diferença, pois muitas pessoas se perdem nesse momento de diferenciar os tipos de variáveis, os tipos primitivos são valores diretamente atrelados a primitivo:
 variavel = valor
@@ -190,6 +193,18 @@ idade = 21
 Já os valores por referencia eles tem um vinculo pela alocação do valor na memória ex:
 variavel = referência = valor
 lista   =   89438     = [1,2,3]
+
+Uma coisa que pode te ajudar, muitas pessoa tem dificuldade em entender a diferença entre objeto e lista. A diferença é que uma usa index e a outra chave.
+
+~~~javascript
+//       0 1 2 3
+lista = [1,2,3,4]
+lista[2] // 3 
+objeto = {nome:"Jorge", idade:12}
+objeto["nome"] // Jorge
+~~~
+Como foi dito um usa o index, mas oque é o index? Seguinte dentro da lista nós temos valores ordenados por uma contagem que começa de 0 até a quantidade de valores -1. Já no outro temos valores sendo ordenados por chaves, ou seja, outros valores do tipo string.
+
 
 ### Criando Variáveis
 
@@ -234,7 +249,7 @@ nota1 = 10
 
 Esse código vai dar erro, pois o valor está diretamente atribuido a variável, então no caso dos primitivos é um pouco mais dificil de se usar const, porém, as vezes é muuuuuiito nescessário, exemplo para proteger seu sistemas de fraudes kkk.
 
-### Operadores Aritiméticos
+### Operadores Aritméticos
 
 Agora que aprendemos sobre as variáveis seus tipos e como crialas, vamos passar pelos operadores mais fáceis de se aprender, os aritiméticos, eles são mais fáceis no meu ponto de vista, pois eles são matemática simples que nós aprendemos no nosso sistema de ensino.
 
@@ -258,11 +273,20 @@ Vou agora fazer alguns exemplos
 2+2 //= 4
 "a"+"a" //= "aa"
 2*"a", 2-"a", "aa"/2, "a"%2, "a"**2 //= NaN
+true + 2 //= 3 pois true é 1 e false é 0
 "1"/2 //= 0.5 isso porque o javascript entende sua inteção kk
 [1,2,3] + [4] //= "1,2,34"
 {bolo: 2} + {pasta:3} //= "[object Object][object Object]"
 ~~~
+Os contadores ++ e -- também tem 1 peculiaridade eles podem ser invocado antes ou depois do numero. A diferença e quando eles fazem o incremento, segue um exemplo.
 
+ ~~~javascript
+ x = 0
+ y = x++ // y será igual a zero e x igual a 1
+ x = 0
+ y = ++x // y será igual a 1 e x igual a 1
+ ~~~
+ 
 ### Operadores de atribuição
 Agora vamos aos atribuidores, já vimos um básico dele que é o igual, estes operadores nos auxiliam na hora de trazer um valor a uma variável.
 
@@ -274,23 +298,7 @@ Agora vamos aos atribuidores, já vimos um básico dele que é o igual, estes op
 *  %= Resto igual. Ex: var %= 5. Serve para pegar o resto da divisão de um valor já existente por outro valor;
 *  **= Elevado igual. Ex: var **= 5. Serve para elevar um valor já existente por outro valor.
 
-Eles são bem simples, e economizam linhas de código no final do dia.
-Existe um ponto relevante sobre essas atribuições que elas podem vir antes ou depois do igual, oque poderia mudar o resultado da atribuição, ou seja, você quer atribuir o valor antes ou depois de executar a operação. 
-Ex: 
-~~~~javascript
-    var var1 = 10
-    var var2 = 2
-    var2 += 10  //resultado> var1 = 10, var2 = 12
-    var2 = 2
-    var2 =+10 // resultado> var1 = 10, var2 = 10
-~~~~
- **OBS: Também funciona para o ++ e --**
- ~~~javascript
- x = 0
- y = x++ // y será igual a zero
- x = 0
- y = ++x // y será igual a 1
- ~~~
+
 Também existem os de atribuição bit-a-bit porém eles não seram abordados aqui, porque, eu não conheço eles! kkk
 
 ### Operadores de comparação
@@ -357,7 +365,7 @@ Servem para comparar os bits. Bits para quem não sabe é o valor mais básico d
 
 *  & AND. Ex: 1001 & 1010 = 1000. Ele só aceitara o 1 quando for 1 nos dois valores
 *  | OR. Ex: 1001 & 1010 = 1011. Ele aceitara o 1 quando qualquer um dos valores tiver 1 
-*  ^ XOR. Ex: 1001 & 1010 = 0010. Ele só aceitara o 1 estiver presente apenas 1 um dos valores.
+*  ^ XOR. Ex: 1001 & 1010 = 0011. Ele só aceitara o 1 estiver presente apenas 1 um dos valores.
 *  ~ NOT. Ex: ~1001 = 0110. Ele invertera o valor binário.
 
 Estes operadores servem muitas vezes para comparar respostas binárias vindo de sensores, ele meche com a lógica de 0 ou 1.
@@ -488,7 +496,7 @@ function func(a, b, c=10){
 }
 func(10,10) // 30
 // spread operator sempre o último
-function func(a, b ...c){
+function func(a, b, ...c){
     return c
 }
 func(1,2,3,4,5,6) // [3,4,5,6]
@@ -496,24 +504,17 @@ func(1,2,3,4,5,6) // [3,4,5,6]
 Por exemplo na primeira função nós definimos que, caso não haja valor para c, quando a função for chamada o valor sera igual a 10.
 Na segunda temos o c vindo logo após o spread operator (...) isto implica que depois dos dois primeiros valores a e b, todos os outros serão jogados para dentro de c como uma lista.
 
-Em alguns casos extremos nós utilizamos um metodo chamado .bind() aonde ele insere uma váriavel dentro de uma func
+Existe uma função chamada IIFE Imediatly invoked function expression, ela permite você a isolar um escopo através de uma função que se auto chama automáticamente. Caso queira exportar alguma variável apenas instancia-la de forma global. E se quiser incluir uma variável basta colocar nos parenteses de fora.
 
 ~~~javascript
-function func(){
-    return a
-}
-let a = 2
-func.bind(a)
-func() = 2
-~~~
-
-Existe uma função chamada IIFE Imediatly invoked function expression, ela permite você a isolar um escopo através de uma função que se auto chama automáticamente. Caso queira exportar alguma variável apenas instancia-la de forma global 
-
-~~~javascript
+let jquery = {funcao:"fingir ser o jquery"}
 (function(){
+    console.log(jquery)
     vargolbal = 20
-})();
+})(jquery);
 ~~~
+
+Essas funções por exemplo salvaram muito numa empresa aonde trabalhei, pois eles "neutralizavam", algumas intanciações de classes intanciadas duas vezes. Normalmente não da este erro, porém, era um site GIGANTE numa unica página que chamva diversas vezes várias extenções. E este escopo deu a liberdade de cada um instanciar da forma predileta cada extenção disponível
 
 ##### Recursividade
 Recursividade é quando uma função chama a sí própia para gera um looping, elas são pirigosas, pois, você pode se botar em um looping infinito.
@@ -526,26 +527,150 @@ function contador(num){
 }
 ~~~
 
+### Funçao de callback
+
+Também podemos criar funções que se invocam quando uma acabar formando assim um ciclo de atividades um exemplo desse formato seria
+
+~~~javascript
+function func1(callback){
+    if(callback) callback()
+    console.log("Resto da exec")
+}
+
+function func2(){
+    console.log("escopo da função")
+}
+
+func1(function(){ 
+        func2()
+    }
+)
+~~~
+
+Isto é um exemplo de criar funções de callback aonde se passa uma função dentro da outra, isto podé ser um ciclo de quantas funções você quiser!
+
+Funções de callback tem este nomes por serem muito utilizadas em requests, aonde o código tem que ficar esperando a resolução de outro código, essa é uma ferramenta gigantesca dentro da programação do Javascript, pois a mesma é uma lingaguem assincrona, ou seja, a ordem de execução do java script não é linear, por exemplo rode ai:
+
+~~~javascript
+function func1(){
+    setTimeout(function(){
+        console.log("f1")
+    }, 1200)
+}
+
+function func2(){
+    setTimeout(function(){
+        console.log("f2")
+    }, 1500)
+}
+
+function func3(){
+    setTimeout(function(){
+        console.log("f3")
+    }, 800)
+}
+
+func1() 
+func2() 
+func3()
+
+~~~
+
+Qual foi sua respota? exato f3 f1 f2, porque isso? Pois o Javascript roda todas ao mesmo tempo. Agora imagina você faz um request a um servidor, e a respota varia nos dias bom 3 segs e nos dias ruins 20segs... Você perderia muito temo colocando para todos 20 segundos e tomaria erros nos dias ruins com 3 segundos. Qual a solução?
+
+~~~javascript
+function func1(callback){
+    setTimeout(function(){
+        console.log("f1")
+        if(callback) callback()
+    }, 1200)
+}
+
+function func2(callback){
+    setTimeout(function(){
+        console.log("f2")
+        if(callback) callback()
+    }, 1500)
+}
+
+function func3(){
+    setTimeout(function(){
+        console.log("f3")
+    }, 800)
+}
+
+func1(function(){
+    func2(function(){
+        func3()
+    })
+})
+
+~~~
+
+deste jeito não importa quanto temp demore seu request, sempre executara na ordem que você deseja no seu código. ISSO É UMA FUNÇÃO CALLBACK!
+
 #### Funções geradoras
 
 Existe também funções geradoras, nelas se pode fazer se fazer execuções em passos.
 
 ~~~javascript
-function* idfunc(){
-    var index = 0;
+function* idfunc(x){
+    var index = x;
     while(true)
         yield index++;
 }
 
-var gen = idfuncr();
+var gen = idfunc(2);
 
-console.log(gen.next().value); // 0
+console.log(gen.next()); // {value:0, done:false}
 console.log(gen.next().value); // 1
 console.log(gen.next().value); // 2
 console.log(gen.next().value); // 3
 ~~~
 
 Como visto está função ela pelo fato de estar em um while(true) ela sempre que ser chamada ira continuar o ciclo, porém, estas funções normalmente são muito boas para se usar em requests, pois, você separa a execução em etapas, como por exemplo, chamada do servidor, valor chegou, criação do output do valor
+
+É importante falar que toda vez que você da next() na sua função yield você recebe um dicionarito contendo o value e o status como exemplificado no primeiro console
+
+Quando os passos da função acabar o resultado do value será undefined e a variável done true
+
+Se pode também criar uma cadeia de funções geradoras, apenas colocando a função dentro de um yield com * da outra função
+
+~~~javascript
+function* delegate() {
+  yield 3
+  yield 4
+}
+
+// Outer generator function
+function* begin() {
+  yield 1
+  yield 2
+  yield* delegate()
+}
+
+~~~
+
+Vale a pena comentar que o valode de yield pode ser trocado pelo valor que é inserido na função quando chamada... exemplo:
+
+~~~javascript
+
+function* logGenerator() {
+  console.log(0);
+  console.log(1, yield);
+  console.log(2, yield);
+  console.log(3, yield);
+}
+
+var gen = logGenerator();
+
+gen.next();             // 0
+gen.next('valor1');    // 1 valor1
+gen.next('valor2');   // 2 valor2
+gen.next('valor3');  // 3 valor3
+
+~~~
+
 
 Existe mais dois tipos de funções as **contrutoras** e as **fábricas**, porém iremos abodalas na parte de Classe  
 
@@ -556,7 +681,7 @@ Na programação existe um meio de fazer loopings sem ser por funções recursiv
 Este laço de reptição que ocorrera até que a condição seja falsa e ele funciona por base a: Inicio, condição, e incremento
 
 ~~~
-for(x=0; x>10; x++){
+for(x=0; x<10; x++){
     console.log(x)
 }
 //resp = 0 1 2 3 4 5 6 7 8 9 10
@@ -695,10 +820,11 @@ function Pessoa(nome, peso, altura){
     }
     Object.defineProperties(this,{
         nome:{
-        enumerable: true, // mostra o valor dentoro do objeto quando evoca o objeto
-        value: nome, // seta o valor da propriedade
-        writable: true, // permite ou não a alteração do valor da propriedade
-        configurable: true // permite ou não a alteração sobre a propriedade 
+        enumerable: true, // mostra a variável no laço de reptição for/in  default quando
+        // criado pelo defineproperty = false, quando normal true
+        value: nome, // seta o valor da propriedade default undefined
+        writable: true, // permite ou não a alteração do valor da propriedade default true
+        configurable: true // permite ou não a alteração sobre a propriedade  default true
         },
         altura:{
             enumerable: true,
@@ -716,7 +842,7 @@ function Pessoa(nome, peso, altura){
         enumerable: true,
         configurable: true,
         get: function(){
-            return this.peso / this.altura     
+            return this.peso / alturaPrivada     
         }
     })
 }
@@ -834,10 +960,118 @@ Neste exemplo que eu escolhi eu usei através de Symbol, aquele tipo primitivo q
 
 No final cabe a você conhecer as três e escolher a sua forma de programar, cada um com seu gosto e foco. Muitas vezes também vai depender muito do trabalho para quem você irá prestar...
 
-Bem agora que entendemos sobre objetos e classes vou falar sobre polimorfismo
+Bem agora que entendemos sobre objetos e classes vou falar sobre herança
+
+### Herança
+
+Bom herança na linguagem OOP ou POO é a habilidade de uma classe adiquirir atributos de uma outra classe, assim criando uma classe pai (abstrata) e uma classe filha (específica)
+
+Por exemplo uma classe Eletronico pode ser pai de uma classe Celular, pois, um celular é um eletronico + ...
+
+e antes de irmos ao assunto de como codar as heranças irei ensinar o funcionamento delas dentro do javascript
+
+Javascript é um caso peculiar, pois ela funciona diferente, na mesma natureza dela não ter classes dito em sí, elas também não tem herança em sí. Oque existe no JavaScript é uma herança por protótipos
+
+Dito isso quando se cria uma classe que ganha atributos de outra classe, é como se pegassemos a antiga classe e colocacemos ela dentro de outra
+
+Toda classe tem seu prototype que é o prototipo que os objetos criados pela classe tem que seguir. Normalmente dentro dela tem duas coisas, o construtor da classe e o \__proto__ ou underprototype
+
+O contrutor se refere a própria classe já a underproto se refere ao pai. Apenas passando aqui para lembrar quem underproto é uma variável de referência e não duplica o valor da classe pai, ou seja, não impacta no uso de memória
+
+Falando assim fica muito abstrato vamos ao que ver mais de perto :)
+
+Ok então vamos ver oque é underproto? Underproto é uma variável de referência que liga o objeto a classe do pai, no caso a função construtora.
+
+**OBS:** NAO MEXA NELA QUANDO SE USA CLASSE!
+
+A estrutura da nova classe filha fica no prototype e da classe pai na undeproto 
+
+Ok, um fato para você! Toda classe que você cria, não importa quantas heranças, todos virão do mesmo lugar no final Object()
+
+Isso nós podemos observar no underproto da classe, se você observar nos objetos criados por exemplo nas funções criadoras de pessoas "exemplo anterior", você vera que dentro do underproto do objeto haverá o prototype da classe Pessoa, e se você ver denovo o underproto tera Object  assim criando uma herança de protótipos.
+
+Curiosidade o underproto de Object é undefined ou seja não existe!
+
+Algumas linhas de código para exemplificar para vocês
+
+~~~javascript
+
+Pessoa.prototype.__proto__ == Object.prototype // true
+p = new Pessoa("z", 1)
+p.__proto__ == Pessoa.prototype // true
+p.__proto__.__proto__ == Object.prototype // true
+
+~~~
+
+Com isso temos o conhecimento básico para entender oque é herança de objeto para classe e de uma classe para outra
+
+Vou mergulhar primeiro dentor do assunto de herança de classe para objeto depois de classe para classe.
+
+#### Herança classe objeto
+
+Ok, agora vem o pulo do gato, dentro de uma classe o prototype é dividido dentre todos os objetos ou seja:
+
+~~~javascript  
+Pessoa.prototype.func =  () => console.log("OLA")
+p2 = new Pessoa("z",1)
+p3 = new Pessoa("z",1)
+p2.func == p3.func //true pois a referencia é a mesma
+~~~
+
+Isto ocorre devido ao encadeamento da herança de protótipos, quando chamo algo em um objeto e não exite em sua propriedades ele olha dentro de prototypes, se não tem dentro de underproto e assim por diante
+
+Aos gênios de plantão que já perceberam o potencial disso aqui parabéns, aos que ainda não entenderam, pode relaxar, vou explicar agora
+
+Seguinte, imagina um servidor com 20000 requisições diarias, agora imagina esse servidor rodando nossos códgios da função construtora de Pessoa. A cada 1 requisiçao 1 pessoa nova dentro da memória... 20000 funções falar, instanciadas na memória... Isso é realmente nescessário? A resposta é não! Podemos através do uso do prototype criar um local aonde as funções sejam armazenadas apenas uma vez na memória.
+
+Agora vou dar um exemplo
+
+~~~javascript
+//SEM PROTOTYPE
+function Teste2(){this.test = () => console.log("test")}
+let list_objs = []
+
+console.time("Teste")
+
+for(let i = 0; i< 20000; i++){
+    list_objs.push(new Teste2())
+}
+
+console.timeEnd("Teste")// 5 ~ 9 ms
+
+
+//PROTOTYPE
+function Teste(){}
+Teste.prototype.test = () => console.log("test")
+let list_objs = []
+
+console.time("Teste")
+
+for(let i = 0; i< 20000; i++){
+    list_objs.push(new Teste())
+}
+
+console.timeEnd("Teste")// 2 ~ 4 ms
+
+~~~
+
+Agora vamos para como executar a herança de uma classe para outra
+
+#### Herança classe classe
+
+Eu só sei criar herança nas construtoras e nas classes, nas fábricas acho que isso não existe, pois, todas elas são da classe Object.
+
+Bem vamos começar pela funções construtoras
+
+~~~javascript
+
+
+~~~
+
+E agora vamos para a classe
+~~~javascript
 
 
 
-
- 
+~~~
 
