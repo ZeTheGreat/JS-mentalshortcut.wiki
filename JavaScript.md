@@ -69,8 +69,6 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     11.4 Polimorfismo / Herança
 12. Math  
 13. Array  
-14. Objetos  
-15. Condição  
 16. Date  
 
 
@@ -1055,23 +1053,122 @@ console.timeEnd("Teste")// 2 ~ 4 ms
 
 ~~~
 
+Apenas mais uma observação, caso você use class ele já irá deixar os metodos todos preparados dentro de prototype da classe!
+
 Agora vamos para como executar a herança de uma classe para outra
 
 #### Herança classe classe
 
-Eu só sei criar herança nas construtoras e nas classes, nas fábricas acho que isso não existe, pois, todas elas são da classe Object.
+Eu só sei criar herança nas construtoras e nas classes, nas fábricas **acho** que isso não existe, pois, todas elas são da classe Object.
 
-Bem vamos começar pela funções construtoras
+Bem vamos começar pelas funções construtoras
+
+Para os exemplos criarei classes contendo conta como classe genérica, pai ou Super
+
+E classes conta corrente e conta poupanca para classes especificas ou filho
 
 ~~~javascript
+function Conta(agencia, conta, saldo) { // SuperClass / Classe pai 
+  this.agencia = agencia;
+  this.conta = conta;
+  this.saldo = saldo;
+}
 
+Conta.prototype.sacar = function(valor) {
+  if(valor > this.saldo) {
+    console.log(`Saldo insuficiente, o saldo restante é: ${this.saldo}`);
+    return;
+  }
+
+  this.saldo -= valor;
+};
+
+Conta.prototype.depositar = function(valor) {
+  this.saldo += valor;
+};
+
+function ContaCorrente(agencia, conta, saldo, limite) {
+  Conta.call(this, agencia, conta, saldo);
+  this.limite = limite;
+}
+ContaCorrente.prototype = Object.create(Conta.prototype);
+ContaCorrente.prototype.constructor = ContaCorrente;
+
+ContaCorrente.prototype.sacar = function(valor) {
+  if(valor > (this.saldo + this.limite)) {
+    console.log(`Saldo insuficiente: ${this.saldo}`);
+    return;
+  }
+
+  this.saldo -= valor;
+  this.verSaldo();
+};
+
+function ContaPoupanca(agencia, conta, saldo) {
+  Conta.call(this, agencia, conta, saldo);
+}
+ContaPoupanca.prototype = Object.create(Conta.prototype);
+ContaPoupanca.prototype.constructor = ContaPoupanca;
 
 ~~~
 
-E agora vamos para a classe
+Como se pode observar, primeiro foi criado a função Conta, nela, é criado o modelo básico do objeto, depois vamos e adicionamos a classe Conta dentro de prototype duas função padrão para todos os objetos, sacar e depositar
+
+Para ai então criarmos a primeira Classe filho, ContaCorrente, nela nós chamamos a classe pai através da função call(). Está função por sua vez invoca dentro de um objeto as caracteristicas de uma outra classe.
+
+Logo existe duas linhas para a vinculação do prototype da classe pai, com o prototype da classe filha e a expecificação do constructor. Fazemos isso para vincular as funções do prototype da SuperClase (Conta) no prototype da filha (ContaCorrente), tudo isso na "primeira linha após a função construtora da conta corrente". Depois especificamos o constructor da nossa nova classe como contacorrente, para vincular o objeto a classe "na segunda linha¨ 
+
+Com isso nós fizemos uma herança, através do metodo call chamando as propriedades da classe super, da criação de um prototype contendo o prototype da conta e da expecificação do constructor desse novo prototype.
+
+depois disso é feito uma instanciação de função com o mesmo nome para subscrever o metodo sacar da classe Super, seguido da criação da nova classe ContaPoupanca, que por sua vez foi só criada para mostrar que não havera nenhuma alteração nela, pois ela herda de conta não de conta corrente.
+
+
+E agora vamos para a sintax de classe
+
 ~~~javascript
+class Conta{
+    constructor(agencia, conta, saldo){
+        this.agencia = agencia
+        this.conta = conta 
+        this.saldo = saldo
+    }
+    depositar(valor){
+        this.saldo += valor
+    }
 
+    sacar(valor){
+      if(valor > this.saldo) {
+        console.log(`Saldo insuficiente, o saldo restante é: ${this.saldo}`);
+        return;
+      }
 
+      this.saldo -= valor;
+    }
+
+}
+
+class ContaCorrente extends Conta{
+    constructor(agencia, conta, saldo, limite){
+        super(agencia, conta, saldo)
+        this.limite = limite
+    }
+    sacar(valor){
+       if(valor > this.saldo + this.limite) {
+        console.log(`Saldo insuficiente, o saldo restante é: ${this.saldo}`);
+        return;
+      }
+
+      this.saldo -= valor;
+    }
+}
+
+class ContaPoupanca extends Conta{
+    constructor(agencia, conta, saldo){
+        super(agencia, conta, saldo)
+    }
+}
 
 ~~~
+
+Seguindo o mesmo exemplo porém com a sintax de classes
 
