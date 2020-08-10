@@ -67,9 +67,10 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     11.2 Estrutura  
     11.3 Funções  
     11.4 Polimorfismo / Herança
-12. Math  
-13. Array  
-16. Date  
+12. Sync working...
+13. Regex working...
+14. Dicas working...
+
 
 
 ## Introdução
@@ -958,35 +959,33 @@ Neste exemplo que eu escolhi eu usei através de Symbol, aquele tipo primitivo q
 
 No final cabe a você conhecer as três e escolher a sua forma de programar, cada um com seu gosto e foco. Muitas vezes também vai depender muito do trabalho para quem você irá prestar...
 
-Bem agora que entendemos sobre objetos e classes vou falar sobre herança
+Para continuar nosso aprendizado devemos olhar sobre como os objetos são criados pelas classes e como podemos fazer classes se implementares. Então agora iremos abordar herança
 
 ### Herança
 
-Bom herança na linguagem OOP ou POO é a habilidade de uma classe adiquirir atributos de uma outra classe, assim criando uma classe pai (abstrata) e uma classe filha (específica)
+Bom herança na linguagem POO é a habilidade de uma classe adiquirir atributos de uma outra classe, assim criando herança, uma classe pai (abstrata) e uma classe filha (específica)
 
 Por exemplo uma classe Eletronico pode ser pai de uma classe Celular, pois, um celular é um eletronico + ...
 
 e antes de irmos ao assunto de como codar as heranças irei ensinar o funcionamento delas dentro do javascript
 
-Javascript é um caso peculiar, pois ela funciona diferente, na mesma natureza dela não ter classes dito em sí, elas também não tem herança em sí. Oque existe no JavaScript é uma herança por protótipos
+Javascript é um caso peculiar, pois ela funciona por protótipos. Na mesma natureza dela não ter classes em sí, elas também não tem herança em sí. Oque existe no JavaScript é uma herança por protótipos
 
 Dito isso quando se cria uma classe que ganha atributos de outra classe, é como se pegassemos a antiga classe e colocacemos ela dentro de outra
 
-Toda classe tem seu prototype que é o prototipo que os objetos criados pela classe tem que seguir. Normalmente dentro dela tem duas coisas, o construtor da classe e o \__proto__ ou underprototype
+Toda classe tem seu prototype que é o prototipo que os objetos criados pela classe seguem. Normalmente dentro dela tem duas coisas, o construtor da classe e o \__proto__ ou underprototype
 
 O contrutor se refere a própria classe já a underproto se refere ao pai. Apenas passando aqui para lembrar quem underproto é uma variável de referência e não duplica o valor da classe pai, ou seja, não impacta no uso de memória
 
 Falando assim fica muito abstrato vamos ao que ver mais de perto :)
 
-Ok então vamos ver oque é underproto? Underproto é uma variável de referência que liga o objeto a classe do pai, no caso a função construtora.
+Ok então vamos ver oque é underproto? Underproto é uma variável de referência que liga o objeto a classe do pai, no caso a função construtora. Caso seja uma classe o underproto dela irá apontar para a classe pai dela.
 
-**OBS:** NAO MEXA NELA QUANDO SE USA CLASSE!
-
-A estrutura da nova classe filha fica no prototype e da classe pai na undeproto 
+**OBS:** NAO MEXA NELA QUANDO SE USA CLASSE! Recomendação do MDN
 
 Ok, um fato para você! Toda classe que você cria, não importa quantas heranças, todos virão do mesmo lugar no final Object()
 
-Isso nós podemos observar no underproto da classe, se você observar nos objetos criados por exemplo nas funções criadoras de pessoas "exemplo anterior", você vera que dentro do underproto do objeto haverá o prototype da classe Pessoa, e se você ver denovo o underproto tera Object  assim criando uma herança de protótipos.
+Isso nós podemos observar no underproto das classes, se você observar nos objetos criados por exemplo nas funções criadora de pessoas "exemplo anterior", você vera que dentro do underproto do objeto haverá o prototype da classe Pessoa, e se você ver denovo o underproto tera Object  assim criando uma herança de protótipos.
 
 Curiosidade o underproto de Object é undefined ou seja não existe!
 
@@ -1016,7 +1015,7 @@ p3 = new Pessoa("z",1)
 p2.func == p3.func //true pois a referencia é a mesma
 ~~~
 
-Isto ocorre devido ao encadeamento da herança de protótipos, quando chamo algo em um objeto e não exite em sua propriedades ele olha dentro de prototypes, se não tem dentro de underproto e assim por diante
+Isto ocorre devido ao encadeamento da herança de protótipos, quando chamo algo em um objeto e não exite em suas propriedades ele olha dentro de underproto que seria o prototype da classe , se não encontra denovo vai para o underproto da classe e assim por diante
 
 Aos gênios de plantão que já perceberam o potencial disso aqui parabéns, aos que ainda não entenderam, pode relaxar, vou explicar agora
 
@@ -1112,11 +1111,15 @@ ContaPoupanca.prototype.constructor = ContaPoupanca;
 
 ~~~
 
-Como se pode observar, primeiro foi criado a função Conta, nela, é criado o modelo básico do objeto, depois vamos e adicionamos a classe Conta dentro de prototype duas função padrão para todos os objetos, sacar e depositar
+Como se pode observar, primeiro foi criado a função Conta, nela é criado o modelo básico do objeto, depois adicionei dentro da classe Conta em seu prototype duas função padrão para todos os objetos, sacar e depositar
 
-Para ai então criarmos a primeira Classe filho, ContaCorrente, nela nós chamamos a classe pai através da função call(). Está função por sua vez invoca dentro de um objeto as caracteristicas de uma outra classe.
+Então criarmos a primeira Classe filho, ContaCorrente, nela nós chamamos a classe pai através da função call(). Está função por sua vez invoca dentro de um objeto as propriedades de uma outra classe.
 
-Logo existe duas linhas para a vinculação do prototype da classe pai, com o prototype da classe filha e a expecificação do constructor. Fazemos isso para vincular as funções do prototype da SuperClase (Conta) no prototype da filha (ContaCorrente), tudo isso na "primeira linha após a função construtora da conta corrente". Depois especificamos o constructor da nossa nova classe como contacorrente, para vincular o objeto a classe "na segunda linha¨ 
+Logo após existe duas linhas para a vinculação do prototype da classe pai, com o prototype da classe filha e a expecificação do constructor. Fazemos isso para vincular as funções do prototype da SuperClase (Conta) no prototype da filha (ContaCorrente).
+
+Na primeira linha nós criamos um prototype novo usando a função da clase Object, e usamos o protype da Super classe para pegar as funções da mesma e atribuimos esse prototype no prototype da classe filho
+
+depois nós adicionamos um construtor a esse novo prototype, para que os objetos criados pela classe consiga encontrar a cadeia de heranças
 
 Com isso nós fizemos uma herança, através do metodo call chamando as propriedades da classe super, da criação de um prototype contendo o prototype da conta e da expecificação do constructor desse novo prototype.
 
@@ -1171,4 +1174,10 @@ class ContaPoupanca extends Conta{
 ~~~
 
 Seguindo o mesmo exemplo porém com a sintax de classes
+
+Ufaaa, passamos por classes rapaziada!!!
+
+Agora vamos para uma parte mais tranquila para relaxar nossas cabeças... Bem vindo ao javascript Sincronô
+
+##Sync
 
