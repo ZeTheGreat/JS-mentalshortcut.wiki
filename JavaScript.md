@@ -1179,5 +1179,219 @@ Ufaaa, passamos por classes rapaziada!!!
 
 Agora vamos para uma parte mais tranquila para relaxar nossas cabeças... Bem vindo ao javascript Sincronô
 
-##Sync
+## Sync
 
+Lembra que eu te falei sobre os callbacks? Então essa é a forma antiga de se resolver o paradgima da não sincronidade do javascript. Hoje me dia nós resolvemos esses problemas com promises
+
+Promisses são objetos que podem ser bem sucedido ou mal sucedido ou em resolução "funcionou ou não", porém além disso, elas também podem fazer uma cascata de acontecimentos como nas callback utilizando then e catch
+
+isso fica mais facil quando é visto pelo code, e para facilitar irei resolver o mesmo problema que tivemos nas funções callback
+
+~~~javascript
+function func(qualfunc, tempo){
+    return new Promise((resolve, rejected) => {
+        setTimeout(() =>{
+            if(typeof qualfunc !== "string"){
+                rejected("ERROR")
+                return;
+            }
+            resolve(qualfunc)
+            return;
+        }, tempo)
+    })
+}
+
+func("primeiro", 5000).
+    then(resposta =>{
+        console.log(resposta)
+        return func("segundo", 1000)
+    }).then(resposta =>{
+        console.log(resposta)
+        return func("terceiro", 3000)
+    }).then(resposta => {
+        console.log(resposta)
+    }).catch(er => {console.log("Erro encontrado=>" + er)})
+
+~~~
+
+Explicando o código, a nossa querida func retorna o nosso objeto promise, que por sua vez vai executar uma função. Está função normalmente é inserida como uma arrow function e na maioria dos casos irá reseber resolve e rejected "ou qualquer nome que você quiser", essas duas variáveis irão mostrar para o código quando deu certo e quando deu errado. Quando seu código cair no resolve ele será evocado com o then, quando seu código cair no rejected será evocado pelo catch. Nesse primeiro momento estou abordando apenas o then, e você pode observar que o return do objeto promise executa seu metodo then quando terminado a função e isso faz que tenhamos um ciclo de funções
+
+Você pode brincar com o catch trocando os valores das func exemplo de terceiro para 3 ou primeiro para 1 etc...
+
+Mas eles não pararam por ai, eles decidiram criar uma forma ainda melhor para lidar com nescessidades sincronas, então criaram as duas plavras sync a qual permite uma função rodar de forma sincrona e await que especifica aonde o código da função deve esperar para continuar seu debug.
+
+vamos ao mesmo exemplo porém com async e await
+
+~~~javascript
+
+function func(qualfunc, tempo){
+    return new Promise((resolve, rejected) => {
+        setTimeout(() =>{
+            if(typeof qualfunc !== "string"){
+                rejected("ERROR")
+                return;
+            }
+            resolve(qualfunc)
+            return;
+        }, tempo)
+    })
+}
+
+async function rodar(){
+    try{
+        const func1 = await func("um", 2000)
+        console.log(func1)
+        const func2 = await func("dois", 1000)
+        console.log(func2)
+        const func3 = await func("tres", 500)
+        console.log(func3)
+    }
+    catch (er){
+        console.log("ERRO " + er)
+    }
+}
+rodar()
+
+~~~
+
+Pronto olha que sintax linda! criamos uma função que permite vairáveis await através da keyword async, depois usando um try rodamos nossa promisse, e caso alguma delas não de certo, elas irão terminar no catch
+
+Uma nota apenas, no default das promises todas elas irão parar quando uma voltar rejected
+
+Agora irei falar sobre algumas ferramentas super legais que existem dentro das promisses
+
+   * all - > executa uma lista de promisses, e só entrega o resultado quando todas terminarem, se uma promise for rejeitada todas serão
+
+    * race - > executa uma lista de promisses e só entrega a primeira promisse
+    
+    * resolve - > retorna o valor de sucesso de uma função
+    
+    * reject - > retorna o valor de fracasso de uma função
+
+Agora irei exemplificar em código essas funções
+
+~~~javascript
+// função promisse para executar os exemplos
+function func(qualfunc, tempo){
+    return new Promise((resolve, rejected) => {
+        setTimeout(() =>{
+            if(typeof qualfunc !== "string"){
+                rejected("ERROR")
+                return;
+            }
+            resolve(qualfunc)
+            return;
+        }, tempo)
+    })
+}
+
+
+const promiselist = [
+    'ola',
+    func("1", 3000),
+    func("2", 4000),
+    func("3", 2000)
+]
+// all
+Promise.all(promiselist) // isso resultara numa promisse com 4 valores, aproveite e já
+// de uma olhada dentro do objeto promise, olha o status (andamento, rejeitada, fulfilled)
+// Também olhe aonde se encontra os valores
+// Outra coisa dentro da promiselist haverá também todas as promisses resolvidas separadas
+
+// race
+Promise.race(promiselist) // isso executara todas as promisses e irá devolver a 
+// primeira que concluir sua execução, só um adendo todos valores normais são resolvidos
+
+//resolve e rejected
+function baixapagina(page){
+    if(page)
+        return Promise.resolve("Pagina carregada") //  ou Promise.rejected("string")
+    return Promise((acp,rej) => {...Carregar a Página...})
+} // Este exemplo serve para você observar como o resolve pode ser útil
+// neste caso você que já programou toda uma base para resolver as promisses 
+// não precisa fazer um if fora caso a pagina já exista
+
+~~~
+
+Essas ferramentas são muito utilizadas em requests, ou seja quando se precisa de algo de fora do seu código e que você chama através um pedido http
+
+Caso não conheça quais são os códigos de status http de uma olhada  [link](https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Status)
+
+até onde eu sei existe dois tipos padrões de request no javascript o xml que é antigo e o fetch mais novo. Vale a pena ir no MDN depois dar uma olhada neles
+
+Eu não uso nenhum dos dois hoje em dia, pois existem ferramentas que facilitam essas requisições, a minha predileta é Ajax do Jquery, porém existem pessoas que usam o Axios e ai vai por outros
+
+Neste local irei exemplificar como utilizar os dois nativos do javascript o XML e o fetch
+
+~~~javascript
+
+const request = obj => {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open(obj.method, obj.url, true);
+    xhr.send();
+
+    xhr.addEventListener('load', () => {
+      if(xhr.status >= 200 && xhr.status < 300) {
+        resolve(xhr.responseText);
+      } else {
+        reject(xhr.statusText);
+      }
+    });
+  });
+};
+
+const objConfig = {
+    method: 'GET', // POST, DELETE ou UPDATE
+    url: 'link' // LINK
+};
+
+request(objConfig).then(res => console.log(res)).catch(er => console.log(er))
+
+~~~
+
+Explicarei o código acima, primeiro este código é um xmlhttprequest, ele tem que ser envolvido em uma Promise para que o código não execute antes do termino da requisição, após isso temos que falar para o objeto xhr qual sera o metodo, ou seja get, post, delete ou update, depois falamos a url, ou seja o link daonde ele pega a informação
+
+Após isso colocamos um listener, que dispara quando o arquivo ser carregado ou load. Quando esse trigger é disparado verificamos o status do request e usamos o comando de promisse normal, neste exemplo eu uso then e catch
+
+~~~javascript
+
+var myHeaders = new Headers(); // Isso é para caso precise passar alguma chave de acesso
+                               // Nunca usei isso com maestria para ser sincero
+
+var myInit = { method: 'GET',  // POST, DELETE ou UPDATE
+               headers: myHeaders };
+
+async function func(){
+    try{
+        const response = await fetch("link", myInit) 
+        if(response.status >= 200 && response.status < 300) throw new Error('Erro no req')
+        const text = await response.text() // blob(), json() existem varias formas para 
+        //obter os dados
+        console.log(text)
+    } catch er{
+        console.log(er)
+    }    
+}
+
+~~~
+
+Já neste exemplo eu uso o fetch, está função não precisa estar em volta de uma promise, pois ela já devolve uma. Esse modo que eu fiz é apenas para mostrar algumas possibilidades, porém, existem tantas que eu nem vou tentar falar kkkk
+
+Continuando crio um objeto contendo o formato do meu request e apenas insiro dentro do fetch o link e o objeto de configuração
+
+Como você deve ter reparado neste exemplo usei o async await try catch. Uma peculiaridade do fetch é que ele devolve uma promisse, ou seja, antes de acessar a informação você deve rodar outra função que resultara na informação. Essas funções podem ser blob, json, text etc... 
+Essas funções vão variar do tipo de dado que você está requirindo
+
+No código antes de você acessar a informação em si é recomendavel voce verificar o status do seu response, como é feito. Uma coisa que pode te levantar duvida é o throw new Error(), está classe irá ativar o trigger do catch e dara erro na função
+
+Esses códigos você não podera testar no seu navegador, eles são apenas para você entender o básico do funcionamento dos request, para mais informações olhem o MDN 
+
+[Fetch API](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch)
+[XmlHTTPRequest](https://developer.mozilla.org/pt-BR/docs/Web/API/XMLHTTPRequest)
+
+**OBS**:Uma ultima observação, entre o async await e o then catch. Saiba os dois, pois muitas vezes um vai ser melhor que o outro, vai depender muiiito do contexto!
+
+## Regex
+
+## Dicas
