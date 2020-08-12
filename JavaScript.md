@@ -1183,9 +1183,9 @@ Agora vamos para uma parte mais tranquila para relaxar nossas cabeças... Bem vi
 
 Lembra que eu te falei sobre os callbacks? Então essa é a forma antiga de se resolver o paradgima da não sincronidade do javascript. Hoje me dia nós resolvemos esses problemas com promises
 
-Promisses são objetos que podem ser bem sucedido ou mal sucedido ou em resolução "funcionou ou não", porém além disso, elas também podem fazer uma cascata de acontecimentos como nas callback utilizando then e catch
+Promises são objetos que podem ser bem sucedido ou mal sucedido ou em resolução "funcionou ou não ou em progresso", isso possibilita que elas possam fazer uma cascata de acontecimentos como nas callback
 
-isso fica mais facil quando é visto pelo code, e para facilitar irei resolver o mesmo problema que tivemos nas funções callback
+Sua utilização é bem diferente das funções callback, e para mostrar na pratica as promise suas funções, usarei do mesmo exemplo da callback
 
 ~~~javascript
 function func(qualfunc, tempo){
@@ -1214,11 +1214,11 @@ func("primeiro", 5000).
 
 ~~~
 
-Explicando o código, a nossa querida func retorna o nosso objeto promise, que por sua vez vai executar uma função. Está função normalmente é inserida como uma arrow function e na maioria dos casos irá reseber resolve e rejected "ou qualquer nome que você quiser", essas duas variáveis irão mostrar para o código quando deu certo e quando deu errado. Quando seu código cair no resolve ele será evocado com o then, quando seu código cair no rejected será evocado pelo catch. Nesse primeiro momento estou abordando apenas o then, e você pode observar que o return do objeto promise executa seu metodo then quando terminado a função e isso faz que tenhamos um ciclo de funções
+Explicando o código, a nossa querida func retorna o nosso objeto promise, que por sua vez vai executar uma função. Está função normalmente é inserida como uma arrow function e na maioria dos casos irá receber resolve e rejected "ou qualquer nome que você quiser", essas duas variáveis irão mostrar para o código quando deu certo e quando deu errado. Quando seu código cair no resolve ele será evocado com o then, quando seu código cair no rejected será evocado pelo catch. Podemos observar que o return do objeto promise executa seu metodo then quando terminado a função e isso faz que tenhamos um ciclo de funções
 
-Você pode brincar com o catch trocando os valores das func exemplo de terceiro para 3 ou primeiro para 1 etc...
+Você pode brincar com o catch trocando os valores das func exemplo de terceiro para 3 ou primeiro para 1 etc... o importante que para cair no catch é nescessario que caia no rejected para simular um erro
 
-Mas eles não pararam por ai, eles decidiram criar uma forma ainda melhor para lidar com nescessidades sincronas, então criaram as duas plavras sync a qual permite uma função rodar de forma sincrona e await que especifica aonde o código da função deve esperar para continuar seu debug.
+Mas as soluções não pararam por ai, os deuses do javascript decidiram criar uma forma ainda melhor para lidar com nescessidades sincronas, então criaram as duas plavras sync a qual permite uma função rodar de forma sincrona e await que especifica aonde o código da função deve esperar para continuar seu debug.
 
 vamos ao mesmo exemplo porém com async e await
 
@@ -1254,15 +1254,15 @@ rodar()
 
 ~~~
 
-Pronto olha que sintax linda! criamos uma função que permite vairáveis await através da keyword async, depois usando um try rodamos nossa promisse, e caso alguma delas não de certo, elas irão terminar no catch
+Pronto olha que sintax linda! criamos uma função que permite vairáveis await através da keyword async, depois usando um try rodamos nossas promisse's, e caso alguma delas não de certo, elas irão terminar no catch
 
-Uma nota apenas, no default das promises todas elas irão parar quando uma voltar rejected
+Uma nota, no default das promises todas elas irão parar quando uma voltar rejected
 
-Agora irei falar sobre algumas ferramentas super legais que existem dentro das promisses
+Agora irei falar sobre algumas ferramentas super legais que existem dentro das promises
 
-   * all - > executa uma lista de promisses, e só entrega o resultado quando todas terminarem, se uma promise for rejeitada todas serão
+   * all - > executa uma lista de promises, e só entrega o resultado quando todas terminarem. Se uma promise for rejeitada todas serão
 
-    * race - > executa uma lista de promisses e só entrega a primeira promisse
+    * race - > executa uma lista de promises e só entrega a primeira promise que terminar. Não para as demais promisses
     
     * resolve - > retorna o valor de sucesso de uma função
     
@@ -1285,7 +1285,8 @@ function func(qualfunc, tempo){
     })
 }
 
-
+// uma promisse depois que resolvida não voltara sozinha ao estado de espera, então não 
+// saia executando as funções com a mesma lista
 const promiselist = [
     'ola',
     func("1", 3000),
@@ -1296,11 +1297,11 @@ const promiselist = [
 Promise.all(promiselist) // isso resultara numa promisse com 4 valores, aproveite e já
 // de uma olhada dentro do objeto promise, olha o status (andamento, rejeitada, fulfilled)
 // Também olhe aonde se encontra os valores
-// Outra coisa dentro da promiselist haverá também todas as promisses resolvidas separadas
+// Outra coisa dentro da promiselist haverá também todas as promises resolvidas separadas
 
 // race
-Promise.race(promiselist) // isso executara todas as promisses e irá devolver a 
-// primeira que concluir sua execução, só um adendo todos valores normais são resolvidos
+Promise.race(promiselist) // isso executara todas as promises e irá devolver a 
+// primeira que concluir sua execução, só um adendo todas promises são resolvidos
 
 //resolve e rejected
 function baixapagina(page){
@@ -1308,7 +1309,7 @@ function baixapagina(page){
         return Promise.resolve("Pagina carregada") //  ou Promise.rejected("string")
     return Promise((acp,rej) => {...Carregar a Página...})
 } // Este exemplo serve para você observar como o resolve pode ser útil
-// neste caso você que já programou toda uma base para resolver as promisses 
+// neste caso você que já programou toda uma base para resolver as promises 
 // não precisa fazer um if fora caso a pagina já exista
 
 ~~~
@@ -1352,7 +1353,7 @@ request(objConfig).then(res => console.log(res)).catch(er => console.log(er))
 
 Explicarei o código acima, primeiro este código é um xmlhttprequest, ele tem que ser envolvido em uma Promise para que o código não execute antes do termino da requisição, após isso temos que falar para o objeto xhr qual sera o metodo, ou seja get, post, delete ou update, depois falamos a url, ou seja o link daonde ele pega a informação
 
-Após isso colocamos um listener, que dispara quando o arquivo ser carregado ou load. Quando esse trigger é disparado verificamos o status do request e usamos o comando de promisse normal, neste exemplo eu uso then e catch
+Após isso colocamos um listener, que dispara quando o arquivo foi carregado ou load. Quando esse trigger é disparado verificamos o status do request e usamos o comando de promisse normal, neste exemplo eu uso then e catch
 
 ~~~javascript
 
@@ -1393,5 +1394,120 @@ Esses códigos você não podera testar no seu navegador, eles são apenas para 
 **OBS**:Uma ultima observação, entre o async await e o then catch. Saiba os dois, pois muitas vezes um vai ser melhor que o outro, vai depender muiiito do contexto!
 
 ## Regex
+
+Agora vamos para uma parte muito interessante do javascript que são as expressões regulares. 
+Expressões regulares ou Regex são strings para pesquisas em textos grandes
+
+Por exemplo imagina nós tenhamos um texto GIGANTESCOOOO, e precisacemos passar um for ou while em todas as frases/caractéres, isso poderia ser muito complexo quando por exemplo, de um texto grande você precisase tirar todos os e-mails
+
+Imagina só a quantidade de tipos de e-mail... Bem não seria facil, porém com Regex isso se torna um pouco mais acessível
+
+Regex é uma palavra em torno de /barras/, elas são uppercase sensitive, ou seja faz diferença se a letra é maiuscula. Caso não seja específicado o Regex irá parar na primeira ocorrencia do texto
+
+Regex não precisa ser apenas uma palavra existente no texto, existe diversos tipos de códigos que você pode expressar dentro deles, por exemplo /[a-z]/ siginifica um regex desde a até z.
+
+Regex é uma coisa GIGANTE dentro do javascript e vale a pena você dar uma olhadinha e fazer algumas anotações para deixar na ponta da lapis, mas aqui vou ressaltar as que eu mais uso em meus estudos e práticas
+
+Agora vou fazer uma lista com o nome e uma pequena explicação, e darei alguns padrões que eu uso ai no mundo a fora
+
+Só lembrando existe MUITO MAIS QUE ISSO, esses são apenas oq eu lembro, para ter uma noção completa veja no [MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_Expressions)
+
+#### Base
+Esses são os formatos padrões dentro do Regex
+
+* [] ou conjunto -> isto representa um intervalo de valores ou como o nome diz conjunto
+* \- ou range -> determina dentro de um cojunto o tamanho dele tipo [a-z] "a até z"
+* [^] ou cojunto negação -> a mesma coisa de um cojunto porém afirmando com negação
+* ^ ou começa com -> fora do conjunto o ^ é uma exmpressão que diz que o regex tem que começar com
+* $ ou termina com -> a mesma coisa do ^, porém, para terminar. Normalmente tanto $ quanto ^ são utilizados em formulários, elas também melhoram o uso da memória
+* () ou grupo -> permite ao regex ser flexivel e também permite a referencia com $ exemplo abaixo
+* \ ou caracter scape -> faz que o próximo caracter não seja lido na ponta da lingua como por exemplo os anteriores que caso sem o \ seria apenas uma letra
+* | ou ou -> o ou da regex kkkk
+* (:?) ou não salva -> serve para não salvar o grupo para economizar memória, pois muitas vezes criamos grupos e não reutilizaremos ele depois
+
+#### Keywords
+Keywords são atalhos para expressões que utilizamos muito dentro de Regex
+
+* \w ou Word -> [a-z], [A-Z] e [0-9] e _ tudo que é letra, oque não entra é caracter especial
+* \W ou noWord -> é a negação do \w
+* /d ou numbers -> tudo que é numero vem aki
+* \D ou nonumbers -> tudo que não é número
+* \s ou space -> espaço em branco como própio nome kkk. Seja ele tab ou qualquer outro tipo de espaço
+* /n ou quebra de linha -> pega tudo que quebra linha
+* /f ou avanço de página -> pega avanços de página
+* \S ou nospace -> tudo que não é espaço
+* . ou qualquer caracter -> QUALQUER CARACTER menos quebra de linha
+* \u ou unicode -> serve para você poder utilizar code unicode dentro de seu regex
+
+#### Quantificadores
+Qualificadores servem para verificar a quantidade de ocorrências dentro do regex, por exemplo, se dentro do regex estiver /2{1,3}/ ele ira verificar se a string tem "2", "22", "222"
+
+* \* ou {0, n} -> serve para verificar se existe nenhuma ou infinitas ocorrencias do regex a esquerda
+* \+ {1, n} -> serve para veriicar se existe uma ou infinitas ocorrencias do regex a esquerda
+* ? {0, 1} -> serve para verificar se existe nenhuma ou uma ocorrencia do regex a esquerda, pelo fator dele ser limitado a 1, algumas vezes ele é usado no regex para tranformar a requisição  em uma requisição lazy, isso significa que o regex irá parar o quanto antes possível
+* {mim, max} -> serve para verificar se existe minimo ou máximo ocorrencia do regex a esquerda
+
+#### Flags
+Flags são letras pós Regex que servem para determinar o padrão/funcionamento do mesmo
+
+* g ou global -> faz que o regex corra até o final da string, pois o padrão é até a primeira ocorrencia
+* m ou multiline -> faz que o regex rode separadamente para cada linha
+* i ou insensitive -> faz que o regex seja insensitive a lower ou uppercase (Caixa alta)
+
+#### Retrovisor
+Retrovisor é a habilidade do regex de reutilizar um grupo determinado antes em código, lembra que eu falei da expressão :?, então ela não salva o grupo em memória, pois, o padrão é salvar.
+
+Quando um grupo é salvo na memória ele pode ser reutilizado atravez da \numero do grupo. Aki um exemplo: /<(\w+)?>.+?<\/\1?>/, este exemplo é um regex que pega blocos html e o \1 é um retrovisor do primeiro grupo (\w+)
+
+#### Lookarround
+Lookarround serve para verificar o regex sem consumilo, ou seja, um regex dentro do regex que não voltara resultado, isso é muito efetivo para quando você tiver uma flag dizendo sim ou não, porém você não precisará dessa flag no seu código. Ela por padrão tem que estar dentro de um grupo
+
+Este intra regex são divididos em quatro 
+
+* (?=) ou Positive lookahead -> Verifica se no final da linha ou texto encontra o regex que você escreveu dentro do grupo e as devolve
+* (?!) ou Negative lookahead -> Verifica se no final da linha ou texto encontra o regex que você escreveu dentro do grupo e NÃO as devolve
+* (?<=) Positive lookbehind -> Verifica se no começo da linha ou texto encontra o regex que você escreveu dentro do grupo e as devolve
+* (?<!) Negative lookbehind -> Verfica se no começo da linha ou texto encontra o regex que você escreve dentro do grupo e NÃO as devolve
+
+Como dito antes agora alguns exemplos que você pode acabar utilizando mundo a fora ai
+
+~~~javascript
+// Encontra todas as palavras
+const palavrasRegEx = /([\wÀ-ú]+)/g
+
+// Não números
+const naoNumerosRegEx = /\D/g
+
+// Valida IP
+/((25[0-5]|2[0-4][0-9]|1\d{2}|[1-9]\d|\d)(\.)){3}(25[0-5]|2[0-4][0-9]|1\d{2}|[1-9]\d|\d)/g
+
+// Valida CPF
+/(?:\d{3}\.){2}\d{3}-\d{2}/g
+
+// Valida telefones
+/^(\(\d{2}\)\s*)?(9\s*)?(\d{4})-(\d{4})$/g
+
+// Validar senhas fortes
+/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%\]\)]).{8,}$/g
+
+// Validar e-mail NÃO perfeito porém funcional
+ /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+
+~~~
+
+O regex não entende uma letra como por exemplo "a", como simplismente "a", ele entende como 97, pois este valor é equivalente a letra "a" dentro da tabela unicode, então as vezes na hora de criar seus ranges valerá a pena você dar uma olhada na lista unicode e achar seus ranges, aki esta o [link](https://en.wikipedia.org/wiki/List_of_Unicode_characters)
+
+Mas você provavelmente deve estar se perguntando, MAS COMO EU USO ISSO AI? 
+Bem existe algumas funções dentro dos objetos string ou regex que você insere seu regex ou string, que permitem esse funcionamento.
+
+Essas funções são diversas, porém, irei abordar as que EU CONHEÇO, para mais informa... você ja sabe né [MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_Expressions)
+
+* reg.exec(str) -> volta uma lista contendo todas as ocorrências do regex dentro da string 
+* str.test() -> volta true caso o regex tenha ocorrências dentro da string
+* str.split() -> volta uma lista contendo as substrings cortadas aonde ocorre o seu regex
+* str.match(reg) -> volta uma lista contendo todas as ocorrênias do regex dentro da string
+* str.replace(reg, "str") -> recebe um regex e aonde ele acontecer dentro da string troca pelo segundo valor que é uma string. Existe uma coisa também, lembra os grupos ()? então eles podem ser usados nessa função basta dentro da string que você inserir dentro da função colocar $ e o numero do grupo ex: "$1"
+
+Apenas um adendo dentro da função exec e a função match, elas tem outra forma de executar quando o regex não tem a flag g ou global. Quando não existe essa flag dentro do regex oque ocorre é que ele volta uma lista contendo primeiro a ocorrência, depois o index inicial da ocorrência e por final a string toda
 
 ## Dicas
