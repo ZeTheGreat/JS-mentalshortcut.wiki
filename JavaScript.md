@@ -1100,7 +1100,6 @@ ContaCorrente.prototype.sacar = function(valor) {
   }
 
   this.saldo -= valor;
-  this.verSaldo();
 };
 
 function ContaPoupanca(agencia, conta, saldo) {
@@ -1508,6 +1507,138 @@ Essas funções são diversas, porém, irei abordar as que EU CONHEÇO, para mai
 * str.match(reg) -> volta uma lista contendo todas as ocorrênias do regex dentro da string
 * str.replace(reg, "str") -> recebe um regex e aonde ele acontecer dentro da string troca pelo segundo valor que é uma string. Existe uma coisa também, lembra os grupos ()? então eles podem ser usados nessa função basta dentro da string que você inserir dentro da função colocar $ e o numero do grupo ex: "$1"
 
-Apenas um adendo dentro da função exec e a função match, elas tem outra forma de executar quando o regex não tem a flag g ou global. Quando não existe essa flag dentro do regex oque ocorre é que ele volta uma lista contendo primeiro a ocorrência, depois o index inicial da ocorrência e por final a string toda
+Apenas um adendo dentro da função exec e a função match, elas tem outra forma de executar quando o regex não tem a flag g ou global ou quando se coloca uma string dentro do metodo(Sim podemos usar uma string neste metodo). Quando não existe essa flag dentro do regex oque ocorre é que ele volta uma lista contendo primeiro a ocorrência, depois o index inicial da ocorrência e por final a string toda
 
 ## Dicas
+
+Agora iremos para as considerações finais!!
+
+Eu falei para vocês a maioria das coisas que eu sabia dentro do mundo do javascript, claro que eu não consegui abordar tudo e nem fui muito didático. Mas isso de certa forma é proposital, pois meu desejo aqui como dito antes é de isso ser um shortcut para acessar a base das informações, porque as vezes nós esquecemos algumas coisas fundamentas da linguagem
+
+Chega de enrrolação vamos para as DICAS!!!! * - * 
+
+Seguinte nessa estapa irei falar sobre algumas funções de diversos objetos dentro do javascript que podem te salvar de um trabalhão, e também irei falar sobre algumas peculiaridades do JS
+
+Começarei por:
+#### String
+Bem as strings como você ja sabe podem ser criadas através de "", '' ou ``, porém, oque talvez voce ainda não tenha pego através dos exemplos é que existe um formato de string ``, que permite a inserção de código javascript dentro dele
+
+~~~javascript
+`Òla eu sou uma ${"strin" + "g"}`
+~~~
+
+
+Próxima coisa é, strings permitem a nós iterarmos sobre ela através de index, um adendo você não pode alterar o valor de apenas uma das casas. E também se pode descobrir o tamanho da stirng digitando "lenght" dentro dos colchetes ou .lenght depois da string.
+
+
+~~~javascript
+const string = "String"
+string[0] // S
+string[1] // t
+string[2] // r 
+string[3] // i
+string[4] // n
+string[5] // g
+string[5] = "p"
+string // String
+string["length"] // 6
+string.lenght // 6
+~~~
+
+Agora vamos para as funções presente dentro de uma string.
+* slice(str, end) -> corta uma string do index inicial até a final, caso só passe o começo, sera do começo até o final da stirng 
+* concat() -> une duas ou mais string é so ir colocando como argumentos da função
+* search() -> Este pode receber um regex ou uma string e ele volta o index inicial da ocorrência da pesquisa, quando não encontra volta -1
+* indexOf() -> parecido com search porém você pode expecificar como segundo parametro daonde você começa a pesquisa
+* lasIndexOf -> parecido com indexOf() porém inverido começa no final
+* split() -> divide uma string quando encontrar uma string que você inserir, também pode colocar um segundo valor que limita a quantidade de divisões voltadas
+* charAt() -> pega o valor correspondente  ao index dentro da stirng parecido com []
+* charCodeAt() -> volta o valor em unicode correspondente ao index
+
+Agora trarei alguns exemplos para facilitar a absorção
+
+~~~javascript
+//Strings
+const string = "String"
+const str = "str"
+const exp = "aaaabaaaabaaaa"
+//slice
+string.slice(2) // ring
+string.slice(2,3) // r
+string.slice(2,2) // ""
+// concat
+str.concat(" ", string)
+// search
+str.search("t") // 1
+str.search("tri") // 1
+str.search(/t/) // 1
+str.search("z") // -1
+// indexOf
+exp.indexOf("b") // 5
+exp.indexOf("b", 6) // 11 
+// lastIndexOf
+exp.lastIndexOf("b") // 11
+exp.lastIndexOf("b",6) // 5
+// split
+exp.split("b") // ["aaaa", "aaaa", "aaaa"]
+exp.split("b",1) // ["aaaa"]
+// charAt
+str.charAt(1) // t
+// charCodeAt
+str.charCodeAt(1) // 116
+~~~
+
+Pronto! agora vamos para os numbers e math
+
+#### Math & Number
+
+Vamos começar pela lista dos Numbers
+* toString() -> passa o numero para string
+* toFixed() -> passa o número para string e você escolhe quantas casas você quer passar como paramêtro
+* Number.isInteger() -> verifica se o numero que sera inserido como argumento é um número 
+* Number.isNaN() -> verifica se o valor passado por argumento do metodo é Not a Number
+* Number.isFinite() -> verifica se o valor passado nos argumentos do metodo é finito
+
+Agora os exemplos
+
+~~~javascript
+//numeros
+const num1 = 1
+const num2 = 3
+const num3 = 15.55
+// toString
+num3.toString() // "15.55"
+// toFixed
+num3.toFixed() // "15"
+num3.toFixed(2) // "15.55"
+// isInteger
+Number.isInteger("aaa") // false
+Number.isInteger() // false
+Number.isInteger(num1) // true
+Number.isInteger(2) // true
+// isNaN
+Number.isNaN(2) // false
+Number.isNaN("ola") // false
+Number.isNaN(2*"ola") // true
+// isFinite
+Number.isFinite(num1) // true
+Number.isFinite("a") // false
+Number.isFinite() // false
+Number.isFinite(Infinity) // false
+~~~
+
+Agora vamos falar sobre as dicas matemáticas
+
+* floor() -> arredonda para baixo o número
+* ceil() -> arrredonda para cima o número
+* round() -> arredonda o numero para o mais próximo possiel, no caso de 5 arredonda para cima
+* max() ->
+* mim() ->
+* random() -> devolve um valor entre 0 e 1 totalmente aleatório
+
+
+
+
+
+
+
