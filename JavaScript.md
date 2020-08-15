@@ -1258,7 +1258,7 @@ Pronto olha que sintax linda! criamos uma função que permite vairáveis await 
 Uma nota, no default das promises todas elas irão parar quando uma voltar rejected
 
 Agora irei falar sobre algumas ferramentas super legais que existem dentro das promises
-
+ ### ARRUMARRRRRRRRRRRRRRRRRRRRRRRRR
    * all - > executa uma lista de promises, e só entrega o resultado quando todas terminarem. Se uma promise for rejeitada todas serão
 
     * race - > executa uma lista de promises e só entrega a primeira promise que terminar. Não para as demais promisses
@@ -1632,11 +1632,96 @@ Agora vamos falar sobre as dicas matemáticas
 * floor() -> arredonda para baixo o número
 * ceil() -> arrredonda para cima o número
 * round() -> arredonda o numero para o mais próximo possiel, no caso de 5 arredonda para cima
-* max() ->
-* mim() ->
+* max()  -> pega todos valores passados no metodo é volta o maior
+* mim() -> pega todos valores passados no metodo é volta o menor
 * random() -> devolve um valor entre 0 e 1 totalmente aleatório
 
+~~~javascript
 
+function getRandomInt(min, max) {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min)) + min;
+} // função que volta um inteiro aleatório entre mim e max
+Math.floor(2.9) // 2
+Math.ceil(2.1) // 3
+Math.round(2.9) // 3
+Math.round(2.1) // 2
+Math.round(2.5) // 3
+Math.max(1,2,3) // 3
+Math.min(1,2,3) // 1
+Math.min() // infinity
+Math.max() // -infinity
+~~~
+
+Agora que passei pelos valores do tipo primitivo, irei começar com as dicas dos objetos de referência, começaremos com Array
+
+#### Array
+
+Como de costume irei passar algumas funções da classe pai dos objetos array e repassar o spread operator (...)
+
+* push() -> adiciona um valor no final da lista e volta o tamanho da lista como resultado
+* unshift() -> adiciona um valor no começo da lista e volta o tamanho da lista como resultado
+* pop() -> retira um valor do final da lista e o volta como resultado da função
+* shift() -> retira um valor do começo da lista e o volta como resultado da função
+*  join() -> Volta uma string contendo todos os valores, se passa uma string dentro da função como parametro para ser o separador dos valores, por padrão é ,
+*  splice() -> altera o conteúdo de uma lista, adicionando novos elementos enquanto remove elementos antigos.
+*  reduce() -> é uma função criada para reduzir os valores da lista em apenas 1, ela funciona através da inserção de uma função
+*  delete -> uma palavra que se colocado na invocação do valor da lista deixa o valor empty 
+* ...[1,2] -> spread operator, é um operador que faz a destruturação da lista, básicamente desmonta a lista em todos seus valores
+
+~~~javascript
+let lista = []
+lista.push(1) // [1]
+lista.push(2) // [1, 2]
+lista.unshift(3) // [3,1,2]
+let res = lista.shift() // [1,2]  res = 3
+res = lista.pop() // [1] res = 2
+
+// lembra do exemplo max e mim? então vou usar ele aqui combinando com spread operator
+let listas = [1,2,3,4]
+Math.max(...listas) // 4 o spread jogou todos os valores dentro da função como valores separados
+
+//splice é uma função que tem 4 inputs, 1 é o index que se deve começar
+// segundo valor quantidade de valores a serêm removidos
+// depois um spread operator que vai receber quanto valores você quiser para colocar de volta
+
+let list = [1,2,3,4];
+
+let result = list.splice(1, 0, 10);
+//list [1,10,2,3,4]
+//result []
+
+
+result = list.splice(3, 1);
+//list [1,10,2,4]
+//result [3]
+
+result = list.splice(2, 1, 5);
+//list [1,10,5,4]
+//result [2]
+
+result = list.splice(0, 2, 2, 2, "ex");
+//list [2,2,"ex",5,4]
+//result [1,10]
+
+result = list.splice(3, 300);
+//list [2,2,"ex"]
+//result [5,4]
+
+
+// reduce como dito antes funciona quando é inserido uma função
+// essa função recebe 4 valores acumulador, valorAtual, index, array
+// acumulador é um valor que como próprio nome diz vai de função em função atravez do return
+// valorAtual é o valor atual da iteração do laço
+// index é o indice que o valor atual se encontra
+// e o array é o array inteiro que se esta trabalhando com reduce
+
+[0, 1, 2, 3, 4].reduce(function(acumulador, valorAtual, index, array) {
+  return acumulador + valorAtual; // valorAtual === array[index]
+});
+// 10
+~~~
 
 
 
