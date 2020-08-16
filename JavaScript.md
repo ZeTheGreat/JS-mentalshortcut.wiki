@@ -66,33 +66,33 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     10.4 break, cotinue  
 11. Classe  
     11.1 Introdução  
-    11.2 Funções Construtoras
-    11.3 Funções Fábricas 
-    11.4 Classe
-    11.5 Herança
-    11.6 Herança classe objeto
-    11.7 Herança classe classe
-12. Sync
-    12.1 Promisse
-    12.2 Sync Await
-    12.3 XMLHTTPREQUEST
-    12.4 fetch
-13. Regex 
-    13.1 Base
-    13.2 Keywords
-    13.3 Quantificadores
-    13.4 Flags
-    13.5 Retrovisor
-    13.6 Lookarround
-14. Dicas
-    14.1 String
-    14.2 Math & Number
-    14.3 Array
-    14.4 Object
-    14.5 Desustruração
-    14.6 Date
-    14.7 Utilidades do javascript
-15. Conclusão e referência
+    11.2 Funções Construtoras 
+    11.3 Funções Fábricas  
+    11.4 Classe 
+    11.5 Herança 
+    11.6 Herança classe objeto 
+    11.7 Herança classe classe 
+12. Sync 
+    12.1 Promisse 
+    12.2 Sync Await 
+    12.3 XMLHTTPREQUEST 
+    12.4 fetch 
+13. Regex  
+    13.1 Base 
+    13.2 Keywords 
+    13.3 Quantificadores 
+    13.4 Flags 
+    13.5 Retrovisor 
+    13.6 Lookarround 
+14. Dicas 
+    14.1 String  
+    14.2 Math & Number 
+    14.3 Array 
+    14.4 Object 
+    14.5 Desustruração 
+    14.6 Date 
+    14.7 Utilidades do javascript 
+15. Conclusão e referência 
 
 
 
