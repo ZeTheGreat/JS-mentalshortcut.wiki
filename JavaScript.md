@@ -1283,14 +1283,11 @@ Pronto olha que sintax linda! criamos uma função que permite vairáveis await 
 Uma nota, no default das promises todas elas irão parar quando uma voltar rejected
 
 Agora irei falar sobre algumas ferramentas super legais que existem dentro das promises
- ### ARRUMARRRRRRRRRRRRRRRRRRRRRRRRR
-   * all - > executa uma lista de promises, e só entrega o resultado quando todas terminarem. Se uma promise for rejeitada todas serão
 
-    * race - > executa uma lista de promises e só entrega a primeira promise que terminar. Não para as demais promisses
-    
-    * resolve - > retorna o valor de sucesso de uma função
-    
-    * reject - > retorna o valor de fracasso de uma função
+* all - > executa uma lista de promises, e só entrega o resultado quando todas terminarem. Se uma promise for rejeitada todas serão
+* race - > executa uma lista de promises e só entrega a primeira promise que terminar. Não para as demais promisses
+* resolve - > retorna o valor de sucesso de uma função
+* reject - > retorna o valor de fracasso de uma função
 
 Agora irei exemplificar em código essas funções
 
@@ -1381,7 +1378,7 @@ Explicarei o código acima, primeiro este código é um xmlhttprequest, ele tem 
 
 Após isso colocamos um listener, que dispara quando o arquivo foi carregado ou load. Quando esse trigger é disparado verificamos o status do request e usamos o comando de promisse normal, neste exemplo eu uso then e catch
 
-#### Fetch
+####
 
 ~~~javascript
 
