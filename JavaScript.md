@@ -78,21 +78,21 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     12.3 XMLHTTPREQUEST  
     12.4 fetch  
 13. Regex  
-    13.1 Base 
-    13.2 Keywords 
-    13.3 Quantificadores 
-    13.4 Flags 
-    13.5 Retrovisor 
-    13.6 Lookarround 
-14. Dicas 
-    14.1 String  
-    14.2 Math & Number 
-    14.3 Array 
-    14.4 Object 
-    14.5 Desustruração 
-    14.6 Date 
-    14.7 Utilidades do javascript 
-15. Conclusão e referência 
+    13.1 Base  
+    13.2 Keywords    
+    13.3 Quantificadores   
+    13.4 Flags   
+    13.5 Retrovisor   
+    13.6 Lookarround   
+14. Dicas   
+    14.1 String    
+    14.2 Math & Number   
+    14.3 Array   
+    14.4 Object   
+    14.5 Desustruração   
+    14.6 Date   
+    14.7 Utilidades do javascript   
+15. Conclusão e referência   
 
 
 
