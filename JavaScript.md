@@ -1397,7 +1397,7 @@ async function func(){
         const text = await response.text() // blob(), json() existem varias formas para 
         //obter os dados
         console.log(text)
-    } catch er{
+    } catch (er){
         console.log(er)
     }    
 }
