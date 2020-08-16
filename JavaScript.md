@@ -72,11 +72,11 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     11.5 Herança 
     11.6 Herança classe objeto 
     11.7 Herança classe classe 
-12. Sync 
-    12.1 Promisse 
-    12.2 Sync Await 
-    12.3 XMLHTTPREQUEST 
-    12.4 fetch 
+12. Sync  
+    12.1 Promisse  
+    12.2 Sync Await  
+    12.3 XMLHTTPREQUEST  
+    12.4 fetch  
 13. Regex  
     13.1 Base 
     13.2 Keywords 
