@@ -2,6 +2,8 @@
 
 Olá e bem-vindo ao meu resumo sobre os primeiros entendimentos sobre JavaScript, de forma breve irei resumir tudo que aprendi com meus estudos sobre a linguagem, Espero que gostem :)
 
+**Este resumo está focado em lembretes não em ensinamentos!**
+
 # Organização
 
 Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
@@ -72,7 +74,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     11.7 Herança classe classe
 12. Sync
     12.1 Promisse
-    12.2 Async Await
+    12.2 Sync Await
     12.3 XMLHTTPREQUEST
     12.4 fetch
 13. Regex 
@@ -1240,7 +1242,7 @@ Explicando o código, a nossa querida func retorna o nosso objeto promise, que p
 
 Você pode brincar com o catch trocando os valores das func exemplo de terceiro para 3 ou primeiro para 1 etc... o importante que para cair no catch é nescessario que caia no rejected para simular um erro
 
-#### Assync Await
+#### Sync Await
 
 Mas as soluções não pararam por ai, os deuses do javascript decidiram criar uma forma ainda melhor para lidar com nescessidades sincronas, então criaram as duas plavras sync a qual permite uma função rodar de forma sincrona e await que especifica aonde o código da função deve esperar para continuar seu debug.
 
