@@ -64,12 +64,33 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     10.4 break, cotinue  
 11. Classe  
     11.1 Introdução  
-    11.2 Estrutura  
-    11.3 Funções  
-    11.4 Polimorfismo / Herança
-12. Sync working...
-13. Regex working...
-14. Dicas working...
+    11.2 Funções Construtoras
+    11.3 Funções Fábricas 
+    11.4 Classe
+    11.5 Herança
+    11.6 Herança classe objeto
+    11.7 Herança classe classe
+12. Sync
+    12.1 Promisse
+    12.2 Async Await
+    12.3 XMLHTTPREQUEST
+    12.4 fetch
+13. Regex 
+    13.1 Base
+    13.2 Keywords
+    13.3 Quantificadores
+    13.4 Flags
+    13.5 Retrovisor
+    13.6 Lookarround
+14. Dicas
+    14.1 String
+    14.2 Math & Number
+    14.3 Array
+    14.4 Object
+    14.5 Desustruração
+    14.6 Date
+    14.7 Utilidades do javascript
+15. Conclusão e referência
 
 
 
@@ -1182,6 +1203,8 @@ Agora vamos para uma parte mais tranquila para relaxar nossas cabeças... Bem vi
 
 Lembra que eu te falei sobre os callbacks? Então essa é a forma antiga de se resolver o paradgima da não sincronidade do javascript. Hoje me dia nós resolvemos esses problemas com promises
 
+#### Promisse
+
 Promises são objetos que podem ser bem sucedido ou mal sucedido ou em resolução "funcionou ou não ou em progresso", isso possibilita que elas possam fazer uma cascata de acontecimentos como nas callback
 
 Sua utilização é bem diferente das funções callback, e para mostrar na pratica as promise suas funções, usarei do mesmo exemplo da callback
@@ -1216,6 +1239,8 @@ func("primeiro", 5000).
 Explicando o código, a nossa querida func retorna o nosso objeto promise, que por sua vez vai executar uma função. Está função normalmente é inserida como uma arrow function e na maioria dos casos irá receber resolve e rejected "ou qualquer nome que você quiser", essas duas variáveis irão mostrar para o código quando deu certo e quando deu errado. Quando seu código cair no resolve ele será evocado com o then, quando seu código cair no rejected será evocado pelo catch. Podemos observar que o return do objeto promise executa seu metodo then quando terminado a função e isso faz que tenhamos um ciclo de funções
 
 Você pode brincar com o catch trocando os valores das func exemplo de terceiro para 3 ou primeiro para 1 etc... o importante que para cair no catch é nescessario que caia no rejected para simular um erro
+
+#### Assync Await
 
 Mas as soluções não pararam por ai, os deuses do javascript decidiram criar uma forma ainda melhor para lidar com nescessidades sincronas, então criaram as duas plavras sync a qual permite uma função rodar de forma sincrona e await que especifica aonde o código da função deve esperar para continuar seu debug.
 
@@ -1321,7 +1346,9 @@ até onde eu sei existe dois tipos padrões de request no javascript o xml que �
 
 Eu não uso nenhum dos dois hoje em dia, pois existem ferramentas que facilitam essas requisições, a minha predileta é Ajax do Jquery, porém existem pessoas que usam o Axios e ai vai por outros
 
-Neste local irei exemplificar como utilizar os dois nativos do javascript o XML e o fetch
+#### XMLHTTPREQUEST
+
+Neste local irei exemplificar como utilizar os dois nativos do javascript o XML
 
 ~~~javascript
 
@@ -1353,6 +1380,8 @@ request(objConfig).then(res => console.log(res)).catch(er => console.log(er))
 Explicarei o código acima, primeiro este código é um xmlhttprequest, ele tem que ser envolvido em uma Promise para que o código não execute antes do termino da requisição, após isso temos que falar para o objeto xhr qual sera o metodo, ou seja get, post, delete ou update, depois falamos a url, ou seja o link daonde ele pega a informação
 
 Após isso colocamos um listener, que dispara quando o arquivo foi carregado ou load. Quando esse trigger é disparado verificamos o status do request e usamos o comando de promisse normal, neste exemplo eu uso then e catch
+
+#### Fetch
 
 ~~~javascript
 
@@ -1662,13 +1691,16 @@ Como de costume irei passar algumas funções da classe pai dos objetos array e 
 
 * push() -> adiciona um valor no final da lista e volta o tamanho da lista como resultado
 * unshift() -> adiciona um valor no começo da lista e volta o tamanho da lista como resultado
-* pop() -> retira um valor do final da lista e o volta como resultado da função
 * shift() -> retira um valor do começo da lista e o volta como resultado da função
-*  join() -> Volta uma string contendo todos os valores, se passa uma string dentro da função como parametro para ser o separador dos valores, por padrão é ,
-*  splice() -> altera o conteúdo de uma lista, adicionando novos elementos enquanto remove elementos antigos.
-*  reduce() -> é uma função criada para reduzir os valores da lista em apenas 1, ela funciona através da inserção de uma função
-*  delete -> uma palavra que se colocado na invocação do valor da lista deixa o valor empty 
+* pop() -> retira um valor do final da lista e o volta como resultado da função
 * ...[1,2] -> spread operator, é um operador que faz a destruturação da lista, básicamente desmonta a lista em todos seus valores
+*  splice() -> altera o conteúdo de uma lista, adicionando novos elementos enquanto remove elementos antigos.
+*  join() -> Volta uma string contendo todos os valores, se passa uma string dentro da função como parametro para ser o separador dos valores, por padrão é ,
+*  reduce() -> é uma função criada para reduzir os valores da lista em apenas 1, ela funciona através da inserção de uma função e de um valor inicial
+*  filter() -> é uma função que passa por todos os valores do array, essa função recebe uma função que executara em cada laço da iteração e caso o return seja true ele este valor será passado para a nova lista que sera o retorno do filter
+*  map() -> é uma função que passa em todos o valores do array, e essa função também recebe uma função que executara em cada laço da iteração, porém no return da função que você passou, irá alterar o valor da iteração
+*  delete -> uma palavra que se colocado na invocação do valor da lista deixa o valor empty 
+
 
 ~~~javascript
 let lista = []
@@ -1709,8 +1741,13 @@ result = list.splice(3, 300);
 //list [2,2,"ex"]
 //result [5,4]
 
+//join
+[1,2,3].join() // "1,2,3"
+[1,2,3].join("") // "123"
+[1,2,3].join("opa") // "1opa2opa3"
 
-// reduce como dito antes funciona quando é inserido uma função
+// reduce como dito antes funciona quando é inserido uma função e um valor para ser
+// o primeiro valor do acumulador
 // essa função recebe 4 valores acumulador, valorAtual, index, array
 // acumulador é um valor que como próprio nome diz vai de função em função atravez do return
 // valorAtual é o valor atual da iteração do laço
@@ -1719,10 +1756,218 @@ result = list.splice(3, 300);
 
 [0, 1, 2, 3, 4].reduce(function(acumulador, valorAtual, index, array) {
   return acumulador + valorAtual; // valorAtual === array[index]
-});
-// 10
+},10);
+// 20
+// filter
+[0,1,2,3,4].filter(function(valor){ //verifica se o valor é par 
+    return valor % 2 === 0
+}) // ele irá executar essa função em cada iteração e caso return seja true ele pasará a resp 
+// [0,2,4]
+
+// map é uma função parecida com filter porém invés de decidir se o valor pasará 
+[0,1,2,3,4].map(function(valor){ // ele altera o valor da lista como o return da função
+    return valor*2
+})
+//[0,2,4,6,8]
+
+const x = [1,2,3]
+delete x[0] // [empty,2,3]
+delete x[2] // [empty,2,empty]
 ~~~
 
+Agora vamos para as "listas com chaves" kkkkk. Brincadeira vamos para algumas dicas sobre Objetos
+
+#### Object
+Isso aqui poderia ser um for né? kkk
+Bom antes da lista apenas um aviso, muitas das minhas funções eu passei na parte de classe, então vou passar as coisas sem repitir
+
+* keys() -> uma função que recebe um objeto e devolve as chaves do mesmo
+* values() -> uma função que recebe um objeto e devolve os valores do mesmo
+* entries() -> uma função que recebe um objeto e devolve os dois
+* freeze() ->  uma função que recebe um objeto e não permite alteração nele
+* assign() -> recebe dois ou mais objetos e "soma" os objetos
+* defineProperty() -> muda a configuração de uma propriedade, recebendo o objeto, a chave e a configurações como um objeto
+* delete -> deleta a chave do objeto
+
+~~~javascript
+
+const obj = {nome:"Pedro", idade: 12}
+Object.keys(obj) ["nome", "idade"]
+Object.values(obj) ["Pedro", 12]
+Object.entries(obj) [["nome","Pedro"], ["idade",12]]
+
+Object.freeze(obj) // não existe um esquentar() kk uma vez congelado, congelado 4ever
+                   // Você pode usar deepfake para mudar o objeto explico isso no prox topico
+obj.nome = "Jose" // não mudara 
+
+const obj2 = {nome:"Pedro", idade: 12}
+const obj3 = {nome:"Pedro", idade: 12}
+const obj4 = {prop:true}
+Object.assign(obj2,obj3,obj4) //{nome: "Pedro", idade: 12, prop: true}
+
+// Como nós vimos no passado 
+Object.defineProperty(obj,"nome", {
+    writable:false,
+    configurable:false
+})
+delete obj4["prop"] // retorno true e obj4 == {}
+
+~~~
+
+Antes de irmos para o ultimo objeto que irei abordar nesta apostila gostaria falar sobre um conceito chamado destruturação
+
+#### Desustruração
+desusturação é um temro que usamos no javascript para falar sobre o desmenbramento de valores dentro de um objeto ou lista
+
+Vou mostrar as possibilidades no código e já comentalas
+
+~~~javascript
+//OBJETO
+// Deepfake
+const objPri = {nome:"Jose", idade:22, tel:{pais:55, DDD:12, num:9999999}}
+const objCop = {...objPri} // Fazemos isso, pois se apenas fizessemos objCop = objPri
+                           // Iriamos apenas copiar a referência
+// Copiando valores de dentro do objeto
+const {nome} = objPri // pega o valor da chave nome de dentro do objeto 
+
+const {nome: nomeVar} = objPri // pega o valor da chave nome e joga dentro de nomeVar
+
+const {tel:telefone} = objPri // telefone pega o objeto tel
+
+const {tel:{num}} = objPri // copia num para fora do objeto
+
+const {tel:{num:numero}} = objPri // copia o num para fora do objeto dentro de um const numero
+
+//ARRAY
+// Deepfake
+const list = [1,2,3,4, [1,2,3],5]
+const listCop= [...list] // mesma coisa do objeto, pois, também é po referência
+
+// Copiando valores de dentro do Array
+const [num1,num2] = list // num1 = 1, num2 = 2
+const [,,num3] = list // num3 = 3
+const [,,,...nums] = list // nums = [4,[1,2,3],5]
+const [,,,,[,inside2,inside3]] // inside2 = 2 inside3 = 3
+
+~~~
+
+Agora para terminar a parte de variáveis de refência irei falar de uma classe chamada Date
+
+#### Date
+Date é uma classe que lida com os horários dentro do javascript, ela no fundo vem de uma coisa chamada unix timestamp
+
+Unix timestamp é básicamente quantos milésimos de segundos se passaram desde 1 de jan 1970 no fuso 0
+
+Porém em cima desse unix timestamp existe uma abstração e quem faz isso é o nossa querida classe Date e agora irei passar algumas dicas de como lidar com ela
+
+* new Date() -> é a função construtora dessa classe, ela cria um objeto data, esta função pode receber a data em unix timestamp ou seja o número de milésimos de sgundos, ou em string, por padrão se não colocar nada ele irá criar uma data com o valor de agora
+* getYear() -> um método do objeto criado pela classe que devolve apenas o ano
+* getMonth() -> volta o mês (0-janeiro 11-dezembro)
+* getDate() -> volta o dia do mês
+* getDay() -> volta o dia da semana (0-domingo, 6-sabado)
+* getMinutes() -> volta os minutos
+* getSeconds() -> volta o segundos
+* getMileseconds() -> volta o milesegundos
+* now() -> volta agora em unix timestamp
+
+Só um aviso, o browser muitas vezes vai saber aonde você estará e já colocara seu UTC na seu horário
+
+~~~javascript
+
+new Date() // Agora
+new Date(0) // 1/1/1970 pois é um integer então a classe lê como um unix timestamp
+const date = new Date(0)
+date.getYear() // 1970
+date.getMonth() // 0
+date.getDate() // 1
+date.getDay() // 4 ou seja quinta-feira
+date.getMinutes() // 0
+date.getSeconds() // 0
+date.getMilliseconds() // 0
+Date.now() // Um numero grande kkk
+
+~~~
+
+Para alguns os get existem também os sets, e para usalos basta chamalos e colocar o valor que você deseja altera, aqui alguns exemplos
+
+
+~~~javascript
+
+const date = new Date(0)
+date.setYear(2020)
+date.setMonth(7) // agosto
+date.setDate(18)
+date.setMinutes(12) 
+date.setSeconds(50)
+date.setMilliseconds(2)
+
+~~~
+
+Caso seu set seja maior que a quantidade normal de minutos por exemplo 60, ele irá acrescentar no próximo no caso horas e assim por diante
+
+
+Ufa, agora vamos para algumas funções e informações úteis na hora de se programar
+
+#### Utilidades do javascript
+
+Bem o javascript tem alguns pop-ups que já são prontos eles são
+
+* alert() -> uma função que recebe uma mensagem e cria um pop-up 
+* confirm() -> mesma coisa que o alert, porém, contem dois botões de sim ou não e volta um valor boolean contendo a respota
+* prompt -> mesma coisa que o alert, porém, contem um input e volta o valor do input em uma string
+
+~~~javascript
+
+alert("Message")
+const resp = confirm("msg")
+const resp2 = prompt("msg")
+
+~~~
+
+Agora irei falar de algumas formas de falar dentro do console
+
+* console.log() -> escreve uma mensagem normal
+* console.warn() -> escreve uma mensagem em amarelo demonstrando perigo
+* console.error() -> escreve uma mensagem em vermelho demonstrando erro
+
+~~~javascript
+console.log("info")
+console.warn("perigo")
+console.error("ERROOOOO")
+~~~
+
+Agora irei falar de funções que podemos utilizar para fazer o javascript dar uma durmidinha, ja utilizei ele aqui mas irei reabordalo
+
+* setInerval() -> recebe um função e o tempo que ele tem que demorar antes de executar e executa sem parar até você usar a função clearinterval
+* clearInterval() -> recebe um timer e para de executalo
+* setTimeOut() -> recebe um função e o tempo que ele tem que demorar antes de executar e executa apenas uma vez
+
+~~~javascript
+const interval = setInterval(function (){console.log("oi")},2000) // deixa executar uns 10 segs
+clearInterval(interval)
+setTimeout(function (){console.log("oi")},2000) // deixa rolar uns 10 segs tmb observe
+~~~
+
+Agora irei falar sobre algumas informações e funções que eu normalmente uso dentro dos meus projeto
+
+* window.location -> nele eu encontro o link que me encontro no momento e varias outras coisas
+* document.getElementById() -> existe também por classe, tag e muitos outros 
+* Document.createElement() -> cria um objeto html com qualquer nome que você quiser
+
+Essas duas funções são muiiito grandes em sí, leiam sobre elas juro que elas são boas e vão te ajudar bastante caso não use Jquery!!!
+
+
+## Conclusão e referência
+
+
+Bem gente era isso que eu queria passar aki nesta apostila, esse foi meu conhecimento que me possibilitou chegar até meu primeiro emprego como Engenheiro de software :)
+
+Espero que isso ajude vocês! UM BEIJÃOOOOOO
+
+Referencias foi o site do MDN, OS CARS SÃO MT BOMSSSSSSSSSSSSSSSSSSSSSSS e um dos vários cursos que fiz na udemy [Udemy curso](https://www.udemy.com/share/1026xaAkYad11aTHg=/).
+
+Até a proxima 
+Att José Roberto
 
 
 
