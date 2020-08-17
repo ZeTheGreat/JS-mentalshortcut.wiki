@@ -1450,7 +1450,7 @@ Esses são os formatos padrões dentro do Regex
 * () ou grupo -> permite ao regex ser flexivel e também permite a referencia com $ exemplo abaixo
 * \ ou caracter scape -> faz que o próximo caracter não seja lido na ponta da lingua como por exemplo os anteriores que caso sem o \ seria apenas uma letra
 * | ou ou -> o ou da regex kkkk
-* (:?) ou não salva -> serve para não salvar o grupo para economizar memória, pois muitas vezes criamos grupos e não reutilizaremos ele depois
+* (?:) ou não salva -> serve para não salvar o grupo para economizar memória, pois muitas vezes criamos grupos e não reutilizaremos ele depois
 
 #### Keywords
 Keywords são atalhos para expressões que utilizamos muito dentro de Regex
@@ -1482,7 +1482,7 @@ Flags são letras pós Regex que servem para determinar o padrão/funcionamento 
 * i ou insensitive -> faz que o regex seja insensitive a lower ou uppercase (Caixa alta)
 
 #### Retrovisor
-Retrovisor é a habilidade do regex de reutilizar um grupo determinado antes em código, lembra que eu falei da expressão :?, então ela não salva o grupo em memória, pois, o padrão é salvar.
+Retrovisor é a habilidade do regex de reutilizar um grupo determinado antes em código, lembra que eu falei da expressão ?:, então ela não salva o grupo em memória, pois, o padrão é salvar.
 
 Quando um grupo é salvo na memória ele pode ser reutilizado atravez da \numero do grupo. Aki um exemplo: /<(\w+)?>.+?<\/\1?>/, este exemplo é um regex que pega blocos html e o \1 é um retrovisor do primeiro grupo (\w+)
 
