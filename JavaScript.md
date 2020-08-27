@@ -280,7 +280,7 @@ nota1 = 10
 
 Esse código vai dar erro, pois o valor está diretamente atribuido a variável, então no caso dos primitivos é um pouco mais dificil de se usar const, porém, as vezes é muuuuuiito nescessário, exemplo para proteger seu sistemas de fraudes kkk.
 
-# 3.0 Operadores Aritméticos
+# 3. Operadores Aritméticos
 
 Agora que aprendemos sobre as variáveis seus tipos e como crialas, vamos passar pelos operadores mais fáceis de se aprender, os aritiméticos, eles são mais fáceis no meu ponto de vista, pois eles são matemática simples que nós aprendemos no nosso sistema de ensino.
 
@@ -318,7 +318,7 @@ Os contadores ++ e -- também tem 1 peculiaridade eles podem ser invocado antes 
  y = ++x // y será igual a 1 e x igual a 1
  ~~~
  
-# 4.0 Operadores de atribuição
+# 4. Operadores de atribuição
 Agora vamos aos atribuidores, já vimos um básico dele que é o igual, estes operadores nos auxiliam na hora de trazer um valor a uma variável.
 
 *  = Igual. Ex: variavel1 = 10. Serve para tranferir algum valor para alguma variável;
@@ -332,7 +332,7 @@ Agora vamos aos atribuidores, já vimos um básico dele que é o igual, estes op
 
 Também existem os de atribuição bit-a-bit porém eles não seram abordados aqui, porque, eu não conheço eles! kkk
 
-# 5.0 Operadores de comparação
+# 5. Operadores de comparação
 
 Chegamos a uma parte muito importante da programação, estes operadores auxiliam nós a tomar decisões nos códigos, eles servem para comparar valores e variáveis afim de saber qual decisão tomar. O resltado dessas comparações é em bollean, ou true ou false.
 
@@ -363,7 +363,7 @@ Alguns exemplos apra vocês
 2 <= 3 // true
 ~~~
 
-# 6.0 Operadores Lógicos
+# 6. Operadores Lógicos
 Após ver os comparadores, pode ter nascido uma duvida em sua cabeçá, mas e se exisitir mais de uma condição, ou pior, e se precisarmos de algo apenas quando algo não acontecer! Ai existem os operadores lógicos para nos ajudar. Eles emparelham condições ou até mesmo as invertem.
 
 *  && AND. Ex: True && False = False. Este operador verifica se os dois valores são ¨verdadeiros¨ ;
@@ -391,7 +391,7 @@ let vouParaPraia = (fazSol && dinheiro) ?  "VOU BORAAAA UHUL" : "Vai code mlk"
 No exemplo primeiro vem a condição que no caso é fazer sol e ter dinheiro, depois vem dois valores separador por : . O primeiro valor é caso de verdadeiro a condição e outro caso de falso.
 
 
-# 7.0 Operadores Bits
+# 7. Operadores Bits
 Servem para comparar os bits. Bits para quem não sabe é o valor mais básico do computador 0 ou 1, muitas vezes nós no mundo da programação recebemos os bits de um medidor e temos que utilizar alguns operadores e conversões para podermos mecher com eles.
 
 *  & AND. Ex: 1001 & 1010 = 1000. Ele só aceitara o 1 quando for 1 nos dois valores
@@ -401,7 +401,7 @@ Servem para comparar os bits. Bits para quem não sabe é o valor mais básico d
 
 Estes operadores servem muitas vezes para comparar respostas binárias vindo de sensores, ele meche com a lógica de 0 ou 1.
 
-# 8.0 Condições
+# 8. Condições
 Na programação como falado um pouco antes nos operadores de comparação as vezes nos deparamos com momentos aonde teremos dois ou mais tipos de soluções, no meio do caminho, e usamos dessas ferramentas de condições para poder executar de forma diferenciada cada uma dessas ocorrencias. 
 
 Começando pelo básico de condições
