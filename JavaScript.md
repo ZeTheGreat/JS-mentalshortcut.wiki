@@ -11,18 +11,18 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 * 1. [Introdução e Foco](#1-Introdução-e-Foco)   
   * 1.1 [Eu](#11-Eu) 
   * 1.2 [Ponto de vista](#12-ponto-de-vista)   
-  * 1.3 [Boas práticas](##13-Boas-práticas)
-    * 1.3.1 [Nome de variável tem que ter significado!](#131-Nome-de-variável-tem-que-ter-significado!)  
+  * 1.3 [Boas práticas](#13-Boas-práticas)
+    * 1.3.1 [Nome de variável tem que ter significado!](#131-nome-de-variável-tem-que-ter-significado)  
     * 1.3.2 [camelCase](#132-camelCase)  
     * 1.3.3 [Classe com letra maiuscula](#133-Classe-com-letra-maiuscula)  
     * 1.3.4 [Refatore e teste seu código](#134-Refatore-e-teste-seu-código)  
-  * 1.4 [Iniciando](#-14-Iniciando)   
+  * 1.4 [Iniciando](#14-Iniciando)   
 * 2. [Variáveis](#2-variáveis)   
   * 2.1 [Introdução as variáveis](#21-introdução-as-variáveis)  
-  * 2.2 [Primitivos](##Primitivos)  
-  * 2.3 [Referência](##Referência)
-  * 2.4 [Criando variáveis](##Criando-variáveis)
-* 3. [Operadores Aritiméticos](#operadores-aritméticos)  
+  * 2.2 [Primitivos](#22-primitivos)  
+  * 2.3 [Referência](23-#Referência)
+  * 2.4 [Criando variáveis](#24-Criando-variáveis)
+* 3. [Operadores Aritiméticos](#3-operadores-aritméticos)  
   * 3.1 \+ Soma  
   * 3.2 \- Subtração  
   * 3.3 \* Multiplicação  
@@ -31,7 +31,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
   * 3.6 ** Potencialização  
   * 3.7 ++ Contagem positiva  
   * 3.8 -- Contagem negativa  
-* 4. [Operadores de Atribuição](#operadores-de-atribuição)  
+* 4. [Operadores de Atribuição](#4-operadores-de-atribuição)  
   * 4.1 = Atribuição  
   * 4.2 += Atribuição de adição  
   * 4.3 -= Atribuição de subtração  
@@ -39,7 +39,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
   * 4.5 /= Atribuição de divisão   
   * 4.6 %= Atribuição de resto  
   * 4.7 **= Atribuição de exponencial  
-* 5. [Operadores Comparação](#operadores-de-comparação)  
+* 5. [Operadores Comparação](#5-operadores-de-comparação)  
   * 5.1 == Igual  
   * 5.2 != Não igual  
   * 5.3 === Estritamente igual  
@@ -48,57 +48,57 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
   * 5.6 < menor  
   * 5.7 >= Maior ou igual   
   * 5.8 <= Menor ou igual  
-* 6. [Operadores Lógicos](#operadores-lógicos)  
+* 6. [Operadores Lógicos](#6-operadores-lógicos)  
   * 6.1 && AND  
   * 6.2 || OR  
   * 6.3 ! NOT  
-* 7. [Operadores Bits](#operadores-bits)  
+* 7. [Operadores Bits](#7-operadores-bits)  
   * 7.1 & AND  
   * 7.2 | OR  
   * 7.3 ^ XOR  
   * 7.4 ~ NOT  
-* 8. [Condições](#condições)  
-  * 8.1 [If e Else](#if-e-else)  
-  * 8.2 [Switch](#switch)  
-* 9. Função  
-  * 9.1 [Introdução as funções](#introdução-a-funções) 
-  * 9.2 [Funcionamento](#funcionamento)  
-  * 9.3 [Recursividade](#recursividade)  
-  * 9.4 [Funçao de callback](##9.4-Funçao-de-callback)
-  * 9.5 [Funções geradoras](#9.5-funções-geradoras)  
-1.  Repetição  
-    10.1 For  
-    10.2 While  
-    10.4 break, cotinue  
-2.  Classe  
-    11.1 Introdução as classes
-    11.2 Funções Construtoras 
-    11.3 Funções Fábricas  
-    11.4 Classe 
-    11.5 Herança 
-    11.6 Herança classe objeto 
-    11.7 Herança classe classe 
-3.  Sync  
-    12.1 Promisse  
-    12.2 Sync Await  
-    12.3 XMLHTTPREQUEST  
-    12.4 fetch  
-4.  Regex  
-    13.1 Base  
-    13.2 Keywords    
-    13.3 Quantificadores   
-    13.4 Flags   
-    13.5 Retrovisor   
-    13.6 Lookarround   
-5.  Dicas   
-    14.1 String    
-    14.2 Math & Number   
-    14.3 Array   
-    14.4 Object   
-    14.5 Desustruração   
-    14.6 Date   
-    14.7 Utilidades do javascript   
-6.  Conclusão e referência
+* 8. [Condições](#8-condições)  
+  * 8.1 [If e Else](#81-if-e-else)  
+  * 8.2 [Switch](#82-switch)  
+* 9. [Função](#90-funções)  
+  * 9.1 [Introdução as funções](#91-introdução-a-funções) 
+  * 9.2 [Funcionamento](#92-funcionamento)  
+  * 9.3 [Recursividade](#93-recursividade)  
+  * 9.4 [Funçao de callback](#94-Funçao-de-callback)
+  * 9.5 [Funções geradoras](#95-funções-geradoras)  
+* 10.  [Repetição](#10-repetição)  
+  * 10.1 [For](#101-for)  
+  * 10.2 [While](#102-while)  
+  * 10.4 [break, cotinue](#103-break-e-continue)  
+* 11.  [Classes](#11-classes)  
+  * 11.1 [Introdução as classes](#111-introdução-as-classes)
+  * 11.2 [Funções Construtoras](#112-funções-construtoras) 
+  * 11.3 [Funções Fábricas](#113-funções-fábricas) 
+  * 11.4 [Classe](#114-classe) 
+* 12. [Herança](#12-herança) 
+  * 12.1 [Herança classe objeto](#121-herança-classe-objeto) 
+  * 12.2 [Herança classe classe](#122-herança-classe-classe) 
+* 13.  Sync  
+  * 13.1 [Promisse](#131-promisse)  
+  * 13.2 [Sync Await](#132-sync-await)  
+  * 13.3 [XMLHTTPREQUEST](#133-xmlhttprequest)  
+  * 13.4 [fetch](#134-fetch)  
+* 14.  Regex  
+  * 14.1 [Base](#141-base)
+  * 14.2 [Keywords](#142-keywords)    
+  * 14.3 [Quantificadores](#143-quantificadores)   
+  * 14.4 [Flags](#144-flags)
+  * 14.5 [Retrovisor](#145-retrovisor)   
+  * 14.6 [Lookarround](#146-lookarround)
+* 15.  [Dicas](#15-dicas)   
+  * 15.1 [String](#151-string) 
+  * 15.2 [Math & Number](#152-math--number)   
+  * 15.3 [Array](#153-array)  
+  * 15.4 [Object](#154-object)
+  * 15.5 [Desustruração](#155-desustruração)
+  * 15.6 [Date](#156-date)
+  * 15.7 [Utilidades do javascript](#157-utilidades-do-javascript)   
+* 16.  [Conclusão e referência](#16-conclusão-e-referência)
 
 <br></br>
 <br></br>
@@ -456,7 +456,7 @@ switch (x){
 }
 ~~~
 
-# 9.0 Funções
+# 9 Funções
 Funções são escopos aonde se alojam linhas de códigos que podem ser chamadas pelo nome da função, assim facilitando e reduzindo a repetição de código.
 
 ## 9.1 Introdução as funções
@@ -1495,7 +1495,7 @@ Retrovisor é a habilidade do regex de reutilizar um grupo determinado antes em 
 
 Quando um grupo é salvo na memória ele pode ser reutilizado atravez da \numero do grupo. Aki um exemplo: /<(\w+)?>.+?<\/\1?>/, este exemplo é um regex que pega blocos html e o \1 é um retrovisor do primeiro grupo (\w+)
 
-## 14.5 Lookarround
+## 14.6 Lookarround
 Lookarround serve para verificar o regex sem consumilo, ou seja, um regex dentro do regex que não voltara resultado, isso é muito efetivo para quando você tiver uma flag dizendo sim ou não, porém você não precisará dessa flag no seu código. Ela por padrão tem que estar dentro de um grupo
 
 Este intra regex são divididos em quatro 
@@ -2009,7 +2009,7 @@ Agora irei falar sobre algumas informações e funções que eu normalmente uso 
 Essas duas funções são muiiito grandes em sí, leiam sobre elas juro que elas são boas e vão te ajudar bastante caso não use Jquery!!!
 
 
-# 16.8 Conclusão e referência
+# 16. Conclusão e referência
 
 Bem gente era isso que eu queria passar aki nesta apostila, esse foi meu conhecimento que me possibilitou chegar até meu primeiro emprego como Engenheiro de software :)
 
