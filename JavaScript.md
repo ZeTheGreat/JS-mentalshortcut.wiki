@@ -1,9 +1,3 @@
-# Básicos sobre JavaScript
-
-Olá e bem-vindo ao meu resumo sobre os primeiros entendimentos sobre JavaScript, de forma breve irei resumir tudo que aprendi com meus estudos sobre a linguagem, Espero que gostem :)
-
-**Este resumo está focado em lembretes não em ensinamentos! Ou seja é feito para que pessoas usem para lembrar-se de algo que ja viu, dificilmente você irá ler e entenderá oque está escrito!**
-
 # Organização
 
 Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
@@ -2007,7 +2001,6 @@ Agora irei falar sobre algumas informações e funções que eu normalmente uso 
 * Document.createElement() -> cria um objeto html com qualquer nome que você quiser
 
 Essas duas funções são muiiito grandes em sí, leiam sobre elas juro que elas são boas e vão te ajudar bastante caso não use Jquery!!!
-
 
 # 16. Conclusão e referência
 
