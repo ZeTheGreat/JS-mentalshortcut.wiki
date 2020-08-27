@@ -2,15 +2,13 @@
 
 Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 
-* 1. [Introdução e Foco](#1-Introdução-e-Foco)   
-  * 1.1 [Eu](#11-Eu) 
-  * 1.2 [Ponto de vista](#12-ponto-de-vista)   
-  * 1.3 [Boas práticas](#13-Boas-práticas)
-    * 1.3.1 [Nome de variável tem que ter significado!](#131-nome-de-variável-tem-que-ter-significado)  
-    * 1.3.2 [camelCase](#132-camelCase)  
-    * 1.3.3 [Classe com letra maiuscula](#133-Classe-com-letra-maiuscula)  
-    * 1.3.4 [Refatore e teste seu código](#134-Refatore-e-teste-seu-código)  
-  * 1.4 [Iniciando](#14-Iniciando)   
+* 1. [Introdução e Foco](#1-Introdução-e-Foco)      
+  * 1.1 [Boas práticas](#11-Boas-práticas)
+    * 1.1.1 [Nome de variável tem que ter significado!](#111-nome-de-variável-tem-que-ter-significado)  
+    * 1.1.2 [camelCase](#112-camelCase)  
+    * 1.1.3 [Classe com letra maiuscula](#113-Classe-com-letra-maiuscula)  
+    * 1.1.4 [Refatore e teste seu código](#114-Refatore-e-teste-seu-código)  
+  * 1.2 [Iniciando](#12-Iniciando)   
 * 2. [Variáveis](#2-variáveis)   
   * 2.1 [Introdução as variáveis](#21-introdução-as-variáveis)  
   * 2.2 [Primitivos](#22-primitivos)  
@@ -101,35 +99,25 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 
 # 1. Introdução e Foco
 
-## 1.1 eu
-Ok primeiro gostaria de dizer, sou um programador júnior e ainda estou em desenvolvimento, então meu olhar será de um iniciante e também por conta disso acredito que as pessoas do nível mais básico teram mais facilidade em relacionar comigo.
+Antes de irmos sair programando gostaria de passar sobre alguns conceitos e dicas para terem uma boa prática nos seus desenvolvimentos
 
-## 1.2 Ponto de vista
-Antes de irmos aos conhecimentos de prog, gostaria de falar sobre o ponto de vista DEV, não que de fato exista um ponto de vista que todos os progamadores compartilhem, porém, eu acho que é muito vantagioso ter sempre um propósito para fazer algo. Dito isto introduzo a vocês uma pergunta: **Porque Desenvolver?**
-
-Desenvolver muitas vezes envolve observar um problema, analisar, criar um plano, construir uma solução e implementar em campo. Este ciclo se repete inumeras vezes até a morte do projeto. Mas afinal, **Porque investir meu tempo e esforço para fazer isso?**
-
-Ganhar dinheiro? uma boa, mas não chegara ao limite de sua habilidade com isso. Tornar-se importante para o mundo? Apenas o efeito colateral. Informatizar as operações? NÃO. A resposta para mim é **MELHORAR A VIDA DAS PESSOAS**, trazer liberdade para as mesmas focarem em outras atividades, eliminar dores, facilitar a evolução das pessoas.
-
-Pois a tecnologia veio para facilitar a vida, não doutrinala. É de suma importancia ter um ponto de vista bem construido para o alinhamento seu com a programação, então, antes de começar a ler o conteúdo te convido a descobrir o seu **PORQUE DESENVOLVER?**
-
-## 1.3 Boas práticas
+## 1.1 Boas práticas
 
 Existem diverasas boas práticas e cada um acaba desenvolvendo as suas, porém, existe algumas que são muito básicas e eu vou citar e explicar elas para nós!
 
-### 1.3.1 Nome de variável tem que ter significado! 
+### 1.1.1 Nome de variável tem que ter significado! 
 Muitas vezes na programação nós criamos variaveis com nome curtinho só para usar rapidinho, isso pode acelerar alguns segundos na hora de desenvolvimento... PORÉM VAI POR MIM QUERIDÃO, na hora de você fazer manutenção ou outra pessoa fazer... cara que inferno que voce vai fazer.
 
-### 1.3.2 camelCase
+### 1.1.2 camelCase
 Padrão camelCase, no mundo da programação a maioria dos códigos que eu ja vi, os programadores usam o mesmo. Que se resume a primeira letra da primera palavra minuscula, o resto maiuscula. Esse camelCase é utilizado para variáveis. Ex: camelCase kk.
 
-### 1.3.3 Classe com letra maiuscula
+### 1.1.3 Classe com letra maiuscula
 Classes com primeira letra maiuscula, por padrão na programação nós colocamos a primeira letra de uma classe como maiuscula, para não confundir com as variáveis.
 
-### 1.3.4 Refatore e teste seu código
+### 1.1.4 Refatore e teste seu código
 Por ultimo refatore e teste seu código, muitas vezes até chegarmos a perfeição nossos primeiros códigos são feios, confusos e pouco perfomático, então sempre teste seus códigos e limpe muito bem eles através da refatoração.
 
-## 1.4 Iniciando
+## 1.2 Iniciando
 Imagine as nescessidades para uma execução de alguma atividade, no mundo real: 
 Pessoas, ferramentas, processos, decisões, ambiente, nomes,  etc...
 Na programação é parecido, existe:
