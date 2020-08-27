@@ -8,9 +8,8 @@ Olá e bem-vindo ao meu resumo sobre os primeiros entendimentos sobre JavaScript
 
 Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 
-* 1. [Introdução](#1.-Introdução-e-Foco)   
+* 1. [Introdução e Foco](#1.-Introdução-e-Foco)   
   * 1.1 [Eu](##1.1-Eu)    
-  * 1.2 [Ponto de vista](##1.2-Ponto-de-vista)   
   * 1.3 [Boas práticas](##1.3-Boas-práticas)
     * 1.3.1 [Nome de variável tem que ter significado!](###1.3.1-Nome-de-variável-tem-que-ter-significado!)  
     * 1.3.2 [camelCase](###1.3.2-camelCase)  
@@ -64,7 +63,8 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
   * 9.1 [Introdução as funções](#introdução-a-funções) 
   * 9.2 [Funcionamento](#funcionamento)  
   * 9.3 [Recursividade](#recursividade)  
-  * 9.4 [Funções geradoras](#funcç)  
+  * 9.4 [Funçao de callback](##9.4-Funçao-de-callback)
+  * 9.5 [Funções geradoras](#95-funções-geradoras)  
 3.  Repetição  
     10.1 For  
     10.2 While  
@@ -146,9 +146,9 @@ Bom no nivel mais básico da programação em minha opnião as variaveis vamos c
 
 Só uma nota: Essa apostila é mais uma revisão para quem já sabe algo, doque para aprender, então se voce aprender sozinho usando isso aki tu é mt pika!
 
-## Variáveis 
+# 2.0 Variáveis 
 
-## Introdução as variáveis
+## 2.1 Introdução as variáveis
 
 Estas variáveis são nomes para valores, parecido com oque acontece nas nossas cabeças, por exemplo, quando eu vejo um objeto com formato parecido com um cilindro de plástico que é oco e tem uma tampa, eu penso garrafa, ou seja para valor cilindro de plastico com tampa eu tenho nome garrafa e toda vez que eu quiser pensar no cilindro de plástico com tampa eu não tenho que chamar o cilindro de plático com tampa eu tenho apenas que chamar garrafa.
 
@@ -166,7 +166,7 @@ Obs:**Não iremos nos apronfundar exatamente um por um, caso exista a importanci
 
 O primeiro são os primitivos:
 
-## Primitivos
+## 2.2 Primitivos
 Variaveis de tipo primitivo são divididas em 6, sendo elas: 
 * String Ex:"Palavras", "456", "b". Básicamente tudo em volta de "", '' e ``;
 * Number Ex: 1000, 10.6. Números inteiros e não inteiros;
@@ -195,7 +195,7 @@ Outra coisa é que no JavaScript existe também alguns limites para valores mate
 
 Os valores infinitos e zeros funcionam como na matemâtica.
 
-## Referência
+## 2.3 Referência
 Variáveis de tipo de referência são as variáveis que não são ligadas diretamente ao valor.
 
 * Objetos Ex: {nome:"Luiz", idade:19}. Formato de dado que contem valores própios, funções e muito mais;
@@ -236,7 +236,7 @@ objeto["nome"] // Jorge
 Como foi dito um usa o index, mas oque é o index? Seguinte dentro da lista nós temos valores ordenados por uma contagem que começa de 0 até a quantidade de valores -1. Já no outro temos valores sendo ordenados por chaves, ou seja, outros valores do tipo string.
 
 
-## Criando variáveis
+## 2.4 Criando variáveis
 
 Agora que entendemos os tipos de variaves que podemos criar, vamo aprender como crialas.
 Parar criar as nossas variáveis é muito simples, temos quatro escolhas:
@@ -279,7 +279,7 @@ nota1 = 10
 
 Esse código vai dar erro, pois o valor está diretamente atribuido a variável, então no caso dos primitivos é um pouco mais dificil de se usar const, porém, as vezes é muuuuuiito nescessário, exemplo para proteger seu sistemas de fraudes kkk.
 
-# Operadores Aritméticos
+# 3.0 Operadores Aritméticos
 
 Agora que aprendemos sobre as variáveis seus tipos e como crialas, vamos passar pelos operadores mais fáceis de se aprender, os aritiméticos, eles são mais fáceis no meu ponto de vista, pois eles são matemática simples que nós aprendemos no nosso sistema de ensino.
 
@@ -317,7 +317,7 @@ Os contadores ++ e -- também tem 1 peculiaridade eles podem ser invocado antes 
  y = ++x // y será igual a 1 e x igual a 1
  ~~~
  
-# Operadores de atribuição
+# 4.0 Operadores de atribuição
 Agora vamos aos atribuidores, já vimos um básico dele que é o igual, estes operadores nos auxiliam na hora de trazer um valor a uma variável.
 
 *  = Igual. Ex: variavel1 = 10. Serve para tranferir algum valor para alguma variável;
@@ -331,7 +331,7 @@ Agora vamos aos atribuidores, já vimos um básico dele que é o igual, estes op
 
 Também existem os de atribuição bit-a-bit porém eles não seram abordados aqui, porque, eu não conheço eles! kkk
 
-# Operadores de comparação
+# 5.0 Operadores de comparação
 
 Chegamos a uma parte muito importante da programação, estes operadores auxiliam nós a tomar decisões nos códigos, eles servem para comparar valores e variáveis afim de saber qual decisão tomar. O resltado dessas comparações é em bollean, ou true ou false.
 
@@ -362,7 +362,7 @@ Alguns exemplos apra vocês
 2 <= 3 // true
 ~~~
 
-# Operadores Lógicos
+# 6.0 Operadores Lógicos
 Após ver os comparadores, pode ter nascido uma duvida em sua cabeçá, mas e se exisitir mais de uma condição, ou pior, e se precisarmos de algo apenas quando algo não acontecer! Ai existem os operadores lógicos para nos ajudar. Eles emparelham condições ou até mesmo as invertem.
 
 *  && AND. Ex: True && False = False. Este operador verifica se os dois valores são ¨verdadeiros¨ ;
@@ -390,7 +390,7 @@ let vouParaPraia = (fazSol && dinheiro) ?  "VOU BORAAAA UHUL" : "Vai code mlk"
 No exemplo primeiro vem a condição que no caso é fazer sol e ter dinheiro, depois vem dois valores separador por : . O primeiro valor é caso de verdadeiro a condição e outro caso de falso.
 
 
-# Operadores Bits
+# 7.0 Operadores Bits
 Servem para comparar os bits. Bits para quem não sabe é o valor mais básico do computador 0 ou 1, muitas vezes nós no mundo da programação recebemos os bits de um medidor e temos que utilizar alguns operadores e conversões para podermos mecher com eles.
 
 *  & AND. Ex: 1001 & 1010 = 1000. Ele só aceitara o 1 quando for 1 nos dois valores
@@ -400,12 +400,12 @@ Servem para comparar os bits. Bits para quem não sabe é o valor mais básico d
 
 Estes operadores servem muitas vezes para comparar respostas binárias vindo de sensores, ele meche com a lógica de 0 ou 1.
 
-# Condições
+# 8.0 Condições
 Na programação como falado um pouco antes nos operadores de comparação as vezes nos deparamos com momentos aonde teremos dois ou mais tipos de soluções, no meio do caminho, e usamos dessas ferramentas de condições para poder executar de forma diferenciada cada uma dessas ocorrencias. 
 
 Começando pelo básico de condições
 
-## If e Else
+## 8.1 If e Else
 If é uma palavra reserva para fazer condições no código, o else é um complemento, ela serve para falar, caso não seja a ocorrencia do seu if então...
 Também podemos fazer uma cascata de if, esta cascata pode ter relação ou não, depende de como utilizarmos a palavra else.
 ~~~javascript
@@ -429,7 +429,7 @@ Por exemplo as duas frases que irão aparecer no log são a "X é igual a 2" e "
 
 **OBS:** LEMBREM DE COLOCAR PARENTESES NA UTILIZAÇÃO DOS IF`S!!
 
-## Switch 
+## 8.2 Switch 
 Esta forma de verificar valores não é muito utilizado, mas iremos abordalo, pois ele em alguns casos pode deixar o código mais bonito. :)
 
 ~~~javascript
@@ -455,10 +455,10 @@ switch (x){
 }
 ~~~
 
-# Funções
+# 9.0 Funções
 Funções são escopos aonde se alojam linhas de códigos que podem ser chamadas pelo nome da função, assim facilitando e reduzindo a repetição de código.
 
-## Introdução as funções
+## 9.1 Introdução as funções
 A função é como uma chave para abrir uma determinada porta. Adimito fica um pouco confuso, porém, imagina você esta em um quarto trancado e deseja sair. Você tem um problema, e a função é a chave para sair do quarto, ou seja, a função é um objeto contendo passo a passo de como executar uma ação para resolver um determinado problema.
 
 Um exemplo de função seria:
@@ -470,7 +470,7 @@ function func(variavel1, ...variavel2){
 ~~~~
 **OBS: Lembrando sobre escopo dentro do {}**
 
-## Funcionamento
+## 9.2 Funcionamento
 
 Uma função só funciona assim que ser criada/instanciada e chamada, este processo pode ser feito de diversas formas, e vamos abordalas a seguir.
 
@@ -546,7 +546,7 @@ let jquery = {funcao:"fingir ser o jquery"}
 
 Essas funções por exemplo salvaram muito numa empresa aonde trabalhei, pois eles "neutralizavam", algumas intanciações de classes intanciadas duas vezes. Normalmente não da este erro, porém, era um site GIGANTE numa unica página que chamva diversas vezes várias extenções. E este escopo deu a liberdade de cada um instanciar da forma predileta cada extenção disponível
 
-## Recursividade
+## 9.3 Recursividade
 Recursividade é quando uma função chama a sí própia para gera um looping, elas são pirigosas, pois, você pode se botar em um looping infinito.
 
 ~~~javascript
@@ -557,7 +557,7 @@ function contador(num){
 }
 ~~~
 
-## Funçao de callback
+## 9.4 Funçao de callback
 
 Também podemos criar funções que se invocam quando uma acabar formando assim um ciclo de atividades um exemplo desse formato seria
 
@@ -639,7 +639,7 @@ func1(function(){
 
 deste jeito não importa quanto temp demore seu request, sempre executara na ordem que você deseja no seu código. ISSO É UMA FUNÇÃO CALLBACK!
 
-## Funções geradoras
+## 9.5 Funções geradoras
 
 Existe também funções geradoras, nelas se pode fazer se fazer execuções em passos.
 
@@ -704,10 +704,10 @@ gen.next('valor3');  // 3 valor3
 
 Existe mais dois tipos de funções as **contrutoras** e as **fábricas**, porém iremos abodalas na parte de Classe  
 
-# Repetição
+# 10. Repetição
 Na programação existe um meio de fazer loopings sem ser por funções recursivas e agora iremos abordalas
 
-## For
+## 10.1 For
 Este laço de reptição que ocorrera até que a condição seja falsa e ele funciona por base a: Inicio, condição, e incremento
 
 ~~~
@@ -749,7 +749,7 @@ x.forEach(function func(valor, indice, listacompleta){
 ~~~
 O resultado no log será 10 0 [10, 20, 30], 20 1 [10, 20, 30], 30 2 [10, 20, 30]. É uma forma de fazer a reptição e ter todos os valores possiveis da lista.
 
-## while
+## 10.2 while
 Este laço de iteração é normalmente usado, quando não sabemos quantos passos precisaremos para chegar ao ponto de parar. Ele é muito utilizado por exemplo em funções que esperam outra, nós deixamos em um while que espera por exemplo 5 em 5 segundos na função A que espera a função B terminar e tirar a função A do while de espera.
 
 É uma diferença pequena mas quando eu entedi fiquei UAAAAU. 
@@ -775,7 +775,7 @@ do{
 // resp = oi executará uma vez o do e depois só resecutara caso o while seja verdade
 ~~~
 
-## Break e Continue
+## 10.3 Break e Continue
 Essas duas palavras reservadas tem um papel importante dentro das reptções.
 Cotinue quando executada, para o circulo de iteração e vai para o próximo, já Break para o ciclo como todo
 
@@ -792,10 +792,10 @@ while(true){
 // resp = 1 3 Pois quando o x for igual a 2 ele não irá executar até o final e quando for 4 irá parar a iteração.
 ~~~
 
-# Classes
+# 11. Classes
 Classes são moldes para dados afim de facilitar a criação de objetos. Dentro do javascript **não existe classe**, essas classes são apenas abstrações.
 
-## Introdução as classes
+## 11.1 Introdução as classes
 
 Antes de irmos ao código temos que entender oque são objetos, objetos são como caixas, essas caixas são armazenamentos de propriedades, e objetos de uma mesma "classe" terão propriedades iguais, porém provavelmente valores diferentes. Uma observação, leia fluido essa parte de introdução iremos exemplificar melhora na hora de mostrar como se cria os objetos.
 
@@ -831,7 +831,7 @@ Para finalizarmos essa parte introdutoria vou falar sobre o new, que também é 
 
 Agora que expliquei o básico sobre objetos vamos entender como se criar classes. Como dito antes, classe em JS não existe, porém, existe algumas formas de trabalhar de forma semelhante a linguagem do formato POO (Progamação orientada a Objetos). E esta forma de se trabalhar se divide em três.
 
-## Funções construtoras
+## 11.2 Funções construtoras
 Este tipo de função nescessita da palavra new antes, se não irá se referenciar a window, o objeto global do js.
 
 ~~~javascript
@@ -900,7 +900,7 @@ Uma dica é não usar o set na mesma variável que se aplica. Isto não deve ser
 const p1 = new Pessoa("Pedro").altura
 ~~~
 
-## Funções fábricas
+## 11.3 Funções fábricas
 Este tipo de função não nescessita escrever new antes da função pois ela já volta um objeto.
 
 ~~~javascript
@@ -951,7 +951,7 @@ As coisas já ensinadas ali em cima se repetem aki só valte ressaltar duas cois
 
 É uma forma diferente de se criar objetos, no final vai de gosto de cada um, eu mesmo por exemplo não gosto muito das factorys.
 
-## Classe
+## 11.4 Classe
 
 Agora neste último exemplo, temos um simulador de Classe, ela tenta imitar o formato de classes de outras linguagens, afim de facilitar a vida dos programadores, porém, vale lembrar que no final ela sera apenas uma factory function desfarçada e facilitada para você
 
@@ -992,7 +992,7 @@ No final cabe a você conhecer as três e escolher a sua forma de programar, cad
 
 Para continuar nosso aprendizado devemos olhar sobre como os objetos são criados pelas classes e como podemos fazer classes se implementares. Então agora iremos abordar herança
 
-# Herança
+# 12. Herança
 
 Bom herança na linguagem POO é a habilidade de uma classe adiquirir atributos de uma outra classe, assim criando herança, uma classe pai (abstrata) e uma classe filha (específica)
 
@@ -1035,7 +1035,7 @@ Com isso temos o conhecimento básico para entender oque é herança de objeto p
 
 Vou mergulhar primeiro dentor do assunto de herança de classe para objeto depois de classe para classe.
 
-## Herança classe objeto
+## 12.1 Herança classe objeto
 
 Ok, agora vem o pulo do gato, dentro de uma classe o prototype é dividido dentre todos os objetos ou seja:
 
@@ -1087,7 +1087,7 @@ Apenas mais uma observação, caso você use class ele já irá deixar os metodo
 
 Agora vamos para como executar a herança de uma classe para outra
 
-## Herança classe classe
+## 12.2 Herança classe classe
 
 Eu só sei criar herança nas construtoras e nas classes, nas fábricas **acho** que isso não existe, pois, todas elas são da classe Object.
 
@@ -1209,11 +1209,11 @@ Ufaaa, passamos por classes rapaziada!!!
 
 Agora vamos para uma parte mais tranquila para relaxar nossas cabeças... Bem vindo ao javascript Sincronô
 
-# Sync
+# 13. Sync
 
 Lembra que eu te falei sobre os callbacks? Então essa é a forma antiga de se resolver o paradgima da não sincronidade do javascript. Hoje me dia nós resolvemos esses problemas com promises
 
-## Promisse
+## 13.1 Promisse
 
 Promises são objetos que podem ser bem sucedido ou mal sucedido ou em resolução "funcionou ou não ou em progresso", isso possibilita que elas possam fazer uma cascata de acontecimentos como nas callback
 
@@ -1250,7 +1250,7 @@ Explicando o código, a nossa querida func retorna o nosso objeto promise, que p
 
 Você pode brincar com o catch trocando os valores das func exemplo de terceiro para 3 ou primeiro para 1 etc... o importante que para cair no catch é nescessario que caia no rejected para simular um erro
 
-## Sync Await
+## 13.2 Sync Await
 
 Mas as soluções não pararam por ai, os deuses do javascript decidiram criar uma forma ainda melhor para lidar com nescessidades sincronas, então criaram as duas plavras sync a qual permite uma função rodar de forma sincrona e await que especifica aonde o código da função deve esperar para continuar seu debug.
 
@@ -1353,7 +1353,7 @@ até onde eu sei existe dois tipos padrões de request no javascript o xml que �
 
 Eu não uso nenhum dos dois hoje em dia, pois existem ferramentas que facilitam essas requisições, a minha predileta é Ajax do Jquery, porém existem pessoas que usam o Axios e ai vai por outros
 
-## XMLHTTPREQUEST
+## 13.3 XMLHTTPREQUEST
 
 Neste local irei exemplificar como utilizar os dois nativos do javascript o XML
 
@@ -1388,7 +1388,7 @@ Explicarei o código acima, primeiro este código é um xmlhttprequest, ele tem 
 
 Após isso colocamos um listener, que dispara quando o arquivo foi carregado ou load. Quando esse trigger é disparado verificamos o status do request e usamos o comando de promisse normal, neste exemplo eu uso then e catch
 
-## fetch
+## 13.4 fetch
 
 ~~~javascript
 
@@ -1428,7 +1428,7 @@ Esses códigos você não podera testar no seu navegador, eles são apenas para 
 
 **OBS**:Uma ultima observação, entre o async await e o then catch. Saiba os dois, pois muitas vezes um vai ser melhor que o outro, vai depender muiiito do contexto!
 
-# Regex
+# 14. Regex
 
 Agora vamos para uma parte muito interessante do javascript que são as expressões regulares. 
 Expressões regulares ou Regex são strings para pesquisas em textos grandes
@@ -1447,7 +1447,7 @@ Agora vou fazer uma lista com o nome e uma pequena explicação, e darei alguns 
 
 Só lembrando existe MUITO MAIS QUE ISSO, esses são apenas oq eu lembro, para ter uma noção completa veja no [MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_Expressions)
 
-## Base
+## 14.1 Base
 Esses são os formatos padrões dentro do Regex
 
 * [] ou conjunto -> isto representa um intervalo de valores ou como o nome diz conjunto
@@ -1460,7 +1460,7 @@ Esses são os formatos padrões dentro do Regex
 * | ou ou -> o ou da regex kkkk
 * (?:) ou não salva -> serve para não salvar o grupo para economizar memória, pois muitas vezes criamos grupos e não reutilizaremos ele depois
 
-## Keywords
+## 14.2 Keywords
 Keywords são atalhos para expressões que utilizamos muito dentro de Regex
 
 * \w ou Word -> [a-z], [A-Z] e [0-9] e _ tudo que é letra, oque não entra é caracter especial
@@ -1474,7 +1474,7 @@ Keywords são atalhos para expressões que utilizamos muito dentro de Regex
 * . ou qualquer caracter -> QUALQUER CARACTER menos quebra de linha
 * \u ou unicode -> serve para você poder utilizar code unicode dentro de seu regex
 
-## Quantificadores
+## 14.3 Quantificadores
 Qualificadores servem para verificar a quantidade de ocorrências dentro do regex, por exemplo, se dentro do regex estiver /2{1,3}/ ele ira verificar se a string tem "2", "22", "222"
 
 * \* ou {0, n} -> serve para verificar se existe nenhuma ou infinitas ocorrencias do regex a esquerda
@@ -1482,19 +1482,19 @@ Qualificadores servem para verificar a quantidade de ocorrências dentro do rege
 * ? {0, 1} -> serve para verificar se existe nenhuma ou uma ocorrencia do regex a esquerda, pelo fator dele ser limitado a 1, algumas vezes ele é usado no regex para tranformar a requisição  em uma requisição lazy, isso significa que o regex irá parar o quanto antes possível
 * {mim, max} -> serve para verificar se existe minimo ou máximo ocorrencia do regex a esquerda
 
-## Flags
+## 14.4 Flags
 Flags são letras pós Regex que servem para determinar o padrão/funcionamento do mesmo
 
 * g ou global -> faz que o regex corra até o final da string, pois o padrão é até a primeira ocorrencia
 * m ou multiline -> faz que o regex rode separadamente para cada linha
 * i ou insensitive -> faz que o regex seja insensitive a lower ou uppercase (Caixa alta)
 
-## Retrovisor
+## 14.5 Retrovisor
 Retrovisor é a habilidade do regex de reutilizar um grupo determinado antes em código, lembra que eu falei da expressão ?:, então ela não salva o grupo em memória, pois, o padrão é salvar.
 
 Quando um grupo é salvo na memória ele pode ser reutilizado atravez da \numero do grupo. Aki um exemplo: /<(\w+)?>.+?<\/\1?>/, este exemplo é um regex que pega blocos html e o \1 é um retrovisor do primeiro grupo (\w+)
 
-## Lookarround
+## 14.5 Lookarround
 Lookarround serve para verificar o regex sem consumilo, ou seja, um regex dentro do regex que não voltara resultado, isso é muito efetivo para quando você tiver uma flag dizendo sim ou não, porém você não precisará dessa flag no seu código. Ela por padrão tem que estar dentro de um grupo
 
 Este intra regex são divididos em quatro 
@@ -1548,7 +1548,7 @@ Essas funções são diversas, porém, irei abordar as que EU CONHEÇO, para mai
 
 Apenas um adendo dentro da função exec e a função match, elas tem outra forma de executar quando o regex não tem a flag g ou global ou quando se coloca uma string dentro do metodo(Sim podemos usar uma string neste metodo). Quando não existe essa flag dentro do regex oque ocorre é que ele volta uma lista contendo primeiro a ocorrência, depois o index inicial da ocorrência e por final a string toda
 
-# Dicas
+# 15. Dicas
 
 Agora iremos para as considerações finais!!
 
@@ -1559,7 +1559,7 @@ Chega de enrrolação vamos para as DICAS!!!! * - *
 Seguinte nessa estapa irei falar sobre algumas funções de diversos objetos dentro do javascript que podem te salvar de um trabalhão, e também irei falar sobre algumas peculiaridades do JS
 
 Começarei por:
-## String
+## 15.1 String
 Bem as strings como você ja sabe podem ser criadas através de "", '' ou \``, porém, oque talvez voce ainda não tenha pego através dos exemplos é que existe um formato de string ``, que permite a inserção de código javascript dentro dele
 
 ~~~javascript
@@ -1629,7 +1629,7 @@ str.charCodeAt(1) // 116
 
 Pronto! agora vamos para os numbers e math
 
-## Math & Number
+## 15.2 Math & Number
 
 Vamos começar pela lista dos Numbers
 
@@ -1704,7 +1704,7 @@ Math.max() // -infinity
 
 Agora que passei pelos valores do tipo primitivo, irei começar com as dicas dos objetos de referência, começaremos com Array
 
-## Array
+## 15.3 Array
 
 Aqui irei falar sobre funções e delete
 
@@ -1796,7 +1796,7 @@ delete x[2] // [empty,2,empty]
 
 Agora vamos para as "listas com chaves" kkkkk. Brincadeira vamos para algumas dicas sobre objetos
 
-## Object
+## 15.4 Object
 Isso aqui poderia ser um for né? kkk
 Bom antes da lista apenas um aviso, muitas das minhas funções eu passei na parte de classe, então não irei as reptrir
 
@@ -1835,7 +1835,7 @@ delete obj4["prop"] // retorno true e obj4 == {}
 
 Antes de irmos para o ultimo objeto que irei abordar nesta apostila gostaria falar sobre um conceito chamado destruturação
 
-## Desustruração
+## 15.5 Desustruração
 
 desusturação é um temro que usamos no javascript para falar sobre o desmenbramento de valores dentro de um objeto ou lista
 
@@ -1874,7 +1874,7 @@ const [,,,,[,inside2,inside3]] // inside2 = 2 inside3 = 3
 
 Agora para terminar a parte de variáveis de referência irei falar de uma classe chamada Date
 
-## Date
+## 15.6 Date
 
 Date é uma classe que lida com os horários dentro do javascript, ela no fundo vem de uma coisa chamada unix timestamp
 
@@ -1959,7 +1959,7 @@ date.getUTCSeconds()
 
 Ufa, agora vamos para algumas funções e informações úteis na hora de se programar
 
-## Utilidades do javascript
+## 15.7 Utilidades do javascript
 
 Bem o javascript tem alguns pop-ups que já são prontos eles são
 
@@ -2008,8 +2008,7 @@ Agora irei falar sobre algumas informações e funções que eu normalmente uso 
 Essas duas funções são muiiito grandes em sí, leiam sobre elas juro que elas são boas e vão te ajudar bastante caso não use Jquery!!!
 
 
-# Conclusão e referência
-
+# 16.8 Conclusão e referência
 
 Bem gente era isso que eu queria passar aki nesta apostila, esse foi meu conhecimento que me possibilitou chegar até meu primeiro emprego como Engenheiro de software :)
 
