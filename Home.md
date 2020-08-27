@@ -10,7 +10,7 @@ Agora irei falar um pouco sobre mim no momento que comecei a fazer estes resumos
 Ok primeiro gostaria de dizer, sou um programador júnior e ainda estou em desenvolvimento, então meu olhar será de um iniciante e também por conta disso acredito que as pessoas do nível mais básico terão mais facilidade em relacionar comigo.
 
 ## 1.2 Ponto de vista
-Antes de irmos aos conhecimentos de prog, gostaria de falar sobre o ponto de vista DEV, não que de fato exista um ponto de vista que todos os programadores compartilhem, porém, eu acho que é muito vantajoso ter sempre um propósito para fazer algo. Dito isto introduzo a vocês uma pergunta: **Porque Desenvolver?**
+Antes de irmos aos conhecimentos de programação, gostaria de falar sobre o ponto de vista DEV, não que de fato exista um ponto de vista que todos os programadores e programadoras compartilhem, porém, eu acho que é muito vantajoso ter sempre um propósito para fazer algo. Dito isto introduzo a vocês uma pergunta: **Porque Desenvolver?**
 
 Desenvolver muitas vezes envolve observar um problema, analisar, criar um plano, construir uma solução e implementar em campo. Este ciclo se repete inúmeras vezes até a morte do projeto. Mas afinal, **Porque investir meu tempo e esforço para fazer isso?**
 
