@@ -78,12 +78,12 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 * 12. [Herança](#12-herança) 
   * 12.1 [Herança classe objeto](#121-herança-classe-objeto) 
   * 12.2 [Herança classe classe](#122-herança-classe-classe) 
-* 13.  Sync  
+* 13.  [Sync](#13-sync)  
   * 13.1 [Promisse](#131-promisse)  
   * 13.2 [Sync Await](#132-sync-await)  
   * 13.3 [XMLHTTPREQUEST](#133-xmlhttprequest)  
   * 13.4 [fetch](#134-fetch)  
-* 14.  Regex  
+* 14.  [Regex](#14-regex)  
   * 14.1 [Base](#141-base)
   * 14.2 [Keywords](#142-keywords)    
   * 14.3 [Quantificadores](#143-quantificadores)   
