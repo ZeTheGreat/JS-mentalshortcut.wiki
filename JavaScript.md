@@ -20,7 +20,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 * 2. [Variáveis](#2-variáveis)   
   * 2.1 [Introdução as variáveis](#21-introdução-as-variáveis)  
   * 2.2 [Primitivos](#22-primitivos)  
-  * 2.3 [Referência](23-#Referência)
+  * 2.3 [Referência](#23-Referência)
   * 2.4 [Criando variáveis](#24-Criando-variáveis)
 * 3. [Operadores Aritiméticos](#3-operadores-aritméticos)  
   * 3.1 \+ Soma  
