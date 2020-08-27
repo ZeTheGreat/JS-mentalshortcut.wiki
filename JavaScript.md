@@ -16,7 +16,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     * 1.3.3 [Classe com letra maiuscula](###1.3.3-Classe-com-letra-maiuscula)  
     * 1.3.4 [Refatore e teste seu código](###1.3.4-Refatore-e-teste-seu-código)  
   * 1.4 [Iniciando](##-1.4-Iniciando)   
-* 2. [Variáveis](#Variáveis)   
+* 2. [Variáveis](#2-variáveis)   
   * 2.1 [Introdução as variáveis](##Introdução-as-variáveis)  
   * 2.2 [Primitivos](##Primitivos)  
   * 2.3 [Referência](##Referência)
@@ -64,12 +64,12 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
   * 9.2 [Funcionamento](#funcionamento)  
   * 9.3 [Recursividade](#recursividade)  
   * 9.4 [Funçao de callback](##9.4-Funçao-de-callback)
-  * 9.5 [Funções geradoras](#95-funções-geradoras)  
-3.  Repetição  
+  * 9.5 [Funções geradoras](#9.5-funções-geradoras)  
+1.  Repetição  
     10.1 For  
     10.2 While  
     10.4 break, cotinue  
-4.  Classe  
+2.  Classe  
     11.1 Introdução as classes
     11.2 Funções Construtoras 
     11.3 Funções Fábricas  
@@ -77,19 +77,19 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     11.5 Herança 
     11.6 Herança classe objeto 
     11.7 Herança classe classe 
-5.  Sync  
+3.  Sync  
     12.1 Promisse  
     12.2 Sync Await  
     12.3 XMLHTTPREQUEST  
     12.4 fetch  
-6.  Regex  
+4.  Regex  
     13.1 Base  
     13.2 Keywords    
     13.3 Quantificadores   
     13.4 Flags   
     13.5 Retrovisor   
     13.6 Lookarround   
-7.  Dicas   
+5.  Dicas   
     14.1 String    
     14.2 Math & Number   
     14.3 Array   
@@ -97,7 +97,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     14.5 Desustruração   
     14.6 Date   
     14.7 Utilidades do javascript   
-8.  Conclusão e referência
+6.  Conclusão e referência
 
 <br></br>
 <br></br>
@@ -146,7 +146,7 @@ Bom no nivel mais básico da programação em minha opnião as variaveis vamos c
 
 Só uma nota: Essa apostila é mais uma revisão para quem já sabe algo, doque para aprender, então se voce aprender sozinho usando isso aki tu é mt pika!
 
-# 2.0 Variáveis 
+# 2. Variáveis 
 
 ## 2.1 Introdução as variáveis
 
