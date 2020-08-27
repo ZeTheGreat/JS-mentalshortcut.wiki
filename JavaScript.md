@@ -8,8 +8,8 @@ Olá e bem-vindo ao meu resumo sobre os primeiros entendimentos sobre JavaScript
 
 Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 
-* 1. [Introdução e Foco](#1.-Introdução-e-Foco)   
-  * 1.1 [Eu](##1.1-Eu)    
+* 1. [Introdução e Foco](#1-Introdução-e-Foco)   
+  * 1.1 [Eu](##11-Eu)    
   * 1.3 [Boas práticas](##1.3-Boas-práticas)
     * 1.3.1 [Nome de variável tem que ter significado!](###1.3.1-Nome-de-variável-tem-que-ter-significado!)  
     * 1.3.2 [camelCase](###1.3.2-camelCase)  
