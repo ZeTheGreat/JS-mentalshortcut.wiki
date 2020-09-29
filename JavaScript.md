@@ -262,6 +262,15 @@ nota1 = 10
 
 Esse código vai dar erro, pois o valor está diretamente atribuído a variável, então no caso dos primitivos é um pouco mais difícil de se usar const, porém, as vezes é muuuuuiito necessário, exemplo para proteger seu sistemas de fraudes kkk.
 
+Você também pode criar mais de uma variável em seguida, apenas use a virgula para separar as variáveis
+
+~~~javascript
+
+let x=1, y=2
+const x1=10, x2=20
+
+~~~
+
 # 3. Operadores Aritméticos
 
 Agora que aprendemos sobre as variáveis seus tipos e como criá-las, vamos passar pelos operadores mais fáceis de se aprender, os aritméticos, eles são mais fáceis no meu ponto de vista, pois eles são matemática simples que nós aprendemos no nosso sistema de ensino.
@@ -490,7 +499,7 @@ só para avisar também, para se chamar a função se deve colocar o nome dela a
 
 ~~~
 dizerAlgo("JavaScript é muito bom quando ensinado por 1 completo aprendiz kkk")
-~~~
+~~~ 
 
 Também existe uma forma abreviada para se criar e executar funções pequenas, as chamadas _arrow_ function_ e elas são usadas como funções de uma linha só. Quando há somente um _input_ na função não são necessários os parenteses e se pode escrever sem o return. 
 
@@ -501,7 +510,54 @@ let elevarA2 = var1 => var1**2
 elevarA2(5) // 25
 ~~~
 
+A _arrow function_ tem outra diferença perante as funções normais, a diferença é a referência do _this_ dentro do escopo. As funções normais tem seu this baseado em quem a chama, já a _arrow_ tem baseado aonde elas foram criadas, segue o exemplo.
+
+~~~javascript
+// Arrowfunction
+class x {
+    constructor(a){
+    this.a=a
+
+    this.b = () => {
+    console.log(this.a)
+    }
+}
+
+}
+class y {
+    constructor(a){
+        this.a = a
+    }
+}
+    const obj1 = new x(5)
+    const obj2 = new y(10)
+    obj2.b = obj1.b
+    obj2.b() // 5
+
+// Function
+class x2{
+    constructor(a){
+    this.a=a
+    }
+    b() {
+    console.log(this.a)
+    }
+}
+class y2 {
+    constructor(a){
+        this.a = a
+    }
+}
+
+    const obj3 = new x2(5)
+    const obj4 = new y2(10)
+    obj2.b = obj1.b
+    obj2.b() // 10
+
+~~~
+
 Fiquei atento também na hora de construir funções, sobre os parâmetros, as variáveis que entram dentro da função dentro do parênteses, neles você pode instanciar variáveis default e até mesmo usar um _spread operator_, que nada mais é que uma variável que receberá vários valores.
+
 ~~~~javascript
 // valor default
 function func(a, b, c=10){
@@ -808,7 +864,9 @@ function Pessoa(nome, idade){
 
 ~~~
 
-Neste exemplo estamos criando um objeto pessoa utilizando através de uma função construtora, e nela eu pego o objeto através do this, pois this se refere ao objeto sendo criado pelo molde.
+Neste exemplo estamos criando um objeto pessoa utilizando através de uma função construtora, e nela eu pego o objeto através do _this_, pois _this_ se refere ao objeto sendo criado pelo molde.
+
+Apenas um adendo a palavra _this_ vai sempre se referir ao local que for chamado e não vinculado ao valor da classe
 
 Para finalizarmos essa parte introdutória vou falar sobre o _new_, que também é uma palavra reservada do JS para criar um objeto vazio, alguns métodos usam o _new_ para criar objetos pois eles apenas alteram o objeto não os cria.
 
@@ -1985,6 +2043,7 @@ setTimeout(function (){console.log("oi")},2000) // deixa rolar uns 10 segs tmb o
 Agora irei falar sobre algumas informações e funções que eu normalmente uso dentro dos meus projeto
 
 * window.location -> nele eu encontro o link que me encontro no momento e varias outras coisas
+* window.navigator.geolocation.getCurrentPosition() -> isso é uma função que pede permissão para o usuário do navegador para acessar sua posição atual. Só não funciona direito na China
 * document.getElementById() -> existe também por classe, tag e muitos outros 
 * Document.createElement() -> cria um objeto html com qualquer nome que você quiser
 
