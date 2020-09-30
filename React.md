@@ -12,7 +12,7 @@ Antes de tudo vamos nos organizar, primeiro antes de vir ver esta apostila tenha
   - 2.2 [Configuration](#22-Confiration)
   - 2.3 [Nesting](#23-Nesting)
   - 2.4 [Funcionamentos Básicos](#24-Funcionamentos-Básicos)
-  - 2.5 [Boas Práticas nos Componentes](#25-boas-práticas-nos-componenetes)
+  - 2.5 [Boas Práticas nos Componentes](#25-boas-práticas-nos-componentes)
   - 2.5.1 [Configuration variables](#251-configuration-variables)
   - 2.5.2 [ContentDefaultProps](#252-contentdefaultprops)
   - 2.5.3 [Funções Auxiliares no render](#253-funções-auxiliares-no-render)
