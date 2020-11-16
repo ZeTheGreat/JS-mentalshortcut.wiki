@@ -51,7 +51,6 @@ Antes de tudo vamos nos organizar, primeiro antes de vir ver esta apostila tenha
     - 5.1.2 [Integrando React e Redux](#512-integrando-react-e-redux)
   - 5.2 [ReactRouter](#52-reactrouter)
     - 5.2.1 [React-Router-Dom](#521-react-router-dom)
-    - 5.2.2 [React-Router-Redux](#522-react-router-redux)
 
     <br></br>  
     <br></br>  
