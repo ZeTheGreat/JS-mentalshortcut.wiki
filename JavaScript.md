@@ -2,100 +2,104 @@
 
 Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 
-* 1. [Introdução e Foco](#1-Introdução-e-Foco)      
-  * 1.1 [Boas práticas](#11-Boas-práticas)
-    * 1.1.1 [Nome de variável tem que ter significado!](#111-nome-de-variável-tem-que-ter-significado)  
-    * 1.1.2 [camelCase](#112-camelCase)  
-    * 1.1.3 [Classe com letra maiúscula](#113-Classe-com-letra-maiúscula)  
-    * 1.1.4 [Refatore e teste seu código](#114-Refatore-e-teste-seu-código)  
-  * 1.2 [Iniciando](#12-Iniciando)   
-* 2. [Variáveis](#2-variáveis)   
-  * 2.1 [Introdução as variáveis](#21-introdução-as-variáveis)  
-  * 2.2 [Primitivos](#22-primitivos)  
-  * 2.3 [Referência](#23-Referência)
-  * 2.4 [Criando variáveis](#24-Criando-variáveis)
-* 3. [Operadores Aritméticos](#3-operadores-aritméticos)  
-  * 3.1 \+ Soma  
-  * 3.2 \- Subtração  
-  * 3.3 \* Multiplicação  
-  * 3.4 / Divisão  
-  * 3.5 % Resto  
-  * 3.6 ** Potencialização  
-  * 3.7 ++ Contagem positiva  
-  * 3.8 -- Contagem negativa  
-* 4. [Operadores de Atribuição](#4-operadores-de-atribuição)  
-  * 4.1 = Atribuição  
-  * 4.2 += Atribuição de adição  
-  * 4.3 -= Atribuição de subtração  
-  * 4.4 *= Atribuição de multiplicação  
-  * 4.5 /= Atribuição de divisão   
-  * 4.6 %= Atribuição de resto  
-  * 4.7 **= Atribuição de exponencial  
-* 5. [Operadores Comparação](#5-operadores-de-comparação)  
-  * 5.1 == Igual  
-  * 5.2 != Não igual  
-  * 5.3 === Estritamente igual  
-  * 5.4 !== Estritamente Diferente  
-  * 5.5 > Maior  
-  * 5.6 < menor  
-  * 5.7 >= Maior ou igual   
-  * 5.8 <= Menor ou igual  
-* 6. [Operadores Lógicos](#6-operadores-lógicos)  
-  * 6.1 && AND  
-  * 6.2 || OR  
-  * 6.3 ! NOT  
-* 7. [Operadores Bits](#7-operadores-bits)  
-  * 7.1 & AND  
-  * 7.2 | OR  
-  * 7.3 ^ XOR  
-  * 7.4 ~ NOT  
-* 8. [Condições](#8-condições)  
-  * 8.1 [If e Else](#81-if-e-else)  
-  * 8.2 [Switch](#82-switch)  
-* 9. [Função](#9-funções)  
-  * 9.1 [Introdução as funções](#91-introdução-as-funções) 
-  * 9.2 [Funcionamento](#92-funcionamento)  
-  * 9.3 [Recursividade](#93-recursividade)  
-  * 9.4 [Função de callback](#94-Função-de-callback)
-  * 9.5 [Funções geradoras](#95-funções-geradoras)  
-* 10.  [Repetição](#10-repetição)  
-  * 10.1 [For](#101-for)  
-  * 10.2 [While](#102-while)  
-  * 10.4 [break, cotinue](#103-break-e-continue)  
-* 11.  [Classes](#11-classes)  
-  * 11.1 [Introdução as classes](#111-introdução-as-classes)
-  * 11.2 [Funções Construtoras](#112-funções-construtoras) 
-  * 11.3 [Funções Fábricas](#113-funções-fábricas) 
-  * 11.4 [Classe](#114-classe) 
-* 12. [Herança](#12-herança) 
-  * 12.1 [Herança classe objeto](#121-herança-classe-objeto) 
-  * 12.2 [Herança classe classe](#122-herança-classe-classe) 
-* 13.  [Sync](#13-sync)  
-  * 13.1 [Promisse](#131-promisse)  
-  * 13.2 [Sync Await](#132-sync-await)  
-  * 13.3 [XMLHTTPREQUEST](#133-xmlhttprequest)  
-  * 13.4 [fetch](#134-fetch)  
-* 14.  [Regex](#14-regex)  
-  * 14.1 [Base](#141-base)
-  * 14.2 [Keywords](#142-keywords)    
-  * 14.3 [Quantificadores](#143-quantificadores)   
-  * 14.4 [Flags](#144-flags)
-  * 14.5 [Retrovisor](#145-retrovisor)   
-  * 14.6 [Lookarround](#146-lookarround)
-* 15.  [Dicas](#15-dicas)   
-  * 15.1 [String](#151-string) 
-  * 15.2 [Math & Number](#152-math--number)   
-  * 15.3 [Array](#153-array)  
-  * 15.4 [Object](#154-object)
-  * 15.5 [Desestruturação](#155-desestruturação)
-  * 15.6 [Date](#156-date)
-  * 15.7 [Utilidades do javascript](#157-utilidades-do-javascript)   
-* 16.  [Conclusão e referência](#16-conclusão-e-referência)
+- 1. [Introdução e Foco](#1-Introdução-e-Foco)
+  - 1.1 [Boas práticas](#11-Boas-práticas)
+    - 1.1.1 [Nome de variável tem que ter significado!](#111-nome-de-variável-tem-que-ter-significado)
+    - 1.1.2 [camelCase](#112-camelCase)
+    - 1.1.3 [Classe com letra maiúscula](#113-Classe-com-letra-maiúscula)
+    - 1.1.4 [Refatore e teste seu código](#114-Refatore-e-teste-seu-código)
+  - 1.2 [Oque é JavaScript](#12-oque-é-javascript)
+    - 1.2.1 [Funcionamento Básico](#121-funcionamento-básico)
+    - 1.2.2 [Funcionamento Básico](#122-engine)
+    - 1.2.3 [Ligações com o Java Script](#123-ligações-com-java-script)
+  - 1.3 [Iniciando](#12-Iniciando)
+- 2. [Variáveis](#2-variáveis)
+  - 2.1 [Introdução as variáveis](#21-introdução-as-variáveis)
+  - 2.2 [Primitivos](#22-primitivos)
+  - 2.3 [Referência](#23-Referência)
+  - 2.4 [Criando variáveis](#24-Criando-variáveis)
+- 3. [Operadores Aritméticos](#3-operadores-aritméticos)
+  - 3.1 \+ Soma
+  - 3.2 \- Subtração
+  - 3.3 \* Multiplicação
+  - 3.4 / Divisão
+  - 3.5 % Resto
+  - 3.6 \*\* Potencialização
+  - 3.7 ++ Contagem positiva
+  - 3.8 -- Contagem negativa
+- 4. [Operadores de Atribuição](#4-operadores-de-atribuição)
+  - 4.1 = Atribuição
+  - 4.2 += Atribuição de adição
+  - 4.3 -= Atribuição de subtração
+  - 4.4 \*= Atribuição de multiplicação
+  - 4.5 /= Atribuição de divisão
+  - 4.6 %= Atribuição de resto
+  - 4.7 \*\*= Atribuição de exponencial
+- 5. [Operadores Comparação](#5-operadores-de-comparação)
+  - 5.1 == Igual
+  - 5.2 != Não igual
+  - 5.3 === Estritamente igual
+  - 5.4 !== Estritamente Diferente
+  - 5.5 > Maior
+  - 5.6 < menor
+  - 5.7 >= Maior ou igual
+  - 5.8 <= Menor ou igual
+- 6. [Operadores Lógicos](#6-operadores-lógicos)
+  - 6.1 && AND
+  - 6.2 || OR
+  - 6.3 ! NOT
+- 7. [Operadores Bits](#7-operadores-bits)
+  - 7.1 & AND
+  - 7.2 | OR
+  - 7.3 ^ XOR
+  - 7.4 ~ NOT
+- 8. [Condições](#8-condições)
+  - 8.1 [If e Else](#81-if-e-else)
+  - 8.2 [Switch](#82-switch)
+- 9. [Função](#9-funções)
+  - 9.1 [Introdução as funções](#91-introdução-as-funções)
+  - 9.2 [Funcionamento](#92-funcionamento)
+  - 9.3 [Recursividade](#93-recursividade)
+  - 9.4 [Função de callback](#94-Função-de-callback)
+  - 9.5 [Funções geradoras](#95-funções-geradoras)
+- 10. [Repetição](#10-repetição)
+  - 10.1 [For](#101-for)
+  - 10.2 [While](#102-while)
+  - 10.4 [break, cotinue](#103-break-e-continue)
+- 11. [Classes](#11-classes)
+  - 11.1 [Introdução as classes](#111-introdução-as-classes)
+  - 11.2 [Funções Construtoras](#112-funções-construtoras)
+  - 11.3 [Funções Fábricas](#113-funções-fábricas)
+  - 11.4 [Classe](#114-classe)
+- 12. [Herança](#12-herança)
+  - 12.1 [Herança classe objeto](#121-herança-classe-objeto)
+  - 12.2 [Herança classe classe](#122-herança-classe-classe)
+- 13. [Sync](#13-sync)
+  - 13.1 [Promisse](#131-promisse)
+  - 13.2 [Sync Await](#132-sync-await)
+  - 13.3 [XMLHTTPREQUEST](#133-xmlhttprequest)
+  - 13.4 [fetch](#134-fetch)
+- 14. [Regex](#14-regex)
+  - 14.1 [Base](#141-base)
+  - 14.2 [Keywords](#142-keywords)
+  - 14.3 [Quantificadores](#143-quantificadores)
+  - 14.4 [Flags](#144-flags)
+  - 14.5 [Retrovisor](#145-retrovisor)
+  - 14.6 [Lookarround](#146-lookarround)
+- 15. [Dicas](#15-dicas)
+  - 15.1 [String](#151-string)
+  - 15.2 [Math & Number](#152-math--number)
+  - 15.3 [Array](#153-array)
+  - 15.4 [Object](#154-object)
+  - 15.5 [Desestruturação](#155-desestruturação)
+  - 15.6 [Date](#156-date)
+  - 15.7 [Utilidades do javascript](#157-utilidades-do-javascript)
+  - 15.8 [Eventos no Documento](#158-eventos-no-documento)
+- 16. [Conclusão e referência](#16-conclusão-e-referência)
 
 <br></br>
 <br></br>
 <br></br>
-
 
 # 1. Introdução e Foco
 
@@ -105,23 +109,180 @@ Antes de irmos sair programando gostaria de passar sobre alguns conceitos e dica
 
 Existem diversas boas práticas e cada um acaba desenvolvendo as suas, porém, existe algumas que são muito básicas e eu vou citar e explicar elas para nós!
 
-### 1.1.1 Nome de variável tem que ter significado! 
+### 1.1.1 Nome de variável tem que ter significado!
+
 Muitas vezes na programação nós criamos variáveis com nome curtinho só para usar rapidinho, isso pode acelerar alguns segundos na hora de desenvolvimento... PORÉM VAI POR MIM QUERIDÃO, na hora de você fazer manutenção ou outra pessoa fazer... cara que inferno que voce vai fazer.
 
 ### 1.1.2 camelCase
+
 Padrão _camelCase_, no mundo da programação a maioria dos códigos que eu já vi, os programadores usam o mesmo. Que se resume a primeira letra da primeira palavra minuscula, o resto maiúscula. Esse _camelCase_ é utilizado para variáveis. Ex: camelCase kk.
 
 ### 1.1.3 Classe com letra maiúscula
+
 Classes com primeira letra maiúscula, por padrão na programação nós colocamos a primeira letra de uma classe como maiúscula, para não confundir com as variáveis.
 
 ### 1.1.4 Refatore e teste seu código
+
 Por ultimo refatore e teste seu código, muitas vezes até chegarmos a perfeição nossos primeiros códigos são feios, confusos e pouco performático, então sempre teste seus códigos e limpe muito bem eles através da refatoração.
 
-## 1.2 Iniciando
-Imagine as necessidades para uma execução de alguma atividade, no mundo real: 
-Pessoas, ferramentas, processos, decisões, ambiente, nomes,  etc...
+## 1.2 Oque é JavaScript
+
+Provavelmente você já escutou sobre linguagems de programação, muito é falado sobre, porém, oque é uma linguagem de programação?
+
+### 1.2.1 Funcionamento básico
+
+Linguagem de programação é uma sintax ou "forma de se escrever" que quando é compilada ou interpretada pelo computador, diz ao mesmo oque ele tem que fazer. Ou seja um meio de passar de código de alto nivél (intendivel) para linguagem de máquina (01010101010000110)
+
+Como eu disse antes a lingaguem pode passar por dois processos para ser lida pelo computador, compilada aonde se roda a linguagem e no final se gera um arquivo escrito enteiro em liguagem de máquina (exemplo C), ou interpretada aonde linha por linha vai sendo traduzida em tempo de execução
+
+Existe vantagens e desvantagens nesses dois tipos de traduções uma é rapida, porém, nada prática (compilada). Outra é lenta, porém, mais facil de desenvolver (interpretada)
+
+Mas nesses dois modelos qual é o do nosso querido Java Script? Isso depende de qual versão você está perguntando...
+
+Isso ocorre por uma peculiaridade do JavaScript, que é a existencias de muitas versões, por exemplo depois de 2015 decidiram lançar uma por ano!
+
+Então nas mais antigas, Java Script era uma linguagem interpretada, porém, com o almento do uso e sua nescessidade de suprir a alta velocidade, Java Script agora é tanto interpretada quanto compilada!
+
+Sempre que for tratar de Java Script lembre-se que tem muita diferença entre suas versões da mesma, esse "impecilho" foi contornado pela ferramenta chamada **Babel**. Essa ferramenta pode traduzir Java Script moderno em Java Script antigo, assim trazendo mais acessibilidade a todos navegadores, por mais que não tenham as novas _features_!! Super vale a pena você dar uma olhadinha [no site deles](https://babelJava Script.io/) depois que você aprender a codar :)
+
+Agora vou explicar de forma resumida os importantes detalhes sobre como Java Script funciona por baixo dos panos, peça a peça
+
+### 1.2.2 Engine
+
+Bem para entender o fundamental sobre o Java Script temos que entender como a _engine_ compila e interpréta o código
+
+Quando o código Java Script chega no seu local de processamento, seja no _browser_ ou navegador, Electron, Node ou qualquer outra forma de executar um código Java Script, ocorre uma compilação do código aonde ocorre o uma compilação chamada JIT ou _just in time_
+
+Essa compilação acontece da seguinte forma, o código é passado para um formato AST ou Abstract Syntax Tree, que deixa o mais facíl para ser executado quando nescessário
+
+um exemplo seria um código Java Script básico:
+
+```javascript
+let word = "Olá mundo";
+
+console.log(word);
+```
+
+Seria em AST:
+
+```javascript
+{
+  "type": "Program",
+  "start": 0,
+  "end": 42,
+  "body": [
+    {
+      "type": "VariableDeclaration",
+      "start": 0,
+      "end": 23,
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "start": 4,
+          "end": 22,
+          "id": {
+            "type": "Identifier",
+            "start": 4,
+            "end": 8,
+            "name": "word"
+          },
+          "init": {
+            "type": "Literal",
+            "start": 11,
+            "end": 22,
+            "value": "Olá mundo",
+            "raw": "\"Olá mundo\""
+          }
+        }
+      ],
+      "kind": "let"
+    },
+    {
+      "type": "ExpressionStatement",
+      "start": 25,
+      "end": 42,
+      "expression": {
+        "type": "CallExpression",
+        "start": 25,
+        "end": 42,
+        "callee": {
+          "type": "MemberExpression",
+          "start": 25,
+          "end": 36,
+          "object": {
+            "type": "Identifier",
+            "start": 25,
+            "end": 32,
+            "name": "console"
+          },
+          "property": {
+            "type": "Identifier",
+            "start": 33,
+            "end": 36,
+            "name": "log"
+          },
+          "computed": false,
+          "optional": false
+        },
+        "arguments": [
+          {
+            "type": "Identifier",
+            "start": 37,
+            "end": 41,
+            "name": "word"
+          }
+        ],
+        "optional": false
+      }
+    }
+  ],
+  "sourceType": "module"
+}
+
+```
+
+Caso queira no futuro pegar seus códigos e passar para AST [acesse este link](https://astexplorer.net/)!
+
+Após seus código ser passado para AST pouco a pouco o Java Script vai compilando e executando pouco a pouco. Apenas complementando que a cada execução o Java Script vai procurar optimizar essa compilação de AST para linguagem de máquina
+
+Existe duas divisões dentro do Java Script o _Call Stack_ e _Heap_, o _Call Stack_ é aonde fica guardado os contextos e suas variáveis em ordem de execução e o _Heap_ que é aonde fica os objetos guardados na memória
+
+Você entendera mais para frente oque são esses objetos mas por enquanto tenha em mente o valor da variável de referência
+
+O código é executado e as informações no AST começão a ir para o _Call Stack_, nesse passo ocorre o _hoisting_ das variáveis e caso nescessário objetos salvos no _Heap_. Você deve estar se perguntando oque é _hoisting_, de forma resumida é a pré criação de variáveis antes da execução do seu código, isso ocorre para que quando o contexto for criado dentro do _Call Stack_ as variáveis já estejam organizadas e atreladas cada uma a seu contexto
+
+A execução dentro do _Call Stack_ é feita por uma **única _thread_**, a qual executa a linha e já parte para a próxima ou seja não esperando a finalização da execução da linha, isso que da ao Java Script a sua asincronidade
+
+Um adendo, quando uma variável é utilizada dentro de um contexto, porém, ela não existe no mesmo ocorrerá um fenômeno chamado _look up_ que básiamente se consciste em um contexto filho olhar para o do pai. Isso pode ocorrer até o contexto globa, caso mesmo assim a variável não exista será levantado um erro de variável _undefined_
+
+Então por exemplo imagina você executa um código básico como o sitado antes para o exemplo do AST executando em um _browser_.
+
+Teriamos dentro do _Call Stack_ em primeiro o contexto global contendo a variável `word`, logo em seguida teria o contexto da função `log()` recebendo `word` como argumento. e no _Heap_ teria os objetos padrões de um _browser_ tal como `window`, `document`, `console` etc...
+
+Uma curiosidade, o contexto global so para quando a página é fechada no _browser_ ou aplicação para por enteiro!
+
+Agora que conhece um pouco sobre a _engine_ vou falar sobre suas "ligações"
+
+### 1.2.3 Ligações com Java Script
+
+Java Script é uma linguagem utilizada em mais de um lugar, por exemplo, podemos utilizar ela localmente com Electron, servidor com Node, web com _browser_ etc...
+
+Então por exemplo dentro do navegador temos algumas API ou _application programming interface_ que nos ajudam como por exemplo:
+
+- `DOM` ajudando na interação com HTML
+- `Timer` colocando intervalos ou tempos de espera
+- `CallBack` trazendo uma forma de observar a página
+- `fetch` e `XMLRequest` formas de pegar informação fora do seu site
+- etc...
+
+Podemos ligar ela com Node trazendo as ferramentas que baixamos no gerenciador de pacote Node, ou utilizar o Electron e suas API, o importante é entender que podemos vincular nossa engine com outras extenções a tornando cada vez mais poderosa!
+
+## 1.3 Iniciando
+
+Imagine as necessidades para uma execução de alguma atividade, no mundo real:
+Pessoas, ferramentas, processos, decisões, ambiente, nomes, etc...
 Na programação é parecido, existe:
-Thread, objetos, funções, condições, linguagens, variáveis,  etc...
+Thread, objetos, funções, condições, linguagens, variáveis, etc...
 
 Essas necessidades vão subindo sua complexabilidade, até um nível ridiculamente alto, com isso vamos começar olhando de baixo. Esse inicio da programação pode ser feito em vários ambientes, porém, aqui nesta apostila de _shortcuts_ nós usaremos o ambiente do JavaScript.
 
@@ -129,7 +290,7 @@ Bom no nível mais básico da programação em minha opinião as variáveis vamo
 
 Só uma nota: Essa apostila é mais uma revisão para quem já sabe algo, do que para aprender, então se você aprender sozinho usando isso aqui tu é mt pika!
 
-# 2. Variáveis 
+# 2. Variáveis
 
 ## 2.1 Introdução as variáveis
 
@@ -137,9 +298,9 @@ Estas variáveis são nomes para valores, parecido com oque acontece nas nossas 
 
 Na programação nós criamos variáveis como numeroDaConta e colocamos o valor 10, pois, as vezes vai se mais fácil chamarmos as variáveis do que o valor delas. Outra forma de se ver é que, também nem sempre quando programamos já temos todos os valores que serão utilizados pelo código.
 
-~~~javascript
-numeroDaConta = 10
-~~~
+```javascript
+numeroDaConta = 10;
+```
 
 E por padrão no Javascript existe dois tipos de variáveis, as que são diretamente ligadas ao seu valor ou primitivas, e as que são ligados a referência do valor ou referência.
 
@@ -150,176 +311,203 @@ Obs:**Não iremos nos aprofundar exatamente um por um, caso exista a importânci
 O primeiro são os primitivos:
 
 ## 2.2 Primitivos
-Variáveis de tipo primitivo são divididas em 6, sendo elas: 
-* String Ex:"Palavras", "456", "b". Basicamente tudo em volta de "", '' e ``;
-* Number Ex: 1000, 10.6. Números inteiros e não inteiros;
-* Boolean Ex: false, true. Se o estado é sim ou não verdadeiro ou falso;
-* Null Ex: Null. Quando algo é vazio sem nenhum valor atribuído, porém, com variável inicializada;
-* Undefined Ex: Não criar nada. Quando algo não foi definido ainda, sem inicializar a variável;
-* Symbol Ex: Symbol('meu simbolo'). Transformar qualquer valor em único, para facilitar referencia e poupar memória.
+
+Variáveis de tipo primitivo são divididas em 6, sendo elas:
+
+- String Ex:"Palavras", "456", "b". Basicamente tudo em volta de "", '' e ``;
+- Number Ex: 1000, 10.6. Números inteiros e não inteiros;
+- BigInt Ex: 10n, 10000n Números inteiros mais preciso para contas acima de 2\*\*53;
+- Boolean Ex: false, true. Se o estado é sim ou não verdadeiro ou falso;
+- Null Ex: Null. Quando você diz algo é vazio;
+- Undefined Ex: Quando algo é vazio;
+- Symbol Ex: Symbol('meu simbolo'). Transformar qualquer valor em único, para facilitar referencia e poupar memória.
 
 Os tipos primitivos quando são criados e referenciados por variáveis, são diretamente ligados sendo variável = valor.
 
-Uma coisa também é, a diferençá entre _null_ e _undefined_ é que um eu já criei e outro ainda não foi criado, isso é bem recorrente quando se trabalha com coisas pré-estruturadas, que são mutáveis. Isso é algo que só fara mais sentindo depois, por agora entenda superficialmente, um é sem valor o outro é inexistente. Eles são similares até dentro do código a diferença só pode ser realizada com === que aprenderemos depois
+Uma coisa também é, a diferençá entre _null_ e _undefined_ que básicamente é _null_ sera apenas vinculado a uma variável pelas linhas de código, enquanto _undefined_ pode ser vinculado pela própria _engine_ do Java Script quando fizer o _hoisting_
 
 **OBS**:_Boolean_ não se resume apenas a true e false em Javascript, pois existe alguns valores que além de seu próprios significados ainda tem outro valor de "verdadeiro" ou "falso". O motivo disso é pelo fato de que obter esses valores na maioria das vezes quer dizer que algo deu "errado" kkkk. Bom vamos aos valores:
-* NaN - False
-* 0 - False
-* "", '', `` - False
-* null / undefined - False
-* resto - True
+
+- NaN - False
+- 0 - False
+- "", '', `` - False
+- null / undefined - False
+- resto - True
 
 Outra coisa é que no JavaScript existe também alguns limites para valores matemáticos, eles são:
 
-* 1e308 quando se passa desse valor qualquer valor é infinity ou infinito
-* -1e308 quando se passa desse valor qualquer valor é -infinity ou -infinito
-* 1e-323 quando se passa desse valor qualquer valor é 0 
-* -1e-323 quando se passa desse valor qualquer valor é -0
+- 1e308 quando se passa desse valor qualquer valor é infinity ou infinito
+- 2\*\*53 ou -2\*\*53 maior valor que variáveis do tipo Number calculam com exatidão
+- -1e308 quando se passa desse valor qualquer valor é -infinity ou -infinito
+- 1e-323 quando se passa desse valor qualquer valor é 0
+- -1e-323 quando se passa desse valor qualquer valor é -0
 
 Os valores infinitos e zeros funcionam como na matemática.
 
+Existe alguns que tem o desejo de se quebrar linhas em uma string dentro do Java Script e existe dois meios
+
+- O primeiro é utilizar `"\n\"` dentro da sua String
+- O segundo é utilizar oque chamamos de _template string_, tudo que for escrito dentro dela sera traduzido, então basta um enter dentro dela para quebrar a linha
+
+Outra coisa dentro da _template string_ é que podemos utilizar variáveis dentro dela através da expreção `${}`, exemplo:
+
+```javascript
+const name = "pedro";
+console.log(`Olá meu nome é ${name}`);
+```
+
 ## 2.3 Referência
+
 Variáveis de tipo de referência são as variáveis que não são ligadas diretamente ao valor.
 
-* Objetos Ex: {nome:"Luiz", idade:19}. Formato de dado que contem valores próprios, funções e muito mais;
-* Funções Ex: () =>{console.log(´Ola!´)}. Como se fosse um passo a passo  para realizar alguma coisa;
-* Arrays Ex: [1,2,3], [1,"a",2]. Listas de variáveis primitivas ou de referência;
-* Regex Ex: /Olá/. Serve para pesquisar de forma mais rápida dentro de strings será explicada depois, isso aqui é muito grande;
-* etc.
+- Objetos Ex: {nome:"Luiz", idade:19}. Formato de dado que contem valores próprios, funções e muito mais;
+- Funções Ex: () =>{console.log(´Ola!´)}. Como se fosse um passo a passo para realizar alguma coisa;
+- Arrays Ex: [1,2,3], [1,"a",2]. Listas de variáveis primitivas ou de referência;
+- Regex Ex: /Olá/. Serve para pesquisar de forma mais rápida dentro de strings será explicada depois, isso aqui é muito grande;
+- etc.
 
 Esse tipo tem por sua vez uma ligação por "caminho", ou seja eu posso criar várias variáveis para um único valor sendo variável = referência = valor. Isso implicaria que ao, por exemplo, tentar copiar uma variável do tipo referência, não se copiaria o valor e sim a referência.
 Ex:
-~~~javascript
-    var variavel1 = [1,2,3] // variável aponta para o valor [1,2,3] na memória
-    var variavel2 = variavel1 // pego o apontamento da memória para o valor [1,2,3]
-    variavel1 = [1,2] // troco o valor para [1,2]
-~~~
 
-O resultado da variavel2 será [1,2], pois oque foi copiado não foi o valor [1,2,3] e sim a referência ao valor [1,2,3], no caso essa referencia é algum ID maluco para saber em que espaço da memória está a variável. 
+```javascript
+var variavel1 = [1, 2, 3]; // variável aponta para o valor [1,2,3] na memória
+var variavel2 = variavel1; // pego o apontamento da memória para o valor [1,2,3]
+variavel1 = [1, 2]; // troco o valor para [1,2]
+```
+
+O resultado da variavel2 será [1,2], pois oque foi copiado não foi o valor [1,2,3] e sim a referência ao valor [1,2,3], no caso essa referencia é algum ID maluco para saber em que espaço da memória está a variável.
 
 **OBS:** // é uma forma de acionarmos comentários ao javascript. Comentário é uma parte do código que o leitor do Javascript não vai ler.
 
-Só reforçando a diferença, pois muitas pessoas se perdem nesse momento de diferenciar os tipos de variáveis, os tipos primitivos são valores diretamente atrelados a primitivo:
+Só reforçando a diferença, pois muitas pessoas se perdem nesse momento de diferenciar os tipos de variáveis, os tipos primitivos são valores diretamente atrelados as variáveis:
 variavel = valor
 idade = 21
 
 Já os valores por referencia eles tem um vinculo pela alocação do valor na memória ex:
 variavel = referência = valor
-lista   =   89438     = [1,2,3]
+lista = 89438 = [1,2,3]
+
+Agora fazendo a ligação com oque foi dito antes, as variáveis primitivas teram seu valor vinculadas diretas dentro do _Call Back_ da _engine_ do Java Script, já as variáveis referência terão dentro do _Call Back_ um _index_ que aponta para um lugar no _Heap_ ou memória que está salvo o verdadeiro valor da variável. Isso acontece porque muitas veze o valor da variável é maior doque o espaço utilizado no _Call Back_
 
 Uma coisa que pode te ajudar, muitas pessoa tem dificuldade em entender a diferença entre objeto e lista. A diferença é que uma usa index e a outra chave.
 
-~~~javascript
+```javascript
 //       0 1 2 3
-lista = [1,2,3,4]
-lista[2] // 3 
-objeto = {nome:"Jorge", idade:12}
-objeto["nome"] // Jorge
-~~~
-Como foi dito um usa o index, mas oque é o index? Seguinte dentro da lista nós temos valores ordenados por uma contagem que começa de 0 até a quantidade de valores -1. Já no outro temos valores sendo ordenados por chaves, ou seja, outros valores do tipo string.
+lista = [1, 2, 3, 4];
+lista[2]; // 3
+objeto = { nome: "Jorge", idade: 12 };
+objeto["nome"]; // Jorge
+```
 
+Como foi dito um usa o index, mas oque é o index? Seguinte dentro da lista nós temos valores ordenados por uma contagem que começa de 0 até a quantidade de valores -1. Já no outro temos valores sendo ordenados por chaves, ou seja, outros valores do tipo string.
 
 ## 2.4 Criando variáveis
 
 Agora que entendemos os tipos de variáveis que podemos criar, vamos aprender como criá-las.
 Parar criar as nossas variáveis é muito simples, temos quatro escolhas:
-* var Ex: var num = 2. É antiga e hoje em dia não é recomendada, seu contexto é de função;
-* let Ex: let num = 2. É a recomendada hoje em dia, seu contexto é de escopo;
-* const Ex: const num = 2. É para quando você quer que um valor seja fixo, seu contexto é de escopo;
-* global Ex: num = 2. É quando você quer que uma variável esteja disponível em todo o código.
 
-Para entender melhor a diferença entre var, let, global temos que entender oque é espoco. Escopo é uma área {dentro de chaves}, ou seja qualquer variável criada com **let** só vai ser acessível dentro deste escopo de chaves. Por outro lado o **var** terá sua área de atuação dentro de uma função, ou seja a variável fica acessível dentro de todos os escopos de uma função. Outro ponto é sempre que você criar uma variável e ela não for variar, **CRIE COM CONST**. Ps: Questão de boas práticas.
+- var Ex: var num = 2. É antiga e hoje em dia não é recomendada, seu contexto é de função;
+- let Ex: let num = 2. É a recomendada hoje em dia, seu contexto é de escopo;
+- const Ex: const num = 2. É para quando você quer que um valor seja fixo, seu contexto é de escopo;
+- global Ex: num = 2. É quando você quer que uma variável esteja disponível em todo o código.
 
-~~~javascript
-numero2 =2
-flag = true
+Para entender melhor a diferença entre var, let, global temos que entender oque é espoco. Escopo é uma área {dentro de chaves} menos quando se trata da criação de um objeto. A diferença é que qualquer variável criada com **let** só vai ser acessível dentro deste escopo de chaves. Por outro lado o **var** terá sua área de atuação dentro de uma função, ou seja a variável fica acessível dentro de todos os escopos de uma função, já a global ficara acessível em toda a aplicação, porque ela fica dentro do escopo global. Outro ponto é sempre que você criar uma variável e ela não for variar, **CRIE COM CONST**. Ps: Questão de boas práticas.
+
+```javascript
+numero2 = 2;
 function func() {
-    while(flag){
-        var numero3 = 3
-        let numero4 = 4
-        flag = false
-    }
-    console.log(numero2, numero3, numero4)
-    
+  while (flag) {
+    var numero3 = 3;
+    let numero4 = 4;
+    flag = false;
+  }
+  console.log(numero2, numero3, numero4);
 }
-~~~
-Não se preocupe de entender oque é função em si ou oque significa o _while_, apenas foque nas chaves {}, aquele comando chamado console.log() serve para escrever no console do javascript os seguintes valores "se quiser ai no seu computado, dar um _inspect_ ou ctrl+shft+I no Chrome, ir na aba de console e digitar console.log("ola mundo")". o resulto será um erro, pois a variável numero4 não está criada no contexto da função _log_.
+```
+
+Não se preocupe de entender oque é função em si ou oque significa o _while_, apenas foque nas chaves {}, aquele comando chamado console.log() serve para escrever no console do javascript os seguintes valores "se quiser ai no seu computado, dar um _inspect_ ou ctrl+shft+I no Chrome, ir na aba de console e digitar `console.log("ola mundo")`. O resultado destas linhas será um erro, pois a variável numero4 não está criada no contexto da função _log_, pois seu contexto é de escopo, e seu escopo termina dentro do _while_. Só um adendo, o numero3 não dará erro, pois seu escopo é da função `func` toda
+
+Uma diferença tosca dentre `var` e `let`? Calma temos como aprofundar ainda mais, mas para isso irei falar um pouco sobre quais eram as dificuldades de se utilizar `var`. A dificuldade era básicamente o _hoisting_, pois dentro do Java Script a `var` era criada antes da execução com o valor de `undefined` oque muitas vezes poderia gerar um erro muito difícil de ser encontrado. Isso ocorria muito pois dentro de um código gigante as vezes não temos o controle de oque executa oque antes, e pelo fato das variáveis sempre estarem instaciadas como `undefined` você não sabia se você a chamou antes de ela ser instancianda ou se algum momento seu valor foi alterado para `undefined`. Esse problema acabou com `let`, pois apesar de ocorrer o _hosting_ o Java Script não permite a execução antes da inicialização do primeiro valor da variável, mesmo sendo ela `undefined`
+
+Um bonûs sobre a diferença entre as duas e que também pode acarretar em alguns problemas é que a `var` quando é instanciada ela é criada dentro do objeto `window` do navegador
 
 Já um dica para já ir guardando na cabeça de todos, muitas vezes variáveis do tipo referência podem ser _consts_. Isso porque você normalmente não atribui um valor diferente a ela, apenas altera o seu valor.
 
-~~~javascript  
-const listaDeChamada = ["joão", "luiz", "Marinele"] // lista de chamada de uma classe
-listaDeChamada.push("Daniel") // o Daniel entra na classe
-console.log(listaDeChamada)
-~~~
+```javascript
+const listaDeChamada = ["joão", "luiz", "Marinele"]; // lista de chamada de uma classe
+listaDeChamada.push("Daniel"); // o Daniel entra na classe
+console.log(listaDeChamada);
+```
 
 Neste caso nós podemos alterar o valor da lista, pois a variável constante não é o valor da lista, e sim a referência da lista com seus valores. Agora apenas um caso com primitivo para vocês entenderem as paradas.
 
-~~~javascript
-const nota1= 6
-nota1 = 10
-~~~
+```javascript
+const nota1 = 6;
+nota1 = 10;
+```
 
 Esse código vai dar erro, pois o valor está diretamente atribuído a variável, então no caso dos primitivos é um pouco mais difícil de se usar const, porém, as vezes é muuuuuiito necessário, exemplo para proteger seu sistemas de fraudes kkk.
 
 Você também pode criar mais de uma variável em seguida, apenas use a virgula para separar as variáveis
 
-~~~javascript
-
-let x=1, y=2
-const x1=10, x2=20
-
-~~~
+```javascript
+let x = 1,
+  y = 2;
+const x1 = 10,
+  x2 = 20;
+```
 
 # 3. Operadores Aritméticos
 
 Agora que aprendemos sobre as variáveis seus tipos e como criá-las, vamos passar pelos operadores mais fáceis de se aprender, os aritméticos, eles são mais fáceis no meu ponto de vista, pois eles são matemática simples que nós aprendemos no nosso sistema de ensino.
 
-Os aritméticos são operadores para executar contas matemáticas. 
+Os aritméticos são operadores para executar contas matemáticas.
 
-* \+ Adição. Ex: 2+4=6, "a" + "b". Serve para somar valores, números e strings, caso tente somar um inteiro com uma string, o resultado será string;
-* \- Subtração. Ex: 2-4=-2. Serve para subtrair valores, apenas números;
-* \* Multiplicação. Ex: 2*4=8. Serve para multiplicar valores, apenas para números;
-* / Divisão. Ex: 2/4=2. Serve para dividir valores, apenas para números;
-* % Resto. Ex: 2%4=0. Serve para resto da divisão entre valores, apenas para números;
-* ** Elevação. Ex: 2**4=16. Serve para potencializar valores, apenas para números;
-* ++ Mais um. Ex: 1++ = 2. Serve para contar de um em um, apenas para números;
-* -- Menos um. Ex: 1-- = 0. Serve para de menos um em menos, apenas para números.
+- \+ Adição. Ex: 2+4=6, "a" + "b". Serve para somar valores, números e strings, caso tente somar um inteiro com uma string, o resultado será string;
+- \- Subtração. Ex: 2-4=-2. Serve para subtrair valores, apenas números;
+- \* Multiplicação. Ex: 2\*4=8. Serve para multiplicar valores, apenas para números;
+- / Divisão. Ex: 2/4=2. Serve para dividir valores, apenas para números;
+- % Resto. Ex: 2%4=0. Serve para resto da divisão entre valores, apenas para números;
+- ** Elevação. Ex: 2**4=16. Serve para potencializar valores, apenas para números;
+- ++ Mais um. Ex: 1++ = 2. Serve para contar de um em um, apenas para números;
+- -- Menos um. Ex: 1-- = 0. Serve para de menos um em menos, apenas para números.
 
 Existe a possibilidade de "somar" string através da concatenação, caso tente usar os operadores aritméticos errado você terá como retorno NaN "aquele valor que é falso", ou seja _Not a Number_.
-Também há a possibilidade de concatenar _arrays_ ou listas, porém, o resultado sera em texto ou String.
-Vou agora fazer alguns exemplos 
+Também há a possibilidade de concatenar _arrays_ ou listas, porém, o resultado será em texto ou String.
+Vou agora fazer alguns exemplos
 
-~~~javascript
-2+"a" //= "2a"
-2+2 //= 4
-"a"+"a" //= "aa"
-2*"a", 2-"a", "aa"/2, "a"%2, "a"**2 //= NaN
-true + 2 //= 3 pois true é 1 e false é 0
-"1"/2 //= 0.5 isso porque o javascript entende sua intenção kk
-[1,2,3] + [4] //= "1,2,34"
-{bolo: 2} + {pasta:3} //= "[object Object][object Object]"
-~~~
+```javascript
+2 + "a"; //= "2a"
+2 + 2; //= 4
+"a" + "a"; //= "aa"
+2 * "a", 2 - "a", "aa" / 2, "a" % 2, "a" ** 2; //= NaN
+true + 2; //= 3 pois true é 1 e false é 0
+"1" / 2; //= 0.5 isso porque o javascript entende sua intenção kk
+[(1, 2, 3)] + [4]; //= "1,2,34"
+```
+
+Eu acho o mais engraçado somar dois objetos, o resultado será bem diferente doque normalmente acontece
+
 Os contadores ++ e -- também tem 1 peculiaridade eles podem ser invocado antes ou depois do numero. A diferença e quando eles fazem o incremento, segue um exemplo.
 
- ~~~javascript
- x = 0
- y = x++ // y será igual a zero e x igual a 1
- x = 0
- y = ++x // y será igual a 1 e x igual a 1
- ~~~
- 
+```javascript
+x = 0;
+y = x++; // y será igual a zero e x igual a 1
+x = 0;
+y = ++x; // y será igual a 1 e x igual a 1
+```
+
 # 4. Operadores de atribuição
+
 Agora vamos aos atribuidores, já vimos um básico dele que é o igual, estes operadores nos auxiliam na hora de trazer um valor a uma variável.
 
-*  = Igual. Ex: variavel1 = 10. Serve para transferir algum valor para alguma variável;
-*  += Mais igual. Ex: var1 += 5. Serve para somar algum valor já existente por outro valor;
-*  -= Menos igual. Ex: var1 -= 5. Serve para subtrair algum valor já existente por outro valor;
-*  *= Vezes igual. Ex: var *= 5. Serve para multiplicar algum valor já existente por outro valor;
-*  /= Dividido igual. Ex: var /= 5. Serve para dividir algum valor já existente por outro valor;
-*  %= Resto igual. Ex: var %= 5. Serve para pegar o resto da divisão de um valor já existente por outro valor;
-*  **= Elevado igual. Ex: var **= 5. Serve para elevar um valor já existente por outro valor.
-
+- = Igual. Ex: variavel1 = 10. Serve para transferir algum valor para alguma variável;
+- += Mais igual. Ex: var1 += 5. Serve para somar algum valor já existente por outro valor;
+- -= Menos igual. Ex: var1 -= 5. Serve para subtrair algum valor já existente por outro valor;
+- _= Vezes igual. Ex: var _= 5. Serve para multiplicar algum valor já existente por outro valor;
+- /= Dividido igual. Ex: var /= 5. Serve para dividir algum valor já existente por outro valor;
+- %= Resto igual. Ex: var %= 5. Serve para pegar o resto da divisão de um valor já existente por outro valor;
+- **= Elevado igual. Ex: var **= 5. Serve para elevar um valor já existente por outro valor.
 
 Também existem os de atribuição bit-a-bit porém eles não serão abordados aqui, porque, eu não conheço eles! kkk
 
@@ -327,15 +515,14 @@ Também existem os de atribuição bit-a-bit porém eles não serão abordados a
 
 Chegamos a uma parte muito importante da programação, estes operadores auxiliam nós a tomar decisões nos códigos, eles servem para comparar valores e variáveis afim de saber qual decisão tomar. O resultado dessas comparações é em _bollean_, ou true ou false.
 
-*  == Igual. Ex: var == 10. Esta verificando se var é igual a 10 ou "10";
-*  != Diferente. Ex: var1 != 10. Esta verificando se var1 é diferente de 10 ou "10";
-*  === Exatamente igual. Ex: var1 === 10.  Esta verificando se var é igual a 10;
-*  !== Exatamente diferente. Ex: var !== 5.  Esta verificando se var é diferente a 5;
-*  \> Maior. Ex: var > 5.  Esta verificando se var é maior a 5;
-*  < Menor. Ex: var < 5. Esta verificando se var é menor a 5;
-*  \>=  Maior igual. Ex: var >= 5. Esta verificando se var é maior ou igual a 5;
-*  <= Menos igual. Ex: var <= 5. Esta verificando se var é menor ou igual a 5;
-
+- == Igual. Ex: var == 10. Esta verificando se var é igual a 10 ou "10";
+- != Diferente. Ex: var1 != 10. Esta verificando se var1 é diferente de 10 ou "10";
+- === Exatamente igual. Ex: var1 === 10. Esta verificando se var é igual a 10;
+- !== Exatamente diferente. Ex: var !== 5. Esta verificando se var é diferente a 5;
+- \> Maior. Ex: var > 5. Esta verificando se var é maior a 5;
+- < Menor. Ex: var < 5. Esta verificando se var é menor a 5;
+- \>= Maior igual. Ex: var >= 5. Esta verificando se var é maior ou igual a 5;
+- <= Menos igual. Ex: var <= 5. Esta verificando se var é menor ou igual a 5;
 
 Eles são utilizados muitas vezes como fator de decisão de um laço de repetição, ou para se tomar uma ação. Aprenderemos depois sobre isso nos laços de repetição e condições
 
@@ -343,123 +530,173 @@ Uma coisa importante o valor Maior igual ou >= tem que ser assim mesmo, pois o v
 
 Alguns exemplos para vocês
 
-~~~javascript
-2 == "2" // true
-2 === "2" // false
-2 != "2" //  false
-2 !== "2" // true
-2 > 2 // false
-2 >= 1 // true
-2 < 2 // false
-2 <= 3 // true
-~~~
+```javascript
+2 == "2"; // true
+2 === "2"; // false
+2 != "2"; //  false
+2 !== "2"; // true
+2 > 2; // false
+2 >= 1; // true
+2 < 2; // false
+2 <= 3; // true
+```
 
 # 6. Operadores Lógicos
+
 Após ver os comparadores, pode ter nascido uma duvida em sua cabeçá, mas e se existir mais de uma condição, ou pior, e se precisarmos de algo apenas quando algo não acontecer! Ai existem os operadores lógicos para nos ajudar. Eles emparelham condições ou até mesmo as invertem.
 
-*  && AND. Ex: True && False = False. Este operador verifica se os dois valores são ¨verdadeiros¨ ;
-*  || OR. Ex: True || False = True. Este operador verificar se um dos dois valores são ¨verdadeiros¨  ;
-*  ! NOT. Ex: !True = False.  Ele Inverte o valor.
+- && AND. Ex: True && False = False. Este operador verifica se os dois valores são ¨verdadeiros¨ ;
+- || OR. Ex: True || False = True. Este operador verificar se um dos dois valores são ¨verdadeiros¨ ;
+- ! NOT. Ex: !True = False. Ele Inverte o valor.
 
 Só uma palinha para vocês
 
-~~~javascript
-(5==5 && 5==4) // false 
-(5==5 || 5==4) // true
-!(5==5 && 5==4) // false 
-~~~
+```javascript
+(5 == 5 && 5 == 4)(
+  // false
+  5 == 5 || 5 == 4
+); // true
+!(5 == 5 && 5 == 4); // false
+```
 
 Existe um operador condicional ternário ele serve como um auxiliador nas comparações e faz um _shortcut_ entre as linhas de código para atribuição de valor.
 
 Este operador é o ? e ele é usado assim
 
-~~~javascript
-let fazSol = true
-let dinheiro = false
-let vouParaPraia = (fazSol && dinheiro) ?  "VOU BORAAAA UHUL" : "Vai code mlk"  
-~~~
+```javascript
+let fazSol = true;
+let dinheiro = false;
+let vouParaPraia = fazSol && dinheiro ? "VOU BORAAAA UHUL" : "Vai code mlk";
+```
 
 No exemplo primeiro vem a condição que no caso é fazer sol e ter dinheiro, depois vem dois valores separador por : . O primeiro valor é caso de verdadeiro a condição e outro caso de falso.
 
+Outra alternativa para o operador condicional ternário é utiização de _short circuiting_, que basicamente é o ato do Javascript de fazer pequenas iterações uma por vez. Então imagina o seguinte:
+
+Quando você digita no _console_ por exemplo `0`, o _console_ devolve para você `0`
+
+Imagina agora você digitando no console `0 || true`, oque ele vai voltar? `true`, isso porque ele vai fazer _short circuting_ verificando os valores até encontrar um que ele possa devolver!!
+
+No caso do _short circuting_ você pode utilizar os operadores `||` e `&&`, cada um respeita a sua natureza de operador lógico então o funcionamento seria:
+
+- `||` O primeiro valor verdadeiro será retornado, caso não exista nenhum retornará o último
+- `&&` O primeiro valor falso será retornado, caso todos sejam verdadeiros retornará o último
+
+Vamos aos exemplos
+
+```javascript
+// OR
+0 || "Valor"; // "valor"
+true || "Valor"; // true
+0 || null; // null
+0 || undefined || null; // null
+1 || 0 || 10; // 1
+0 || 1 || 10; // 1
+0 || 0 || 1 || true; // 1
+//AND
+0 && "Valor"; // 0
+1 && "Valor"; // "Valor"
+0 && null; // 0
+0 && undefined && null; // 0
+1 && 0 && 10; // 0
+0 && 1 && 10; // 0
+0 && 0 && 1; // 0
+```
+
+Por fim, uma nova ferramenta foi adicionada ao Javascript que é o _nullish coalescing Operator_, ele básicamente ve se uma variável é `null` ou `undefined`, caso ela seja, só será executado oque vem depois do operador, agora caso não a linha sera executada. Exemplos:
+
+```javascript
+0 ?? 10; // 0
+null ?? 10; // 10
+undefined ?? 10; // 10
+"" ?? 10; // ""
+```
 
 # 7. Operadores Bits
+
 Servem para comparar os bits. Bits para quem não sabe é o valor mais básico do computador 0 ou 1, muitas vezes nós no mundo da programação recebemos os bits de um medidor e temos que utilizar alguns operadores e conversões para podermos mexer com eles.
 
-*  & AND. Ex: 1001 & 1010 = 1000. Ele só aceitara o 1 quando for 1 nos dois valores
-*  | OR. Ex: 1001 & 1010 = 1011. Ele aceitara o 1 quando qualquer um dos valores tiver 1 
-*  ^ XOR. Ex: 1001 & 1010 = 0011. Ele só aceitara o 1 estiver presente apenas 1 um dos valores.
-*  ~ NOT. Ex: ~1001 = 0110. Ele invertera o valor binário.
+- & AND. Ex: 1001 & 1010 = 1000. Ele só aceitara o 1 quando for 1 nos dois valores
+- | OR. Ex: 1001 & 1010 = 1011. Ele aceitara o 1 quando qualquer um dos valores tiver 1
+- ^ XOR. Ex: 1001 & 1010 = 0011. Ele só aceitara o 1 estiver presente apenas 1 um dos valores.
+- ~ NOT. Ex: ~1001 = 0110. Ele invertera o valor binário.
 
 Estes operadores servem muitas vezes para comparar respostas binárias vindo de sensores, ele meche com a lógica de 0 ou 1.
 
 # 8. Condições
-Na programação como falado um pouco antes nos operadores de comparação as vezes nos deparamos com momentos aonde teremos dois ou mais tipos de soluções, no meio do caminho, e usamos dessas ferramentas de condições para poder executar de forma diferenciada cada uma dessas ocorrências. 
+
+Na programação como falado um pouco antes nos operadores de comparação as vezes nos deparamos com momentos aonde teremos dois ou mais tipos de soluções, no meio do caminho, e usamos dessas ferramentas de condições para poder executar de forma diferenciada cada uma dessas ocorrências.
 
 Começando pelo básico de condições
 
 ## 8.1 If e Else
+
 _If_ é uma palavra reserva para fazer condições no código, o _else_ é um complemento, ela serve para falar, caso não seja a ocorrência do seu _if_ então...
 Também podemos fazer uma cascata de _if_, esta cascata pode ter relação ou não, depende de como utilizarmos a palavra _else_.
-~~~javascript
 
-let x = 2
-if(x == 2){
-    console.log("X é igual a 2")
-    x=3
-} else if(x==3){
-    console.log("X é igual a 3")
-} else{
-    console.log("X não é igual a 2 ou 3")
+```javascript
+let x = 2;
+if (x == 2) {
+  console.log("X é igual a 2");
+  x = 3;
+} else if (x == 3) {
+  console.log("X é igual a 3");
+} else {
+  console.log("X não é igual a 2 ou 3");
 }
-if(x==3){
-    console.log("X é equivale a 3")
+if (x == 3) {
+  console.log("X é equivale a 3");
 }
-
-~~~
+```
 
 Por exemplo as duas frases que irão aparecer no _log_ são a "X é igual a 2" e "X é equivalente a 3", porque, este _if_ está fora do encadeamento de _else_ e sera executado de qualquer jeito, diferente da frase "X é igual a 3" que está dentro do encadeamento de _else_.
 
 **OBS:** LEMBREM DE COLOCAR PARENTESES NA UTILIZAÇÃO DOS _IF_!!
 
-## 8.2 Switch 
+## 8.2 Switch
+
 Esta forma de verificar valores não é muito utilizado, mas iremos abordá-lo, pois ele em alguns casos pode deixar o código mais bonito. :)
 
-~~~javascript
-let x = 2
-switch (x){
-    case 2:
-        console.log(2)
-    case 3:
-        console.log(3)
+```javascript
+let x = 2;
+switch (x) {
+  case 2:
+    console.log(2);
+  case 3:
+    console.log(3);
 }
-~~~
+```
+
 O resultado disso vocês já podem imaginar no _log_, certo? 2???? Não a resposta vai ser 2 e 3, pois caso seja evocado a primeira condição todas as próximas serão evocadas juntos, caso você não queira que isso acontece basta você colocar na próxima linha uma condição break
 
-~~~javascript
-let x = 2
-switch (x){
-    case 2:
-        console.log(2)
-        break;
-    case 3:
-        console.log(3)
-        break;
+```javascript
+let x = 2;
+switch (x) {
+  case 2:
+    console.log(2);
+    break;
+  case 3:
+    console.log(3);
+    break;
 }
-~~~
+```
 
 # 9 Funções
+
 Funções são escopos aonde se alojam linhas de códigos que podem ser chamadas pelo nome da função, assim facilitando e reduzindo a repetição de código.
 
 ## 9.1 Introdução as funções
+
 A função é como uma chave para abrir uma determinada porta. Admito fica um pouco confuso, porém, imagina você esta em um quarto trancado e deseja sair. Você tem um problema, e a função é a chave para sair do quarto, ou seja, a função é um objeto contendo passo a passo de como executar uma ação para resolver um determinado problema.
 
 Um exemplo de função seria:
 
-~~~~ javascript
+```javascript
 function func(variavel1, ...variavel2){
     Escopo com os passo a passo
 }
-~~~~
+```
+
 **OBS: Lembrando sobre escopo dentro do {}**
 
 ## 9.2 Funcionamento
@@ -468,213 +705,211 @@ Uma função só funciona assim que ser criada/instanciada e chamada, este proce
 
 Para criarmos uma função devemos antes escrever a palavra reservada function. Está palavra irá alertar o javascript que vamos criar uma função. A partir disso nós podemos criar ela dentro de uma variável para caso seja do nosso interesse deixar ela exclusiva a um escopo, ou podemos apenas colocar o nome dela depois da palavra function para deixar ela global. Depois de escolhermos como criar e nomear devemos colocar os (). Essa dupla de parenteses será o local aonde iremos instanciar variáveis para a função, ou seja iremos dentro delas falar todas as variáveis que devemos receber de fora para executar a função. E depois disso devemos criar o par de chaves {} para explicitar o contexto.
 
-~~~javascript
-// Criando de forma convencional e globalmente
-function func(var1, var2){
-    
-}
-// Criando também globalmente porem usando variável
+```javascript
+// Expression
+function func(var1, var2) {}
 
-func = function(var1, var2){
-    
-}
+// Statement
+func = function (var1, var2) {};
+
 // Criando a função de forma protegida por um escopo
-x = 0
-if(x==0){
-    let func = function (var1, var2){
-        // está função só poderá ser acessada dentro do if
-    }
-
+x = 0;
+if (x == 0) {
+  let func = function (var1, var2) {
+    // está função só poderá ser acessada dentro do if
+  };
 }
-~~~
+```
+
+Exite um diferença entre as duas primeiras forma de se criar funções, porém, para você entender perfeitamente eu tenho que explicar oque é uma linha _expression_ e oque é uma linha _statement_. Bom uma linha _expression_ é uma linha que executa ou que joga uma variável, já _statement_ é uma linha que o resultado dela vai para dentro de uma variável
+
+Quando criamos uma função como criamos a primeira nós estamos criando ela diretamente na compilação, porém, quando criamos como a segunda, nós estamos a jogando para dentro do _hosting_ ou seja, só poderemos utilizar ela depois que ela passar pela linha de sua instanciação!
+
 Lembrando que as variáveis de fora, que são colocadas dentro dos () da função não precisão ser instanciadas dentro da função, pois elas vem de fora.
 
-~~~
-function dizerAlgo(algo){
-    console.log(algo)
+```javascript
+function dizerAlgo(algo) {
+  console.log(algo);
 }
-~~~
+```
 
 só para avisar também, para se chamar a função se deve colocar o nome dela abrir os parenteses e colocar os parâmetros da função. Caso não haja nenhum deixe vazio.
 
-~~~
-dizerAlgo("JavaScript é muito bom quando ensinado por 1 completo aprendiz kkk")
-~~~ 
+```javascript
+dizerAlgo("JavaScript é muito bom quando ensinado por 1 completo aprendiz kkk");
+```
 
-Também existe uma forma abreviada para se criar e executar funções pequenas, as chamadas _arrow_ function_ e elas são usadas como funções de uma linha só. Quando há somente um _input_ na função não são necessários os parenteses e se pode escrever sem o return. 
+Também existe uma forma abreviada para se criar e executar funções pequenas, as chamadas _arrow function_ e elas são usadas como funções de uma linha só. Quando há somente um _input_ na função não são necessários os parenteses e se pode escrever sem o _return_.
 
-~~~javascript
-let elevarA2 = (var1) => {return var1**2}
-// ou 
-let elevarA2 = var1 => var1**2
-elevarA2(5) // 25
-~~~
+```javascript
+let elevarA2 = (var1) => {
+  return var1 ** 2;
+};
+// ou
+let elevarA2 = (var1) => var1 ** 2;
+elevarA2(5); // 25
+```
 
-A _arrow function_ tem outra diferença perante as funções normais, a diferença é a referência do _this_ dentro do escopo. As funções normais tem seu this baseado em quem a chama, já a _arrow_ tem baseado aonde elas foram criadas, segue o exemplo.
+Para explicar a próxima diferença eu tenho que falar sobre uma palavra chamada _this_, que básicamente fala quem é o dono do contexto que está executando as linhas de código. Lembra quando falamos do _Call Stack_, então o _this_ referência o dono do contexto que engloba a execução, sabendo disso a difernça é a referência do _this_ dentro do escopo. As funções normais tem seu _this_ baseado em quem a chama, já a _arrow_ tem baseado aonde elas foram criadas, segue o exemplo.
 
-~~~javascript
+```javascript
 // Arrowfunction
 class x {
-    constructor(a){
-    this.a=a
+  constructor(a) {
+    this.a = a;
 
     this.b = () => {
-    console.log(this.a)
-    }
-}
-
+      console.log(this.a);
+    };
+  }
 }
 class y {
-    constructor(a){
-        this.a = a
-    }
+  constructor(a) {
+    this.a = a;
+  }
 }
-    const obj1 = new x(5)
-    const obj2 = new y(10)
-    obj2.b = obj1.b
-    obj2.b() // 5
+const obj1 = new x(5);
+const obj2 = new y(10);
+obj2.b = obj1.b;
+obj2.b(); // 5
 
 // Function
-class x2{
-    constructor(a){
-    this.a=a
-    }
-    b() {
-    console.log(this.a)
-    }
+class x2 {
+  constructor(a) {
+    this.a = a;
+  }
+  b() {
+    console.log(this.a);
+  }
 }
 class y2 {
-    constructor(a){
-        this.a = a
-    }
+  constructor(a) {
+    this.a = a;
+  }
 }
 
-    const obj3 = new x2(5)
-    const obj4 = new y2(10)
-    obj2.b = obj1.b
-    obj2.b() // 10
+const obj3 = new x2(5);
+const obj4 = new y2(10);
+obj2.b = obj1.b;
+obj2.b(); // 10
+```
 
-~~~
+Fiquei atento também na hora de construir funções, sobre os parâmetros, as variáveis que entram dentro da função dentro do parênteses, neles você pode instanciar variáveis default e até mesmo usar um _Rest Patern_, que nada mais é que uma variável que receberá vários valores.
 
-Fiquei atento também na hora de construir funções, sobre os parâmetros, as variáveis que entram dentro da função dentro do parênteses, neles você pode instanciar variáveis default e até mesmo usar um _spread operator_, que nada mais é que uma variável que receberá vários valores.
-
-~~~~javascript
+```javascript
 // valor default
-function func(a, b, c=10){
-    return a+b+c
+function func(a, b, c = 10) {
+  return a + b + c;
 }
-func(10,10) // 30
-// spread operator sempre o último
-function func(a, b, ...c){
-    return c
+func(10, 10); // 30
+// Rest Patern sempre o último
+function func(a, b, ...c) {
+  return c;
 }
-func(1,2,3,4,5,6) // [3,4,5,6]
-~~~~
+func(1, 2, 3, 4, 5, 6); // [3,4,5,6]
+```
+
 Por exemplo na primeira função nós definimos que, caso não haja valor para c, quando a função for chamada o valor sera igual a 10.
-Na segunda temos o c vindo logo após o _spread operator_ (...) isto implica que depois dos dois primeiros valores a e b, todos os outros serão jogados para dentro de c como uma lista.
+Na segunda temos o c vindo logo após o _Rest Patern_ (...) isto implica que depois dos dois primeiros valores a e b, todos os outros serão jogados para dentro de c como uma lista.
 
 Existe uma função chamada IIFE _Imediatly invoked function expression_, ela permite você a isolar um escopo através de uma função que se auto chama automaticamente. Caso queira exportar alguma variável apenas instancia-la de forma global. E se quiser incluir uma variável basta colocar nos parenteses de fora.
 
-~~~javascript
-let jquery = {funcao:"fingir ser o jquery"}
-(function(){
-    console.log(jquery)
-    vargolbal = 20
+```javascript
+let jquery = { funcao: "fingir ser o jquery" }(function () {
+  console.log(jquery);
+  vargolbal = 20;
 })(jquery);
-~~~
+```
 
 Essas funções por exemplo salvaram muito numa empresa aonde trabalhei, pois eles "neutralizavam", algumas instanciações de classes instanciadas duas vezes. Normalmente não da este erro, porém, era um site GIGANTE numa unica página que chamava diversas vezes várias extensões. E este escopo deu a liberdade de cada um instanciar da forma predileta cada extensão disponível
 
 ## 9.3 Recursividade
+
 Recursividade é quando uma função chama a si propiá para gera um _looping_, elas são perigosas, pois, você pode se botar em um _looping_ infinito.
 
-~~~javascript
-function contador(num){
-    if(num < 200)
-        return contador(num+10)
-    return num
+```javascript
+function contador(num) {
+  if (num < 200) return contador(num + 10);
+  return num;
 }
-~~~
+```
 
 ## 9.4 Função de callback
 
 Também podemos criar funções que se invocam quando uma acabar formando assim um ciclo de atividades um exemplo desse formato seria
 
-~~~javascript
-function func1(callback){
-    if(callback) callback()
-    console.log("Resto da exec")
+```javascript
+function func1(callback) {
+  if (callback) callback();
+  console.log("Resto da exec");
 }
 
-function func2(){
-    console.log("escopo da função")
+function func2() {
+  console.log("escopo da função");
 }
 
-func1(function(){ 
-        func2()
-    }
-)
-~~~
+func1(function () {
+  func2();
+});
+```
 
 Isto é um exemplo de criar funções de _callback_ aonde se passa uma função dentro da outra, isto pode ser um ciclo de quantas funções você quiser!
 
 Funções de _callback_ tem este nomes por serem muito utilizadas em _request_, aonde o código tem que ficar esperando a resolução de outro código, essa é uma ferramenta gigantesca dentro da programação do Javascript, pois a mesma é uma linguagem assíncrona, ou seja, a ordem de execução do java script não é linear, por exemplo rode ai:
 
-~~~javascript
-function func1(){
-    setTimeout(function(){
-        console.log("f1")
-    }, 1200)
+```javascript
+function func1() {
+  setTimeout(function () {
+    console.log("f1");
+  }, 1200);
 }
 
-function func2(){
-    setTimeout(function(){
-        console.log("f2")
-    }, 1500)
+function func2() {
+  setTimeout(function () {
+    console.log("f2");
+  }, 1500);
 }
 
-function func3(){
-    setTimeout(function(){
-        console.log("f3")
-    }, 800)
+function func3() {
+  setTimeout(function () {
+    console.log("f3");
+  }, 800);
 }
 
-func1() 
-func2() 
-func3()
-
-~~~
+func1();
+func2();
+func3();
+```
 
 Qual foi sua resposta? exato f3 f1 f2, porque isso? Pois o Javascript roda todas ao mesmo tempo. Agora imagina você faz um _request_ a um servidor, e a resposta varia nos dias bom 3 segs e nos dias ruins 20segs... Você perderia muito temo colocando para todos 20 segundos e tomaria erros nos dias ruins com 3 segundos. Qual a solução?
 
-~~~javascript
-function func1(callback){
-    setTimeout(function(){
-        console.log("f1")
-        if(callback) callback()
-    }, 1200)
+```javascript
+function func1(callback) {
+  setTimeout(function () {
+    console.log("f1");
+    if (callback) callback();
+  }, 1200);
 }
 
-function func2(callback){
-    setTimeout(function(){
-        console.log("f2")
-        if(callback) callback()
-    }, 1500)
+function func2(callback) {
+  setTimeout(function () {
+    console.log("f2");
+    if (callback) callback();
+  }, 1500);
 }
 
-function func3(){
-    setTimeout(function(){
-        console.log("f3")
-    }, 800)
+function func3() {
+  setTimeout(function () {
+    console.log("f3");
+  }, 800);
 }
 
-func1(function(){
-    func2(function(){
-        func3()
-    })
-})
-
-~~~
+func1(function () {
+  func2(function () {
+    func3();
+  });
+});
+```
 
 deste jeito não importa quanto tempo demore seu _request_, sempre executara na ordem que você deseja no seu código. ISSO É UMA FUNÇÃO _CALLBACK_!
 
@@ -682,11 +917,10 @@ deste jeito não importa quanto tempo demore seu _request_, sempre executara na 
 
 Existe também funções geradoras, nelas se pode fazer se fazer execuções em passos.
 
-~~~javascript
-function* idfunc(x){
-    var index = x;
-    while(true)
-        yield index++;
+```javascript
+function* idfunc(x) {
+  var index = x;
+  while (true) yield index++;
 }
 
 var gen = idfunc(2);
@@ -695,7 +929,7 @@ console.log(gen.next()); // {value:0, done:false}
 console.log(gen.next().value); // 1
 console.log(gen.next().value); // 2
 console.log(gen.next().value); // 3
-~~~
+```
 
 Como visto está função ela pelo fato de estar em um while(true) ela sempre que ser chamada ira continuar o ciclo, porém, estas funções normalmente são muito boas para se usar em _request_, pois, você separa a execução em etapas, como por exemplo, chamada do servidor, valor chegou, criação do _output_ do valor
 
@@ -703,27 +937,25 @@ Como visto está função ela pelo fato de estar em um while(true) ela sempre qu
 
 Quando os passos da função acabar o resultado do value será _undefined_ e a variável _done_ true
 
-Se pode também criar uma cadeia de funções geradoras, apenas colocando a função dentro de um _yield_ com * da outra função
+Se pode também criar uma cadeia de funções geradoras, apenas colocando a função dentro de um _yield_ com \* da outra função
 
-~~~javascript
+```javascript
 function* delegate() {
-  yield 3
-  yield 4
+  yield 3;
+  yield 4;
 }
 
 // Outer generator function
 function* begin() {
-  yield 1
-  yield 2
-  yield* delegate()
+  yield 1;
+  yield 2;
+  yield* delegate();
 }
-
-~~~
+```
 
 Vale a pena comentar que o valor de de _yield_ pode ser trocado pelo valor que é inserido na função quando chamada... exemplo:
 
-~~~javascript
-
+```javascript
 function* logGenerator() {
   console.log(0);
   console.log(1, yield);
@@ -733,116 +965,121 @@ function* logGenerator() {
 
 var gen = logGenerator();
 
-gen.next();             // 0
-gen.next('valor1');    // 1 valor1
-gen.next('valor2');   // 2 valor2
-gen.next('valor3');  // 3 valor3
+gen.next(); // 0
+gen.next("valor1"); // 1 valor1
+gen.next("valor2"); // 2 valor2
+gen.next("valor3"); // 3 valor3
+```
 
-~~~
-
-
-Existe mais dois tipos de funções as **construtoras** e as **fábricas**, porém iremos abordá-las na parte de Classe  
+Existe mais dois tipos de funções as **construtoras** e as **fábricas**, porém iremos abordá-las na parte de Classe
 
 # 10. Repetição
+
 Na programação existe um meio de fazer _looping_ sem ser por funções recursivas e agora iremos abordá-las
 
 ## 10.1 For
+
 Este laço de repetição que ocorrera até que a condição seja falsa e ele funciona por base a: Inicio, condição, e incremento
 
-~~~
+```
 for(x=0; x<10; x++){
     console.log(x)
 }
 //resp = 0 1 2 3 4 5 6 7 8 9 10
-~~~
+```
 
-Existe também outros dois tipos distintos de for, o for... of e o for ...in, eles só trabalham objetos iteráveis. a diferença entre os dois é que o "of" usa o valor e o "in" usa a chave
+Existe também outros dois tipos distintos de `for`, o `for... of` e o `for ...in`. a diferença entre os dois é que o "of" usa o valor e só funciona com iteráveis e o "in" usa a chave.
 
-~~~   
+```
 //           0  1   2  Chaves
 let notas = [10,6,8] //  valores
 let alunosNotas = {Tomas:10,    Bijega:8,   Lucas:6}
                  //chave:valor chave:valor chave:valor
-~~~
+```
 
-**OBS:** Iteráveis são atos que se repetem, por exemplo, uma lista tem um padrão de repetição. 
+**OBS:** Iteráveis são atos que se repetem, por exemplo, uma `Array` ou `string`
 
-~~~javascript
-for(x in [5,6,7]){
-    console.log(x)
+```javascript
+for (x in [5, 6, 7]) {
+  console.log(x);
 }
 // resp = 0 1 2 Pois ele passara pelas chaves do array
-for (x of [5,6,7]){
-    console.log(x)
+for (x of [5, 6, 7]) {
+  console.log(x);
 }
 // resp = 5 6 7 Pois passará pelos valores do array
-~~~
+```
 
 Existe também uma função dos _arrays_ e objetos chamado foreach(), ela é uma função que da a todo ciclo o valor, o seu índice e a lista completa. A forma de utilizar também é um pouco diferente.
 
-~~~javascript
-let x = [10,20,30]
-x.forEach(function func(valor, indice, listacompleta){
-    console.log(valor, indice, listacompleta)
-})
-~~~
+```javascript
+let x = [10, 20, 30];
+x.forEach(function func(valor, indice, listacompleta) {
+  console.log(valor, indice, listacompleta);
+});
+```
+
 O resultado no log será 10 0 [10, 20, 30], 20 1 [10, 20, 30], 30 2 [10, 20, 30]. É uma forma de fazer a repetição e ter todos os valores possiveis da lista.
 
+**OBS: Uma coisa importante é que no `forEach`, nós não podemos utilizar `break` ou `continue`, porque ele não é uma iteração e sim uma função**
+
 ## 10.2 while
+
 Este laço de iteração é normalmente usado, quando não sabemos quantos passos precisaremos para chegar ao ponto de parar. Ele é muito utilizado por exemplo em funções que esperam outra, nós deixamos em um _while_ que espera por exemplo 5 em 5 segundos na função A que espera a função B terminar e tirar a função A do _while_ de espera.
 
-É uma diferença pequena mas quando eu entendi fiquei UAAAAU. 
+É uma diferença pequena mas quando eu entendi fiquei UAAAAU.
 
-~~~javascript
-flag = true
-x=1
-while (flag){
-    x++
-    flag = x==3 ? false : true
-    console.log(x)
+```javascript
+flag = true;
+x = 1;
+while (flag) {
+  x++;
+  flag = x == 3 ? false : true;
+  console.log(x);
 }
 // resp = 2 3 pois parará de executar quando x for igual a 3
-~~~
+```
 
 Existe também uma forma de executar antes da condição do _while_ usando o do _while_
-~~~javascript
-flag = true
-do{
-    flag = false
-    console.log("oi")
-}while (flag)
+
+```javascript
+flag = true;
+do {
+  flag = false;
+  console.log("oi");
+} while (flag);
 // resp = oi executará uma vez o do e depois só re-executara caso o while seja verdade
-~~~
+```
 
 ## 10.3 Break e Continue
+
 Essas duas palavras reservadas tem um papel importante dentro das repetições.
 Continue quando executada, para o circulo de iteração e vai para o próximo, já break para o ciclo como todo
 
-~~~javascript
-x=0
-while(true){
-   x++
-   if(x==2)
-        continue;
-    if(x==4)
-        break;
-    console.log(x)
+```javascript
+x = 0;
+while (true) {
+  x++;
+  if (x == 2) continue;
+  if (x == 4) break;
+  console.log(x);
 }
 // resp = 1 3 Pois quando o x for igual a 2 ele não irá executar até o final e quando for 4 irá parar a iteração.
-~~~
+```
 
 # 11. Classes
+
 Classes são moldes para dados afim de facilitar a criação de objetos. Dentro do javascript **não existe classe**, essas classes são apenas abstrações.
 
 ## 11.1 Introdução as classes
 
 Antes de irmos ao código temos que entender oque são objetos, objetos são como caixas, essas caixas são armazenamentos de propriedades, e objetos de uma mesma "classe" terão propriedades iguais, porém provavelmente valores diferentes. Uma observação, leia fluido essa parte de introdução iremos exemplificar melhora na hora de mostrar como se cria os objetos.
 
-~~~
+```
 //   prop   valor    prop  valor
     {nome: 'Rubens', idade: 19}
     {nome: 'Giovana', idade: 21}
-~~~
+```
 
 Por exemplo imagina uma caixa que tem dois atributos dentro dela: Nome e idade. Esta caixa é um objeto, podem existir muitas caixas, cada caixa tem um tipo de nome e idade ou não. Para que nós na programação não tenhamos que ficar criando na mão toda vez que queremos usar algo com atributos de nome e idade, criamos uma classe que funciona como um molde para criar caixas que suportem tais propriedades.
 
@@ -852,79 +1089,81 @@ Essas _properties_ podem ser qualquer um dos valores primitivos ou por referenci
 
 Dentro dos objetos também existe duas formas para se mexer com as propriedades da mesma, a primeira é o _get_ o qual permite você a entregar a propriedade da forma que você quiser, e a outra é o set, que permite você fazer uma função antes de alterar o valor da propriedade.
 
-Quando queremos definir melhor uma propriedade do objeto temos que usar uma função do JS, essa função está presente em uma classe de escopo global criada automaticamente pelo próprio JS. O nome dessa classe é Object e iremos utilizar um método dela chamada defineProperty ou quando é mais de um defineProperties. ela permite a nós configurarmos como a propriedade vai se comportar.
+Quando queremos definir melhor uma propriedade do objeto temos que usar uma função do Java Script, essa função está presente em uma classe de escopo global criada automaticamente pelo próprio Java Script. O nome dessa classe é Object e iremos utilizar um método dela chamada defineProperty ou quando é mais de um defineProperties. ela permite a nós configurarmos como a propriedade vai se comportar.
 
-Mais um fator dentro do JS, é que dentro dos objetos nós podemos usar o componente _this_, _this_ é uma palavra reservada do JS para utilizar o dono do escopo dentro dele mesmo. Por exemplo, quando criamos uma classe nós estamos criando um padrão para objetos, quando estou dentro dessa classe, eu posso invocar o objeto dentro das funções com _this_.
+Mais um fator dentro do Java Script, é que dentro dos objetos nós podemos usar o componente _this_, _this_ é uma palavra reservada do Java Script para utilizar o dono do escopo dentro dele mesmo. Por exemplo, quando criamos uma classe nós estamos criando um padrão para objetos, quando estou dentro dessa classe, eu posso invocar o objeto dentro das funções com _this_.
 
-~~~javascript
-function Pessoa(nome, idade){
-    this.nome = nome
-    this.idade = idade
+```javascript
+function Pessoa(nome, idade) {
+  this.nome = nome;
+  this.idade = idade;
 }
-
-~~~
+```
 
 Neste exemplo estamos criando um objeto pessoa utilizando através de uma função construtora, e nela eu pego o objeto através do _this_, pois _this_ se refere ao objeto sendo criado pelo molde.
 
 Apenas um adendo a palavra _this_ vai sempre se referir ao local que for chamado e não vinculado ao valor da classe
 
-Para finalizarmos essa parte introdutória vou falar sobre o _new_, que também é uma palavra reservada do JS para criar um objeto vazio, alguns métodos usam o _new_ para criar objetos pois eles apenas alteram o objeto não os cria.
+Para finalizarmos essa parte introdutória vou falar sobre o _new_, que também é uma palavra reservada do Java Script para criar um objeto vazio, alguns métodos usam o _new_ para criar objetos pois eles apenas alteram o objeto não os cria.
 
-Agora que expliquei o básico sobre objetos vamos entender como se criar classes. Como dito antes, classe em JS não existe, porém, existe algumas formas de trabalhar de forma semelhante a linguagem do formato POO (Programação orientada a Objetos). E esta forma de se trabalhar se divide em três.
+Agora que expliquei o básico sobre objetos vamos entender como se criar classes. Como dito antes, classe em Java Script não existe, porém, existe algumas formas de trabalhar de forma semelhante a linguagem do formato POO (Programação orientada a Objetos). E esta forma de se trabalhar se divide em três.
 
 ## 11.2 Funções construtoras
-Este tipo de função necessitas da palavra new antes, se não irá se referenciar a _window_, o objeto global do js.
 
-~~~javascript
-function Pessoa(nome, peso, altura){
-    // Variáveis privadas
-    const chamar_id = function(){
-        return 1 // imagina isso aqui faz um request a um servidor
-    };
-    const ID = chamar_id()
-    let alturaPrivada = altura
-    
-    // Variáveis públicas
-    this.peso = peso
-    this.falar = function(){
-        return `${this.nome} está falando.`
-    }
-    Object.defineProperties(this,{
-        nome:{
-        enumerable: true, // mostra a variável no laço de repetição for/in  default quando
-        // criado pelo defineproperty = false, quando normal true
-        value: nome, // seta o valor da propriedade default undefined
-        writable: true, // permite ou não a alteração do valor da propriedade default true
-        configurable: true // permite ou não a alteração sobre a propriedade  default true
-        },
-        altura:{
-            enumerable: true,
-            set: function(altura){
-                if(typeof(altura) == "string"){
-                    throw new TypeError("BadValue")
-                }
-                alturaPrivada = altura
-            },
-            get :function(){return alturaPrivada},
-            configurable: true 
+Este tipo de função necessitas da palavra new antes, se não irá se referenciar a _window_, o objeto global do Java Script.
+
+```javascript
+function Pessoa(nome, peso, altura) {
+  // Variáveis privadas
+  const chamar_id = function () {
+    return 1; // imagina isso aqui faz um request a um servidor
+  };
+  const ID = chamar_id();
+  let alturaPrivada = altura;
+
+  // Variáveis públicas
+  this.peso = peso;
+  this.falar = function () {
+    return `${this.nome} está falando.`;
+  };
+  Object.defineProperties(this, {
+    nome: {
+      enumerable: true, // mostra a variável no laço de repetição for/in  default quando
+      // criado pelo defineproperty = false, quando normal true
+      value: nome, // seta o valor da propriedade default undefined
+      writable: true, // permite ou não a alteração do valor da propriedade default true
+      configurable: true, // permite ou não a alteração sobre a propriedade  default true
+    },
+    altura: {
+      enumerable: true,
+      set: function (altura) {
+        if (typeof altura == "string") {
+          throw new TypeError("BadValue");
         }
-    })
-    Object.defineProperty(this, 'imc',{
-        enumerable: true,
-        configurable: true,
-        get: function(){
-            return this.peso / alturaPrivada     
-        }
-    })
+        alturaPrivada = altura;
+      },
+      get: function () {
+        return alturaPrivada;
+      },
+      configurable: true,
+    },
+  });
+  Object.defineProperty(this, "imc", {
+    enumerable: true,
+    configurable: true,
+    get: function () {
+      return this.peso / alturaPrivada;
+    },
+  });
 }
 // Criação através do new
-const p1 = new Pessoa("Caio")
-const p2 = new Pessoa("Pedro")
-const pessoa = new Pessoa("cleber")
-p1.imc // não precisa do () pois é 1 get
-p1.altura = 200 // não precisa do () pois é 1 set
-p1.ID // volta nada pois é uma variável protegida
-~~~
+const p1 = new Pessoa("Caio");
+const p2 = new Pessoa("Pedro");
+const pessoa = new Pessoa("cleber");
+p1.imc; // não precisa do () pois é 1 get
+p1.altura = 200; // não precisa do () pois é 1 set
+p1.ID; // volta nada pois é uma variável protegida
+```
 
 A função construtora ela é forma mais performática de se criar um objeto, pois ela é exatamente oque o java script faria para criar uma "classe". Neste exemplo estamos criando uma função que retorna para nós um objeto do tipo Pessoa.
 
@@ -936,20 +1175,21 @@ Uma dica é não usar o set na mesma variável que se aplica. Isto não deve ser
 
 **OBS:** Não é necessário depois de se criar o _get_ de usar () para chamar o valor da variável.
 
-~~~javascript
+```javascript
 //apesar de altura ser uma função get ela nao precisa de () isso se aplica também as próximas!
-const p1 = new Pessoa("Pedro").altura
-~~~
+const p1 = new Pessoa("Pedro").altura;
+```
 
 ## 11.3 Funções fábricas
+
 Este tipo de função não necessita escrever new antes da função pois ela já volta um objeto.
 
-~~~javascript
+```javascript
 // Factory function (Função fábrica)
 function criaPessoa(nome, sobrenome, a, p) {
-    // privador
-    ID = 1 // imagina a função para pegar ID
-    return {
+  // privador
+  ID = 1; // imagina a função para pegar ID
+  return {
     nome, // quando se atribuido assim o nome da variável se tornara o valor da chave
     sobrenome,
 
@@ -960,35 +1200,35 @@ function criaPessoa(nome, sobrenome, a, p) {
 
     // Setter
     set nomeCompleto(valor) {
-      valor = valor.split(' ');
+      valor = valor.split(" ");
       this.nome = valor.shift();
-      this.sobrenome = valor.join(' ');
+      this.sobrenome = valor.join(" ");
     },
 
-    fala(assunto = 'falando sobre NADA') {
+    fala(assunto = "falando sobre NADA") {
       return `${this.nome} está ${assunto}.`;
     },
 
     altura: a, // aqui por exemplo especifico a chave
-    peso: p,  // pois desejo ela diferente do nome da variável
+    peso: p, // pois desejo ela diferente do nome da variável
 
     // Getter
     get imc() {
-      const indice = this.peso / (this.altura ** 2);
+      const indice = this.peso / this.altura ** 2;
       return indice.toFixed(2);
-    }
+    },
   };
 }
-const p1 = criaPessoa('Luiz', 'Otávio', 1.8, 80);
-const p2 = criaPessoa('João', 'Otávio', 1.90, 57);
-const p3 = criaPessoa('Junior', 'Otávio', 1.5, 110)
-~~~
+const p1 = criaPessoa("Luiz", "Otávio", 1.8, 80);
+const p2 = criaPessoa("João", "Otávio", 1.9, 57);
+const p3 = criaPessoa("Junior", "Otávio", 1.5, 110);
+```
 
 As coisas já ensinadas ali em cima se repetem aqui só vale ressaltar duas coisas:
 
 -Não precisa de _new_ para criar o objeto
 
--Nesta nova forma podemos isolar valores e funções de dentro dos objetos utilizando eles dentro da função porém fora do return. 
+-Nesta nova forma podemos isolar valores e funções de dentro dos objetos utilizando eles dentro da função porém fora do return.
 
 É uma forma diferente de se criar objetos, no final vai de gosto de cada um, eu mesmo por exemplo não gosto muito das _factorys_.
 
@@ -996,34 +1236,33 @@ As coisas já ensinadas ali em cima se repetem aqui só vale ressaltar duas cois
 
 Agora neste último exemplo, temos um simulador de Classe, ela tenta imitar o formato de classes de outras linguagens, afim de facilitar a vida dos programadores, porém, vale lembrar que no final ela sera apenas uma _factory_ function disfarçada e facilitada para você
 
-~~~javascript
-// Symbol para criar uma variável "protegida" 
-const _idade = Symbol('idade')
-class Pessoa{
-    constructor(nome, idade){
-        this.nome = nome
-        this[_idade] = idade
-    }
-    
-    get idade(){
-        return this[_idade]
-    }
-    
-    set idade(idade){
-    if(idade >= 100 || typeof idade !== 'number' || idade <= 0) return;
-        this[_idade] = idade
-    }
-    
-    aniversario(){
-        if(this[_idade] >= 100) return;
-        this[_idade]++
-    }
-    falar(){
-        console.log(`Meu nome é ${nome} e eu tenho ${idade} anos`)
-    }
-}
+```javascript
+// Symbol para criar uma variável "protegida"
+const _idade = Symbol("idade");
+class Pessoa {
+  constructor(nome, idade) {
+    this.nome = nome;
+    this[_idade] = idade;
+  }
 
-~~~
+  get idade() {
+    return this[_idade];
+  }
+
+  set idade(idade) {
+    if (idade >= 100 || typeof idade !== "number" || idade <= 0) return;
+    this[_idade] = idade;
+  }
+
+  aniversario() {
+    if (this[_idade] >= 100) return;
+    this[_idade]++;
+  }
+  falar() {
+    console.log(`Meu nome é ${nome} e eu tenho ${idade} anos`);
+  }
+}
+```
 
 É uma forma muito mais fácil de se criar objetos, porém algumas vezes não é muito performática.
 
@@ -1045,7 +1284,7 @@ Javascript é um caso peculiar, pois ela funciona por protótipos. Na mesma natu
 
 Dito isso quando se cria uma classe que ganha atributos de outra classe, é como se pegássemos a antiga classe e colocássemos ela dentro de outra
 
-Toda classe tem seu _prototype_ que é o protótipo que os objetos criados pela classe seguem. Normalmente dentro dela tem duas coisas, o construtor da classe e o \__proto__ ou _underprototype_
+Toda classe tem seu _prototype_ que é o protótipo que os objetos criados pela classe seguem. Normalmente dentro dela tem duas coisas, o construtor da classe e o \__proto\_\_ ou \_underprototype_
 
 O construtor se refere a própria classe já a _underproto_ se refere ao pai. Apenas passando aqui para lembrar quem _underproto_ é uma variável de referência e não duplica o valor da classe pai, ou seja, não impacta no uso de memória
 
@@ -1057,20 +1296,18 @@ _Underproto_ é uma variável de referência que liga o objeto a classe do pai, 
 
 Ok, um fato para você! Toda classe que você cria, não importa quantas heranças, todos virão do mesmo lugar no final Object()
 
-Isso nós podemos observar no _underproto_ das classes, se você observar nos objetos criados por exemplo nas funções criadora de pessoas "exemplo anterior", você vera que dentro do _underproto_ do objeto haverá o _prototype_ da classe Pessoa, e se você ver de novo o _underproto_ terá Object  assim criando uma herança de protótipos.
+Isso nós podemos observar no _underproto_ das classes, se você observar nos objetos criados por exemplo nas funções criadora de pessoas "exemplo anterior", você vera que dentro do _underproto_ do objeto haverá o _prototype_ da classe Pessoa, e se você ver de novo o _underproto_ terá Object assim criando uma herança de protótipos.
 
 Curiosidade o _underproto_ de Object é _undefined_ ou seja não existe!
 
 Algumas linhas de código para exemplificar para vocês
 
-~~~javascript
-
-Pessoa.prototype.__proto__ == Object.prototype // true
-p = new Pessoa("z", 1)
-p.__proto__ == Pessoa.prototype // true
-p.__proto__.__proto__ == Object.prototype // true
-
-~~~
+```javascript
+Pessoa.prototype.__proto__ == Object.prototype; // true
+p = new Pessoa("z", 1);
+p.__proto__ == Pessoa.prototype; // true
+p.__proto__.__proto__ == Object.prototype; // true
+```
 
 Com isso temos o conhecimento básico para entender oque é herança de objeto para classe e de uma classe para outra
 
@@ -1080,12 +1317,12 @@ Vou mergulhar primeiro dentro do assunto de herança de classe para objeto depoi
 
 Agora vem o pulo do gato, dentro de uma classe o _prototype_ é dividido dentre todos os objetos ou seja:
 
-~~~javascript  
-Pessoa.prototype.func =  () => console.log("OLA")
-p2 = new Pessoa("z",1)
-p3 = new Pessoa("z",1)
-p2.func == p3.func //true pois a referencia é a mesma
-~~~
+```javascript
+Pessoa.prototype.func = () => console.log("OLA");
+p2 = new Pessoa("z", 1);
+p3 = new Pessoa("z", 1);
+p2.func == p3.func; //true pois a referencia é a mesma
+```
 
 Isto ocorre devido ao encadeamento da herança de protótipos, quando chamo algo em um objeto e não exite em suas propriedades ele olha dentro de _underproto_ que seria o _prototype_ da classe , se não encontra de novo vai para o _underproto_ da classe e assim por diante
 
@@ -1095,34 +1332,34 @@ Seguinte, imagina um servidor com 20000 requisições diárias, agora imagina es
 
 Agora vou dar um exemplo
 
-~~~javascript
+```javascript
 //SEM PROTOTYPE
-function Teste2(){this.test = () => console.log("test")}
-let list_objs = []
+function Teste2() {
+  this.test = () => console.log("test");
+}
+let list_obJava Script = [];
 
-console.time("Teste")
+console.time("Teste");
 
-for(let i = 0; i< 20000; i++){
-    list_objs.push(new Teste2())
+for (let i = 0; i < 20000; i++) {
+  list_obJava Script.push(new Teste2());
 }
 
-console.timeEnd("Teste")// 5 ~ 9 ms
-
+console.timeEnd("Teste"); // 5 ~ 9 ms
 
 //PROTOTYPE
-function Teste(){}
-Teste.prototype.test = () => console.log("test")
-let list_objs = []
+function Teste() {}
+Teste.prototype.test = () => console.log("test");
+let list_obJava Script = [];
 
-console.time("Teste")
+console.time("Teste");
 
-for(let i = 0; i< 20000; i++){
-    list_objs.push(new Teste())
+for (let i = 0; i < 20000; i++) {
+  list_obJava Script.push(new Teste());
 }
 
-console.timeEnd("Teste")// 2 ~ 4 ms
-
-~~~
+console.timeEnd("Teste"); // 2 ~ 4 ms
+```
 
 Apenas mais uma observação, caso você use class ele já irá deixar os métodos todos preparados dentro de _prototype_ da classe!
 
@@ -1138,15 +1375,16 @@ Para os exemplos criarei classes contendo conta como classe genérica, pai ou Su
 
 E classes conta corrente e conta poupança para classes especificas ou filho
 
-~~~javascript
-function Conta(agencia, conta, saldo) { // SuperClass / Classe pai 
+```javascript
+function Conta(agencia, conta, saldo) {
+  // SuperClass / Classe pai
   this.agencia = agencia;
   this.conta = conta;
   this.saldo = saldo;
 }
 
-Conta.prototype.sacar = function(valor) {
-  if(valor > this.saldo) {
+Conta.prototype.sacar = function (valor) {
+  if (valor > this.saldo) {
     console.log(`Saldo insuficiente, o saldo restante é: ${this.saldo}`);
     return;
   }
@@ -1154,7 +1392,7 @@ Conta.prototype.sacar = function(valor) {
   this.saldo -= valor;
 };
 
-Conta.prototype.depositar = function(valor) {
+Conta.prototype.depositar = function (valor) {
   this.saldo += valor;
 };
 
@@ -1165,8 +1403,8 @@ function ContaCorrente(agencia, conta, saldo, limite) {
 ContaCorrente.prototype = Object.create(Conta.prototype);
 ContaCorrente.prototype.constructor = ContaCorrente;
 
-ContaCorrente.prototype.sacar = function(valor) {
-  if(valor > (this.saldo + this.limite)) {
+ContaCorrente.prototype.sacar = function (valor) {
+  if (valor > this.saldo + this.limite) {
     console.log(`Saldo insuficiente: ${this.saldo}`);
     return;
   }
@@ -1179,8 +1417,7 @@ function ContaPoupanca(agencia, conta, saldo) {
 }
 ContaPoupanca.prototype = Object.create(Conta.prototype);
 ContaPoupanca.prototype.constructor = ContaPoupanca;
-
-~~~
+```
 
 Como se pode observar, primeiro foi criado a função Conta, nela é criado o modelo básico do objeto, depois adicionei dentro da classe Conta em seu prototype duas função padrão para todos os objetos, sacar e depositar
 
@@ -1196,53 +1433,50 @@ Com isso nós fizemos uma herança, através do método call chamando as proprie
 
 depois disso é feito uma instanciação de função com o mesmo nome para subscrever o método sacar da classe Super, seguido da criação da nova classe ContaPoupanca, que por sua vez foi só criada para mostrar que não haverá nenhuma alteração nela, pois ela herda de conta não de conta corrente.
 
-
 E agora vamos para a sintaxe de classe
 
-~~~javascript
-class Conta{
-    constructor(agencia, conta, saldo){
-        this.agencia = agencia
-        this.conta = conta 
-        this.saldo = saldo
-    }
-    depositar(valor){
-        this.saldo += valor
-    }
+```javascript
+class Conta {
+  constructor(agencia, conta, saldo) {
+    this.agencia = agencia;
+    this.conta = conta;
+    this.saldo = saldo;
+  }
+  depositar(valor) {
+    this.saldo += valor;
+  }
 
-    sacar(valor){
-      if(valor > this.saldo) {
-        console.log(`Saldo insuficiente, o saldo restante é: ${this.saldo}`);
-        return;
-      }
-
-      this.saldo -= valor;
+  sacar(valor) {
+    if (valor > this.saldo) {
+      console.log(`Saldo insuficiente, o saldo restante é: ${this.saldo}`);
+      return;
     }
 
+    this.saldo -= valor;
+  }
 }
 
-class ContaCorrente extends Conta{
-    constructor(agencia, conta, saldo, limite){
-        super(agencia, conta, saldo)
-        this.limite = limite
+class ContaCorrente extends Conta {
+  constructor(agencia, conta, saldo, limite) {
+    super(agencia, conta, saldo);
+    this.limite = limite;
+  }
+  sacar(valor) {
+    if (valor > this.saldo + this.limite) {
+      console.log(`Saldo insuficiente, o saldo restante é: ${this.saldo}`);
+      return;
     }
-    sacar(valor){
-       if(valor > this.saldo + this.limite) {
-        console.log(`Saldo insuficiente, o saldo restante é: ${this.saldo}`);
-        return;
-      }
 
-      this.saldo -= valor;
-    }
+    this.saldo -= valor;
+  }
 }
 
-class ContaPoupanca extends Conta{
-    constructor(agencia, conta, saldo){
-        super(agencia, conta, saldo)
-    }
+class ContaPoupanca extends Conta {
+  constructor(agencia, conta, saldo) {
+    super(agencia, conta, saldo);
+  }
 }
-
-~~~
+```
 
 Seguindo o mesmo exemplo porém com a sintaxe de classes
 
@@ -1260,32 +1494,36 @@ _Promises_ são objetos que podem ser bem sucedido ou mal sucedido ou em resolu�
 
 Sua utilização é bem diferente das funções _callback_, e para mostrar na pratica as _promise_ suas funções, usarei do mesmo exemplo da _callback_
 
-~~~javascript
-function func(qualfunc, tempo){
-    return new Promise((resolve, rejected) => {
-        setTimeout(() =>{
-            if(typeof qualfunc !== "string"){
-                rejected("ERROR")
-                return;
-            }
-            resolve(qualfunc)
-            return;
-        }, tempo)
-    })
+```javascript
+function func(qualfunc, tempo) {
+  return new Promise((resolve, rejected) => {
+    setTimeout(() => {
+      if (typeof qualfunc !== "string") {
+        rejected("ERROR");
+        return;
+      }
+      resolve(qualfunc);
+      return;
+    }, tempo);
+  });
 }
 
-func("primeiro", 5000).
-    then(resposta =>{
-        console.log(resposta)
-        return func("segundo", 1000)
-    }).then(resposta =>{
-        console.log(resposta)
-        return func("terceiro", 3000)
-    }).then(resposta => {
-        console.log(resposta)
-    }).catch(er => {console.log("Erro encontrado=>" + er)})
-
-~~~
+func("primeiro", 5000)
+  .then((resposta) => {
+    console.log(resposta);
+    return func("segundo", 1000);
+  })
+  .then((resposta) => {
+    console.log(resposta);
+    return func("terceiro", 3000);
+  })
+  .then((resposta) => {
+    console.log(resposta);
+  })
+  .catch((er) => {
+    console.log("Erro encontrado=>" + er);
+  });
+```
 
 Explicando o código, a nossa querida função retorna o nosso objeto _promise_, que por sua vez vai executar uma função. Está função normalmente é inserida como uma _arrow function_ e na maioria dos casos irá receber resolve e _rejected_ "ou qualquer nome que você quiser", essas duas variáveis irão mostrar para o código quando deu certo e quando deu errado. Quando seu código cair no resolve ele será evocado com o then, quando seu código cair no _rejected_ será evocado pelo _catch_. Podemos observar que o return do objeto _promise_ executa seu método then quando terminado a função e isso faz que tenhamos um ciclo de funções
 
@@ -1297,37 +1535,34 @@ Mas as soluções não pararam por ai, os deuses do javascript decidiram criar u
 
 vamos ao mesmo exemplo porém com async e await
 
-~~~javascript
-
-function func(qualfunc, tempo){
-    return new Promise((resolve, rejected) => {
-        setTimeout(() =>{
-            if(typeof qualfunc !== "string"){
-                rejected("ERROR")
-                return;
-            }
-            resolve(qualfunc)
-            return;
-        }, tempo)
-    })
+```javascript
+function func(qualfunc, tempo) {
+  return new Promise((resolve, rejected) => {
+    setTimeout(() => {
+      if (typeof qualfunc !== "string") {
+        rejected("ERROR");
+        return;
+      }
+      resolve(qualfunc);
+      return;
+    }, tempo);
+  });
 }
 
-async function rodar(){
-    try{
-        const func1 = await func("um", 2000)
-        console.log(func1)
-        const func2 = await func("dois", 1000)
-        console.log(func2)
-        const func3 = await func("tres", 500)
-        console.log(func3)
-    }
-    catch (er){
-        console.log("ERRO " + er)
-    }
+async function rodar() {
+  try {
+    const func1 = await func("um", 2000);
+    console.log(func1);
+    const func2 = await func("dois", 1000);
+    console.log(func2);
+    const func3 = await func("tres", 500);
+    console.log(func3);
+  } catch (er) {
+    console.log("ERRO " + er);
+  }
 }
-rodar()
-
-~~~
+rodar();
+```
 
 Pronto olha que sintaxe linda! criamos uma função que permite variáveis await através da _keyword_ async, depois usando um _try_ rodamos nossas _promissies_, e caso alguma delas não de certo, elas irão terminar no _catch_
 
@@ -1335,14 +1570,14 @@ Uma nota, no default das promises todas elas irão parar quando uma voltar _reje
 
 Agora irei falar sobre algumas ferramentas super legais que existem dentro das _promisies_
 
-* all - > executa uma lista de _promisies_, e só entrega o resultado quando todas terminarem. Se uma _promise_ for rejeitada todas serão
-* race - > executa uma lista de _promisies_ e só entrega a primeira _promise_ que terminar. Não para as demais _promisies_
-* resolve - > retorna o valor de sucesso de uma função
-* reject - > retorna o valor de fracasso de uma função
+- all - > executa uma lista de _promisies_, e só entrega o resultado quando todas terminarem. Se uma _promise_ for rejeitada todas serão
+- race - > executa uma lista de _promisies_ e só entrega a primeira _promise_ que terminar. Não para as demais _promisies_
+- resolve - > retorna o valor de sucesso de uma função
+- reject - > retorna o valor de fracasso de uma função
 
 Agora irei exemplificar em código essas funções
 
-~~~javascript
+```javascript
 // função promisse para executar os exemplos
 function func(qualfunc, tempo){
     return new Promise((resolve, rejected) => {
@@ -1357,7 +1592,7 @@ function func(qualfunc, tempo){
     })
 }
 
-// uma promise depois que resolvida não voltara sozinha ao estado de espera, então não 
+// uma promise depois que resolvida não voltara sozinha ao estado de espera, então não
 // saia executando as funções com a mesma lista
 const promiselist = [
     'ola',
@@ -1372,7 +1607,7 @@ Promise.all(promiselist) // isso resultara numa _promise com 4 valores, aproveit
 // Outra coisa dentro da promiselist haverá também todas as promises resolvidas separadas
 
 // race
-Promise.race(promiselist) // isso executara todas as promisies e irá devolver a 
+Promise.race(promiselist) // isso executara todas as promisies e irá devolver a
 // primeira que concluir sua execução, só um adendo todas promisies são resolvidos
 
 //resolve e rejected
@@ -1381,14 +1616,14 @@ function baixapagina(page){
         return Promise.resolve("Pagina carregada") //  ou Promise.rejected("string")
     return Promise((acp,rej) => {...Carregar a Página...})
 } // Este exemplo serve para você observar como o resolve pode ser útil
-// neste caso você que já programou toda uma base para resolver as promises 
+// neste caso você que já programou toda uma base para resolver as promises
 // não precisa fazer um if fora caso a pagina já exista
 
-~~~
+```
 
 Essas ferramentas são muito utilizadas em _requests_, ou seja quando se precisa de algo de fora do seu código e que você chama através um pedido http
 
-Caso não conheça quais são os códigos de status http de uma olhada  [link](https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Status)
+Caso não conheça quais são os códigos de status http de uma olhada [link](https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Status)
 
 até onde eu sei existe dois tipos padrões de _request_ no javascript o xml que é antigo e o _fetch_ mais novo. Vale a pena ir no MDN depois dar uma olhada neles
 
@@ -1398,16 +1633,15 @@ Eu não uso nenhum dos dois hoje em dia, pois existem ferramentas que facilitam 
 
 Neste local irei exemplificar como utilizar os dois nativos do javascript o XML
 
-~~~javascript
-
-const request = obj => {
+```javascript
+const request = (obj) => {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open(obj.method, obj.url, true);
     xhr.send();
 
-    xhr.addEventListener('load', () => {
-      if(xhr.status >= 200 && xhr.status < 300) {
+    xhr.addEventListener("load", () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
         resolve(xhr.responseText);
       } else {
         reject(xhr.statusText);
@@ -1417,13 +1651,14 @@ const request = obj => {
 };
 
 const objConfig = {
-    method: 'GET', // POST, DELETE ou UPDATE
-    url: 'link' // LINK
+  method: "GET", // POST, DELETE ou UPDATE
+  url: "link", // LINK
 };
 
-request(objConfig).then(res => console.log(res)).catch(er => console.log(er))
-
-~~~
+request(objConfig)
+  .then((res) => console.log(res))
+  .catch((er) => console.log(er));
+```
 
 Explicarei o código acima, primeiro este código é um xmlhttprequest, ele tem que ser envolvido em uma Promise para que o código não execute antes do termino da requisição, após isso temos que falar para o objeto xml qual sera o método, ou seja _get_, _post_, _delete_ ou _update_, depois falamos a url, ou seja o link da onde ele pega a informação
 
@@ -1431,38 +1666,39 @@ Após isso colocamos um _listener_, que dispara quando o arquivo foi carregado o
 
 ## 13.4 fetch
 
-~~~javascript
-
+```javascript
 var myHeaders = new Headers(); // Isso é para caso precise passar alguma chave de acesso
-                               // Nunca usei isso com maestria para ser sincero
+// Nunca usei isso com maestria para ser sincero
 
-var myInit = { method: 'GET',  // POST, DELETE ou UPDATE
-               headers: myHeaders };
+var myInit = {
+  method: "GET", // POST, DELETE ou UPDATE
+  headers: myHeaders,
+};
 
-async function func(){
-    try{
-        const response = await fetch("link", myInit) 
-        if(response.status >= 200 && response.status < 300) throw new Error('Erro no req')
-        const text = await response.text() // blob(), json() existem varias formas para 
-        //obter os dados
-        console.log(text)
-    } catch (er){
-        console.log(er)
-    }    
+async function func() {
+  try {
+    const response = await fetch("link", myInit);
+    if (response.status >= 200 && response.status < 300)
+      throw new Error("Erro no req");
+    const text = await response.text(); // blob(), Java Scripton() existem varias formas para
+    //obter os dados
+    console.log(text);
+  } catch (er) {
+    console.log(er);
+  }
 }
-
-~~~
+```
 
 Já neste exemplo eu uso o _fetch_, está função não precisa estar em volta de uma _promise_, pois ela já devolve uma. Esse modo que eu fiz é apenas para mostrar algumas possibilidades, porém, existem tantas que eu nem vou tentar falar kkkk
 
 Continuando crio um objeto contendo o formato do meu _request_ e apenas insiro dentro do _fetch_ o link e o objeto de configuração
 
-Como você deve ter reparado neste exemplo usei o async await try catch. Uma peculiaridade do _fetch_ é que ele devolve uma _promisse_, ou seja, antes de acessar a informação você deve rodar outra função que resultara na informação. Essas funções podem ser blob, json, text etc... 
+Como você deve ter reparado neste exemplo usei o async await try catch. Uma peculiaridade do _fetch_ é que ele devolve uma _promisse_, ou seja, antes de acessar a informação você deve rodar outra função que resultara na informação. Essas funções podem ser blob, Java Scripton, text etc...
 Essas funções vão variar do tipo de dado que você está requirindo
 
 No código antes de você acessar a informação em si é recomendável você verificar o status do seu response, como é feito. Uma coisa que pode te levantar duvida é o _throw new Error_(), está classe irá ativar o _trigger_ do _catch_ e dará erro na função
 
-Esses códigos você não poderá testar no seu navegador, eles são apenas para você entender o básico do funcionamento dos _request_, para mais informações olhem o MDN 
+Esses códigos você não poderá testar no seu navegador, eles são apenas para você entender o básico do funcionamento dos _request_, para mais informações olhem o MDN
 
 [Fetch API](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch)
 [XmlHTTPRequest](https://developer.mozilla.org/pt-BR/docs/Web/API/XMLHTTPRequest)
@@ -1471,7 +1707,7 @@ Esses códigos você não poderá testar no seu navegador, eles são apenas para
 
 # 14. Regex
 
-Agora vamos para uma parte muito interessante do javascript que são as expressões regulares. 
+Agora vamos para uma parte muito interessante do javascript que são as expressões regulares.
 Expressões regulares ou Regex são strings para pesquisas em textos grandes
 
 Por exemplo imagina nós tenhamos um texto GIGANTESCOOOO, e precisaremos passar um for ou _while_ em todas as frases/caracteres, isso poderia ser muito complexo quando por exemplo, de um texto grande você precisa-se tirar todos os e-mails
@@ -1489,65 +1725,71 @@ Agora vou fazer uma lista com o nome e uma pequena explicação, e darei alguns 
 Só lembrando existe MUITO MAIS QUE ISSO, esses são apenas oq eu lembro, para ter uma noção completa veja no [MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_Expressions)
 
 ## 14.1 Base
+
 Esses são os formatos padrões dentro do Regex
 
-* [] ou conjunto -> isto representa um intervalo de valores ou como o nome diz conjunto
-* \- ou range -> determina dentro de um conjunto o tamanho dele tipo [a-z] "a até z"
-* [^] ou conjunto negação -> a mesma coisa de um conjunto porém afirmando com negação
-* ^ ou começa com -> fora do conjunto o ^ é uma expressão que diz que o regex tem que começar com
-* $ ou termina com -> a mesma coisa do ^, porém, para terminar. Normalmente tanto $ quanto ^ são utilizados em formulários, elas também melhoram o uso da memória
-* () ou grupo -> permite ao Regex ser flexível e também permite a referencia com $ exemplo abaixo
-* \ ou carácter escape -> faz que o próximo carácter não seja lido na ponta da língua como por exemplo os anteriores que caso sem o \ seria apenas uma letra
-* | ou ou -> o ou da Regex kkkk
-* (?:) ou não salva -> serve para não salvar o grupo para economizar memória, pois muitas vezes criamos grupos e não reutilizaremos ele depois
+- [] ou conjunto -> isto representa um intervalo de valores ou como o nome diz conjunto
+- \- ou range -> determina dentro de um conjunto o tamanho dele tipo [a-z] "a até z"
+- [^] ou conjunto negação -> a mesma coisa de um conjunto porém afirmando com negação
+- ^ ou começa com -> fora do conjunto o ^ é uma expressão que diz que o regex tem que começar com
+- $ ou termina com -> a mesma coisa do ^, porém, para terminar. Normalmente tanto $ quanto ^ são utilizados em formulários, elas também melhoram o uso da memória
+- () ou grupo -> permite ao Regex ser flexível e também permite a referencia com \$ exemplo abaixo
+- \ ou carácter escape -> faz que o próximo carácter não seja lido na ponta da língua como por exemplo os anteriores que caso sem o \ seria apenas uma letra
+- | ou ou -> o ou da Regex kkkk
+- (?:) ou não salva -> serve para não salvar o grupo para economizar memória, pois muitas vezes criamos grupos e não reutilizaremos ele depois
 
 ## 14.2 Keywords
+
 Keywords são atalhos para expressões que utilizamos muito dentro de Regex
 
-* \w ou Word -> [a-z], [A-Z] e [0-9] e _ tudo que é letra, oque não entra é caracter especial
-* \W ou noWord -> é a negação do \w
-* /d ou numbers -> tudo que é numero vem aqui
-* \D ou nonumbers -> tudo que não é número
-* \s ou space -> espaço em branco como próprio nome kkk. Seja ele _tab_ ou qualquer outro tipo de espaço
-* /n ou quebra de linha -> pega tudo que quebra linha
-* /f ou avanço de página -> pega avanços de página
-* \S ou nospace -> tudo que não é espaço
-* . ou qualquer carácter -> QUALQUER CARÁCTER menos quebra de linha
-* \u ou unicode -> serve para você poder utilizar code Unicode dentro de seu Regex
+- \w ou Word -> [a-z], [A-Z] e [0-9] e \_ tudo que é letra, oque não entra é caracter especial
+- \W ou noWord -> é a negação do \w
+- /d ou numbers -> tudo que é numero vem aqui
+- \D ou nonumbers -> tudo que não é número
+- \s ou space -> espaço em branco como próprio nome kkk. Seja ele _tab_ ou qualquer outro tipo de espaço
+- /n ou quebra de linha -> pega tudo que quebra linha
+- /f ou avanço de página -> pega avanços de página
+- \S ou nospace -> tudo que não é espaço
+- . ou qualquer carácter -> QUALQUER CARÁCTER menos quebra de linha
+- \u ou unicode -> serve para você poder utilizar code Unicode dentro de seu Regex
 
 ## 14.3 Quantificadores
+
 Qualificadores servem para verificar a quantidade de ocorrências dentro do Regex, por exemplo, se dentro do regex estiver /2{1,3}/ ele ira verificar se a string tem "2", "22", "222"
 
-* \* ou {0, n} -> serve para verificar se existe nenhuma ou infinitas ocorrências do Regex a esquerda
-* \+ {1, n} -> serve para verificar se existe uma ou infinitas ocorrências do Regex a esquerda
-* ? {0, 1} -> serve para verificar se existe nenhuma ou uma ocorrência do Regex a esquerda, pelo fator dele ser limitado a 1, algumas vezes ele é usado no Regex para transformar a requisição  em uma requisição _lazy_, isso significa que o Regex irá parar o quanto antes possível
-* {mim, max} -> serve para verificar se existe minimo ou máximo ocorrência do Regex a esquerda
+- \* ou {0, n} -> serve para verificar se existe nenhuma ou infinitas ocorrências do Regex a esquerda
+- \+ {1, n} -> serve para verificar se existe uma ou infinitas ocorrências do Regex a esquerda
+- ? {0, 1} -> serve para verificar se existe nenhuma ou uma ocorrência do Regex a esquerda, pelo fator dele ser limitado a 1, algumas vezes ele é usado no Regex para transformar a requisição em uma requisição _lazy_, isso significa que o Regex irá parar o quanto antes possível
+- {mim, max} -> serve para verificar se existe minimo ou máximo ocorrência do Regex a esquerda
 
 ## 14.4 Flags
+
 _Flags_ são letras pós Regex que servem para determinar o padrão/funcionamento do mesmo
 
-* g ou global -> faz que o Regex corra até o final da string, pois o padrão é até a primeira ocorrência
-* m ou multiline -> faz que o Regex rode separadamente para cada linha
-* i ou insensitive -> faz que o Regex seja _insensitive_ a _lower_ ou _uppercase_ (Caixa alta)
+- g ou global -> faz que o Regex corra até o final da string, pois o padrão é até a primeira ocorrência
+- m ou multiline -> faz que o Regex rode separadamente para cada linha
+- i ou insensitive -> faz que o Regex seja _insensitive_ a _lower_ ou _uppercase_ (Caixa alta)
 
 ## 14.5 Retrovisor
+
 Retrovisor é a habilidade do Regex de reutilizar um grupo determinado antes em código, lembra que eu falei da expressão ?:, então ela não salva o grupo em memória, pois, o padrão é salvar.
 
 Quando um grupo é salvo na memória ele pode ser reutilizado através da \numero do grupo. Aqui um exemplo: /<(\w+)?>.+?<\/\1?>/, este exemplo é um Regex que pega blocos html e o \1 é um retrovisor do primeiro grupo (\w+)
 
 ## 14.6 Lookarround
+
 _Lookarround_ serve para verificar o Regex sem consumi-lo, ou seja, um Regex dentro do Regex que não voltara resultado, isso é muito efetivo para quando você tiver uma flag dizendo sim ou não, porém você não precisará dessa flag no seu código. Ela por padrão tem que estar dentro de um grupo
 
-Este intra regex são divididos em quatro 
+Este intra regex são divididos em quatro
 
-* (?=) ou Positive lookahead -> Verifica se no final da linha ou texto encontra o Regex que você escreveu dentro do grupo e as devolve
-* (?!) ou Negative lookahead -> Verifica se no final da linha ou texto encontra o Regex que você escreveu dentro do grupo e NÃO as devolve
-* (?<=) Positive lookbehind -> Verifica se no começo da linha ou texto encontra o Regex que você escreveu dentro do grupo e as devolve
-* (?<!) Negative lookbehind -> Verifica se no começo da linha ou texto encontra o Regex que você escreve dentro do grupo e NÃO as devolve
+- (?=) ou Positive lookahead -> Verifica se no final da linha ou texto encontra o Regex que você escreveu dentro do grupo e as devolve
+- (?!) ou Negative lookahead -> Verifica se no final da linha ou texto encontra o Regex que você escreveu dentro do grupo e NÃO as devolve
+- (?<=) Positive lookbehind -> Verifica se no começo da linha ou texto encontra o Regex que você escreveu dentro do grupo e as devolve
+- (?<!) Negative lookbehind -> Verifica se no começo da linha ou texto encontra o Regex que você escreve dentro do grupo e NÃO as devolve
 
 Como dito antes agora alguns exemplos que você pode acabar utilizando mundo a fora ai
 
-~~~javascript
+```javascript
 // Encontra todas as palavras
 const palavrasRegEx = /([\wÀ-ú]+)/g
 
@@ -1572,20 +1814,20 @@ const naoNumerosRegEx = /\D/g
 // Validar e-mail NÃO perfeito porém funcional
  /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
-~~~
+```
 
 O Regex não entende uma letra como por exemplo "a", como simplesmente "a", ele entende como 97, pois este valor é equivalente a letra "a" dentro da tabela Unicode, então as vezes na hora de criar seus ranges valerá a pena você dar uma olhada na lista Unicode e achar seus ranges, aqui esta o [link](https://en.wikipedia.org/wiki/List_of_Unicode_characters)
 
-Mas você provavelmente deve estar se perguntando, MAS COMO EU USO ISSO AI? 
+Mas você provavelmente deve estar se perguntando, MAS COMO EU USO ISSO AI?
 Bem existe algumas funções dentro dos objetos string ou Regex que você insere seu Regex ou string, que permitem esse funcionamento.
 
 Essas funções são diversas, porém, irei abordar as que EU CONHEÇO, para mais informa... você ja sabe né [MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_Expressions)
 
-* reg.exec(str) -> volta uma lista contendo todas as ocorrências do Regex dentro da string 
-* str.test() -> volta true caso o Regex tenha ocorrências dentro da string
-* str.split() -> volta uma lista contendo as substrings cortadas aonde ocorre o seu Regex
-* str.match(reg) -> volta uma lista contendo todas as ocorrências do Regex dentro da string
-* str.replace(reg, "str") -> recebe um Regex e aonde ele acontecer dentro da string troca pelo segundo valor que é uma string. Existe uma coisa também, lembra os grupos ()? então eles podem ser usados nessa função basta dentro da string que você inserir dentro da função colocar $ e o numero do grupo ex: "$1"
+- reg.exec(str) -> volta uma lista contendo todas as ocorrências do Regex dentro da string
+- str.test() -> volta true caso o Regex tenha ocorrências dentro da string
+- str.split() -> volta uma lista contendo as substrings cortadas aonde ocorre o seu Regex
+- str.match(reg) -> volta uma lista contendo todas as ocorrências do Regex dentro da string
+- str.replace(reg, "str") -> recebe um Regex e aonde ele acontecer dentro da string troca pelo segundo valor que é uma string. Existe uma coisa também, lembra os grupos ()? então eles podem ser usados nessa função basta dentro da string que você inserir dentro da função colocar $ e o numero do grupo ex: "$1"
 
 Apenas um adendo dentro da função exec e a função _match_, elas tem outra forma de executar quando o Regex não tem a flag g ou global ou quando se coloca uma string dentro do método(Sim podemos usar uma string neste método). Quando não existe essa flag dentro do Regex oque ocorre é que ele volta uma lista contendo primeiro a ocorrência, depois o index inicial da ocorrência e por final a string toda
 
@@ -1595,78 +1837,79 @@ Agora iremos para as considerações finais!!
 
 Eu falei para vocês a maioria das coisas que eu sabia dentro do mundo do javascript, claro que eu não consegui abordar tudo e nem fui muito didático. Mas isso de certa forma é proposital, pois meu desejo aqui como dito antes é de que a apostila seja um _shortcut_ para acessar a base das informações, porque as vezes nós esquecemos algumas coisas fundamentais da linguagem
 
-Chega de enrolação vamos para as DICAS!!!! * - * 
+Chega de enrolação vamos para as DICAS!!!! _ - _
 
-Seguinte nessa etapa irei falar sobre algumas funções de diversos objetos dentro do javascript que podem te salvar de um trabalhão, e também irei falar sobre algumas peculiaridades do JS
+Seguinte nessa etapa irei falar sobre algumas funções de diversos objetos dentro do javascript que podem te salvar de um trabalhão, e também irei falar sobre algumas peculiaridades do Java Script
 
 Começarei por:
+
 ## 15.1 String
+
 Bem as strings como você já sabe podem ser criadas através de "", '' ou \``, porém, oque talvez você ainda não tenha pego através dos exemplos é que existe um formato de string ``, que permite a inserção de código javascript dentro dele
 
-~~~javascript
-`Òla eu sou uma ${"strin" + "g"}`
-~~~
-
+```javascript
+`Òla eu sou uma ${"strin" + "g"}`;
+```
 
 Próxima coisa é, strings permitem a nós iterarmos sobre ela através de index, um adendo você não pode alterar o valor de apenas uma das casas. E também se pode descobrir o tamanho da _stirng_ digitando _lenght_ dentro dos colchetes ou .lenght depois da string.
 
-
-~~~javascript
-const string = "String"
-string[0] // S
-string[1] // t
-string[2] // r 
-string[3] // i
-string[4] // n
-string[5] // g
-string[5] = "p" // não muda
-string // String
-string["length"] // 6
-string.lenght // 6
-~~~
+```javascript
+const string = "String";
+string[0]; // S
+string[1]; // t
+string[2]; // r
+string[3]; // i
+string[4]; // n
+string[5]; // g
+string[5] = "p"; // não muda
+string; // String
+string["length"]; // 6
+string.lenght; // 6
+```
 
 Agora vamos para as funções presente dentro de uma string.
-* slice(str, end) -> corta uma string do index inicial até a final, caso só passe o começo, sera do começo até o final da _stirng_ 
-* concat() -> une duas ou mais string é só ir colocando como argumentos da função
-* search() -> Este pode receber um Regex ou uma string e ele volta o index inicial da ocorrência da pesquisa, quando não encontra volta -1
-* indexOf() -> parecido com _search_ porém você pode especificar como segundo parâmetro da onde você começa a pesquisa
-* lasIndexOf -> parecido com indexOf() porém invertido começa no final
-* split() -> divide uma string quando encontrar uma string que você inserir, também pode colocar um segundo valor que limita a quantidade de divisões voltadas
-* charAt() -> pega o valor correspondente  ao index dentro da _stirng_ parecido com []
-* charCodeAt() -> volta o valor em Unicode correspondente ao index
+
+- slice(str, end) -> corta uma string do index inicial até a final, caso só passe o começo, sera do começo até o final da _stirng_
+- concat() -> une duas ou mais string é só ir colocando como argumentos da função
+- search() -> Este pode receber um Regex ou uma string e ele volta o index inicial da ocorrência da pesquisa, quando não encontra volta -1
+- indexOf() -> parecido com _search_ porém você pode especificar como segundo parâmetro da onde você começa a pesquisa
+- lasIndexOf -> parecido com indexOf() porém invertido começa no final
+- split() -> divide uma string quando encontrar uma string que você inserir, também pode colocar um segundo valor que limita a quantidade de divisões voltadas
+- charAt() -> pega o valor correspondente ao index dentro da _stirng_ parecido com []
+- charCodeAt() -> volta o valor em Unicode correspondente ao index
 
 Agora trarei alguns exemplos para facilitar a absorção
 
-~~~javascript
+```javascript
 //Strings
-const string = "String"
-const str = "str"
-const exp = "aaaabaaaabaaaa"
+const string = "String";
+const str = "str";
+const exp = "aaaabaaaabaaaa";
 //slice
-string.slice(2) // ring
-string.slice(2,3) // r
-string.slice(2,2) // ""
+string.slice(2); // ring
+string.slice(2, 3); // r
+string.slice(2, 2); // ""
 // concat
-str.concat(" ", string)
+str.concat(" ", string);
 // search
-str.search("t") // 1
-string.search("tri") // 1
-str.search(/t/) // 1
-str.search("z") // -1
+str.search("t"); // 1
+string.search("tri"); // 1
+str.search(/t/); // 1
+str.search("z"); // -1
 // indexOf
-exp.indexOf("b") // 4
-exp.indexOf("b", 6) // 9 
+exp.indexOf("b"); // 4
+exp.indexOf("b", 6); // 9
 // lastIndexOf
-exp.lastIndexOf("b") // 9
-exp.lastIndexOf("b",6) // 4
+exp.lastIndexOf("b"); // 9
+exp.lastIndexOf("b", 6); // 4
 // split
-exp.split("b") // ["aaaa", "aaaa", "aaaa"]
-exp.split("b",1) // ["aaaa"]
+exp.split("b"); // ["aaaa", "aaaa", "aaaa"]
+exp.split("b", 1); // ["aaaa"]
 // charAt
-str.charAt(1) // t
+str.charAt(1); // t
 // charCodeAt
-str.charCodeAt(1) // 116
-~~~
+str.charCodeAt(1); // 116
+```
 
 Pronto! agora vamos para os _numbers_ e _math_
 
@@ -1674,74 +1917,73 @@ Pronto! agora vamos para os _numbers_ e _math_
 
 Vamos começar pela lista dos _Numbers_
 
-* toString() -> passa o numero para string
-* toFixed() -> passa o número para string e você escolhe quantas casas você quer passar como parâmetro
-* Number.isInteger() -> verifica se o numero que sera inserido como argumento é um número 
-* Number.isNaN() -> verifica se o valor passado por argumento do método é _Not a Number_
-* Number.isFinite() -> verifica se o valor passado nos argumentos do método é finito
-* parseInt() -> recebe uma string e transforma em numero
-* parseFloat() -> recebe uma string e transforma em um numero com casas decimais
+- toString() -> passa o numero para string
+- toFixed() -> passa o número para string e você escolhe quantas casas você quer passar como parâmetro
+- Number.isInteger() -> verifica se o numero que sera inserido como argumento é um número
+- Number.isNaN() -> verifica se o valor passado por argumento do método é _Not a Number_
+- Number.isFinite() -> verifica se o valor passado nos argumentos do método é finito
+- parseInt() -> recebe uma string e transforma em numero
+- parseFloat() -> recebe uma string e transforma em um numero com casas decimais
 
 Agora os exemplos
 
-~~~javascript
+```javascript
 //numeros
-const num1 = 1
-const num2 = 3
-const num3 = 15.55
+const num1 = 1;
+const num2 = 3;
+const num3 = 15.55;
 // toString
-num3.toString() // "15.55"
+num3.toString(); // "15.55"
 // toFixed
-num3.toFixed() // "15"
-num3.toFixed(2) // "15.55"
+num3.toFixed(); // "15"
+num3.toFixed(2); // "15.55"
 // isInteger
-Number.isInteger("aaa") // false
-Number.isInteger() // false
-Number.isInteger(num1) // true
-Number.isInteger(2) // true
+Number.isInteger("aaa"); // false
+Number.isInteger(); // false
+Number.isInteger(num1); // true
+Number.isInteger(2); // true
 // isNaN
-Number.isNaN(2) // false
-Number.isNaN("ola") // false
-Number.isNaN(2*"ola") // true
+Number.isNaN(2); // false
+Number.isNaN("ola"); // false
+Number.isNaN(2 * "ola"); // true
 // isFinite
-Number.isFinite(num1) // true
-Number.isFinite("a") // false
-Number.isFinite() // false
-Number.isFinite(Infinity) // false
+Number.isFinite(num1); // true
+Number.isFinite("a"); // false
+Number.isFinite(); // false
+Number.isFinite(Infinity); // false
 
-parseInt("5") // 5
-parseInt("5.5") // 5
-parseFloat("5") // 5
-parseFloat("5.5") // 5.5
-~~~
+parseInt("5"); // 5
+parseInt("5.5"); // 5
+parseFloat("5"); // 5
+parseFloat("5.5"); // 5.5
+```
 
 Agora vamos falar sobre as dicas matemáticas
 
-* floor() -> arredonda para baixo o número
-* ceil() -> arredonda para cima o número
-* round() -> arredonda o numero para o mais próximo possível, no caso de 5 arredonda para cima
-* max()  -> pega todos valores passados no método é volta o maior
-* mim() -> pega todos valores passados no método é volta o menor
-* random() -> devolve um valor entre 0 e 1 totalmente aleatório
+- floor() -> arredonda para baixo o número
+- ceil() -> arredonda para cima o número
+- round() -> arredonda o numero para o mais próximo possível, no caso de 5 arredonda para cima
+- max() -> pega todos valores passados no método é volta o maior
+- mim() -> pega todos valores passados no método é volta o menor
+- random() -> devolve um valor entre 0 e 1 totalmente aleatório
 
-~~~javascript
-
+```javascript
 function getRandomInt(min, max) {
   min = Math.ceil(min);
   max = Math.floor(max);
   return Math.floor(Math.random() * (max - min)) + min;
 } // função que volta um inteiro aleatório entre mim e max
 
-Math.floor(2.9) // 2
-Math.ceil(2.1) // 3
-Math.round(2.9) // 3
-Math.round(2.1) // 2
-Math.round(2.5) // 3
-Math.max(1,2,3) // 3
-Math.min(1,2,3) // 1
-Math.min() // infinity
-Math.max() // -infinity
-~~~
+Math.floor(2.9); // 2
+Math.ceil(2.1); // 3
+Math.round(2.9); // 3
+Math.round(2.1); // 2
+Math.round(2.5); // 3
+Math.max(1, 2, 3); // 3
+Math.min(1, 2, 3); // 1
+Math.min(); // infinity
+Math.max(); // -infinity
+```
 
 Agora que passei pelos valores do tipo primitivo, irei começar com as dicas dos objetos de referência, começaremos com Array
 
@@ -1749,41 +1991,39 @@ Agora que passei pelos valores do tipo primitivo, irei começar com as dicas dos
 
 Aqui irei falar sobre funções e delete
 
-* push() -> adiciona um valor no final da lista e volta o tamanho da lista como resultado
-* unshift() -> adiciona um valor no começo da lista e volta o tamanho da lista como resultado
-* shift() -> retira um valor do começo da lista e o volta como resultado da função
-* pop() -> retira um valor do final da lista e o volta como resultado da função
-* ...[1,2] -> _spread operator_, é um operador que faz a desestruturarão da lista, basicamente desmonta a lista em todos seus valores
-*  splice() -> altera o conteúdo de uma lista, adicionando novos elementos enquanto remove elementos antigos.
-*  join() -> Volta uma string contendo todos os valores, se passa uma string dentro da função como parâmetro para ser o separador dos valores, por padrão é ,
-*  reduce() -> é uma função criada para reduzir os valores da lista em apenas 1, ela funciona através da inserção de uma função e de um valor inicial
-*  filter() -> é uma função que passa por todos os valores do array, essa função recebe uma função que executara em cada laço da iteração e caso o return seja true ele este valor será passado para a nova lista que sera o retorno do _filter_
-*  map() -> é uma função que passa em todos o valores do array, e essa função também recebe uma função que executara em cada laço da iteração, porém no return da função que você passou, irá alterar o valor da iteração
-*  delete -> uma palavra que se colocado na invocação do valor da lista deixa o valor _empty_ 
+- push() -> adiciona um valor no final da lista e volta o tamanho da lista como resultado
+- unshift() -> adiciona um valor no começo da lista e volta o tamanho da lista como resultado
+- shift() -> retira um valor do começo da lista e o volta como resultado da função
+- pop() -> retira um valor do final da lista e o volta como resultado da função
+- ...[1,2] -> _spread operator_, é um operador que faz a desestruturarão da lista, basicamente desmonta a lista em todos seus valores
+- splice() -> altera o conteúdo de uma lista, adicionando novos elementos enquanto remove elementos antigos.
+- join() -> Volta uma string contendo todos os valores, se passa uma string dentro da função como parâmetro para ser o separador dos valores, por padrão é ,
+- reduce() -> é uma função criada para reduzir os valores da lista em apenas 1, ela funciona através da inserção de uma função e de um valor inicial
+- filter() -> é uma função que passa por todos os valores do array, essa função recebe uma função que executara em cada laço da iteração e caso o return seja true ele este valor será passado para a nova lista que sera o retorno do _filter_
+- map() -> é uma função que passa em todos o valores do array, e essa função também recebe uma função que executara em cada laço da iteração, porém no return da função que você passou, irá alterar o valor da iteração
+- delete -> uma palavra que se colocado na invocação do valor da lista deixa o valor _empty_
 
-
-~~~javascript
-let lista = []
-lista.push(1) // [1]
-lista.push(2) // [1, 2]
-lista.unshift(3) // [3,1,2]
-let res = lista.shift() // [1,2]  res = 3
-res = lista.pop() // [1] res = 2
+```javascript
+let lista = [];
+lista.push(1); // [1]
+lista.push(2); // [1, 2]
+lista.unshift(3); // [3,1,2]
+let res = lista.shift(); // [1,2]  res = 3
+res = lista.pop(); // [1] res = 2
 
 // lembra do exemplo max e mim? então vou usar ele aqui combinando com spread operator
-let listas = [1,2,3,4]
-Math.max(...listas) // 4 o spread jogou todos os valores dentro da função como valores separados
+let listas = [1, 2, 3, 4];
+Math.max(...listas); // 4 o spread jogou todos os valores dentro da função como valores separados
 
 //splice é uma função que tem 4 inputs, 1 é o index que se deve começar
 // segundo valor quantidade de valores a serem removidos
 // depois um spread operator que vai receber quanto valores você quiser para colocar de volta
 
-let list = [1,2,3,4];
+let list = [1, 2, 3, 4];
 
 let result = list.splice(1, 0, 10);
 //list [1,10,2,3,4]
 //result []
-
 
 result = list.splice(3, 1);
 //list [1,10,2,4]
@@ -1802,77 +2042,142 @@ result = list.splice(3, 300);
 //result [5,4]
 
 //join
-[1,2,3].join() // "1,2,3"
-[1,2,3].join("") // "123"
-[1,2,3].join("opa") // "1opa2opa3"
+[1, 2, 3]
+  .join() // "1,2,3"
+  [(1, 2, 3)].join("") // "123"
+  [(1, 2, 3)].join("opa") // "1opa2opa3"
 
-// reduce como dito antes funciona quando é inserido uma função e um valor para ser
-// o primeiro valor do acumulador
-// essa função recebe 4 valores acumulador, valorAtual, index, array
-// acumulador é um valor que como próprio nome diz vai de função em função através do return
-// valorAtual é o valor atual da iteração do laço
-// index é o índice que o valor atual se encontra
-// e o array é o array inteiro que se esta trabalhando com reduce
+  [
+    // reduce como dito antes funciona quando é inserido uma função e um valor para ser
+    // o primeiro valor do acumulador
+    // essa função recebe 4 valores acumulador, valorAtual, index, array
+    // acumulador é um valor que como próprio nome diz vai de função em função através do return
+    // valorAtual é o valor atual da iteração do laço
+    // index é o índice que o valor atual se encontra
+    // e o array é o array inteiro que se esta trabalhando com reduce
 
-[0, 1, 2, 3, 4].reduce(function(acumulador, valorAtual, index, array) {
-  return acumulador + valorAtual; // valorAtual === array[index]
-},10);
+    (0, 1, 2, 3, 4)
+  ].reduce(function (acumulador, valorAtual, index, array) {
+    return acumulador + valorAtual; // valorAtual === array[index]
+  }, 10);
 // 20
 // filter
-[0,1,2,3,4].filter(function(valor){ //verifica se o valor é par 
-    return valor % 2 === 0
-}) // ele irá executar essa função em cada iteração e caso return seja true ele pasará a resp 
-// [0,2,4]
+[0, 1, 2, 3, 4]
+  .filter(function (valor) {
+    //verifica se o valor é par
+    return valor % 2 === 0;
+  }) // ele irá executar essa função em cada iteração e caso return seja true ele pasará a resp
+  [
+    // [0,2,4]
 
-// map é uma função parecida com filter porém invés de decidir se o valor pasará 
-[0,1,2,3,4].map(function(valor){ // ele altera o valor da lista como o return da função
-    return valor*2
-})
+    // map é uma função parecida com filter porém invés de decidir se o valor pasará
+    (0, 1, 2, 3, 4)
+  ].map(function (valor) {
+    // ele altera o valor da lista como o return da função
+    return valor * 2;
+  });
 //[0,2,4,6,8]
 
-const x = [1,2,3]
-delete x[0] // [empty,2,3]
-delete x[2] // [empty,2,empty]
-~~~
+const x = [1, 2, 3];
+delete x[0]; // [empty,2,3]
+delete x[2]; // [empty,2,empty]
+```
 
 Agora vamos para as "listas com chaves" kkkkk. Brincadeira vamos para algumas dicas sobre objetos
 
 ## 15.4 Object
+
 Isso aqui poderia ser um for né? kkk
 Bom antes da lista apenas um aviso, muitas das minhas funções eu passei na parte de classe, então não irei as repetir
 
-* keys() -> uma função que recebe um objeto e devolve as chaves do mesmo
-* values() -> uma função que recebe um objeto e devolve os valores do mesmo
-* entries() -> uma função que recebe um objeto e devolve os dois
-* freeze() ->  uma função que recebe um objeto e não permite alteração nele só clonando para "destravar"
-* assign() -> recebe dois ou mais objetos e "soma" os objetos
-* defineProperty() -> muda a configuração de uma propriedade, recebendo o objeto, a chave e a configurações como um objeto
-* delete -> deleta a chave do objeto
+- keys() -> uma função que recebe um objeto e devolve as chaves do mesmo
+- values() -> uma função que recebe um objeto e devolve os valores do mesmo
+- entries() -> uma função que recebe um objeto e devolve os dois
+- freeze() -> uma função que recebe um objeto e não permite alteração nele só clonando para "destravar"
+- assign() -> recebe dois ou mais objetos e "soma" os objetos
+- defineProperty() -> muda a configuração de uma propriedade, recebendo o objeto, a chave e a configurações como um objeto
+- delete -> deleta a chave do objeto
 
-~~~javascript
+```javascript
+const obj = { nome: "Pedro", idade: 12 };
+Object.keys(obj); //[("nome", "idade")];
+Object.values(obj); //[("Pedro", 12)]; você pode utilizar isso para simular um for of em objetos ;)
+Object.entries(obj); //[(["nome", "Pedro"], ["idade", 12])]; Pode facilitar muito seu trabalho utilizando em for com destruturação
 
-const obj = {nome:"Pedro", idade: 12}
-Object.keys(obj) ["nome", "idade"]
-Object.values(obj) ["Pedro", 12]
-Object.entries(obj) [["nome","Pedro"], ["idade",12]]
+Object.freeze(obj); // não existe um esquentar() kk uma vez congelado, congelado 4ever
+// Você pode usar deepfake para mudar o objeto explico isso no prox topico
+obj.nome = "Jose"; // não mudara
 
-Object.freeze(obj) // não existe um esquentar() kk uma vez congelado, congelado 4ever
-                   // Você pode usar deepfake para mudar o objeto explico isso no prox topico
-obj.nome = "Jose" // não mudara 
+const obj2 = { nome: "Pedro", idade: 12 };
+const obj3 = { nome: "Pedro", idade: 13 }; // quando é igual só altera o valor
+const obj4 = { prop: true };
+Object.assign(obj2, obj3, obj4); //{nome: "Pedro", idade: 13, prop: true}
 
-const obj2 = {nome:"Pedro", idade: 12}
-const obj3 = {nome:"Pedro", idade: 13} // quando é igual só altera o valor
-const obj4 = {prop:true}
-Object.assign(obj2,obj3,obj4) //{nome: "Pedro", idade: 13, prop: true}
+// Como nós vimos no passado
+Object.defineProperty(obj, "nome", {
+  writable: false,
+  configurable: false,
+});
+delete obj4["prop"]; // retorno true e obj4 == {}
+```
 
-// Como nós vimos no passado 
-Object.defineProperty(obj,"nome", {
-    writable:false,
-    configurable:false
-})
-delete obj4["prop"] // retorno true e obj4 == {}
+Existe também uma coisa chamado _key interpolation_ que é o fato de utilizar uma varirável do JavaScript para ser uma chave dentro de um _array_
 
-~~~
+```javascript
+const listAge = { Bruno: 22, Ana: 24, Lucas: 18 };
+
+const nome = "Bijega";
+
+const idade = 21;
+
+const newListAge = { ...listAge, [nome]: idade };
+// resultado {Bruno: 22, Ana:24, Lucas:18, Bijega:21}
+```
+
+Então por exemplo dentro de um objeto nós podemos criar uma chave utilizando uma variável do Javascript desdeque elá esteja dentro de parênteses
+
+Existe uma ferramenta nova chamada _optional chaining_ que permite que dentro de objetos possamos verificar se existe uma propriedade ou varias propriedades. A sintax é simples, vou mostrar para vocês
+
+Imagina, nós temos uma aplicação, aonde temos usuários que são cadastrados e possuem tel e outros que não são cadastrados e não possui tel, toda vez que você queira utilizar um dos objetos dentro de tel você terá que fazer 1 `if` antes, porém, existe uma sintax do _optional chaining_ que permite a nós perguntar isso diretamente sem o uso de um `if`
+
+```javascript
+const pessoa = {
+  nome: "Vlad",
+  idade: 21,
+  tel: { contry: 55, DDD: 12, number: 99999999 },
+};
+const pessoa2 = { nome: "Luiz", idade: 20 };
+
+pessoa2.tel?.contry; // undefined
+pessoa2.tel.contry; // Error
+```
+
+Nós podemos fazer varias perguntas em série utilizando esse _optional chaining_, por exemplo se tiver uma objeto dentro de objeto dentro de objeto
+
+```javascript
+const pessoa = {
+  nome: "Vlad",
+  endereco: {
+    rua: "rua tanana",
+    numero: 54,
+    complemento: { proximoAResidencia: "mercadinho", apto: 200 },
+  },
+};
+const pessoa2 = { nome: "Luiz" };
+const pessoa3 = { nome: "Bruno", endereco: "rua tanani 54" };
+
+pessoa2.endereco?.complemento?.apto; // undefined
+pessoa2.endereco?.complemento.apto; // undefined
+pessoa2.endereco.complemento?.apto; // Error
+
+pessoa2.endereco?.complemento?.apto; // undefined
+pessoa2.endereco?.complemento.apto; // Error
+pessoa2.endereco.complemento?.apto; // undefined
+```
+
+Teremos esse resultado, pois o fucionamento dessa ferramenta se consiste básicamente caso em algum desses `?.` o resultado de `undefined` ou `null` ignora as próximas propriedades e volta `undefined` ou `null`
+
+**OBS: Você pode utilizar essa _feature_ com `[]` também**
 
 Antes de irmos para o ultimo objeto que irei abordar nesta apostila gostaria falar sobre um conceito chamado desestruturarão
 
@@ -1882,15 +2187,34 @@ desestruturação é um termo que usamos no javascript para falar sobre o desmem
 
 Vou mostrar as possibilidades no código e já comentá-las
 
-~~~javascript
+```javascript
+
+//ARRAY
+// "Deepfake" o porque é caso tenha outro objeto por referência
+// dentro do seu objeto, ele não sera clonado, e sim sua referência
+const list = [1,2,3,4, [1,2,3],5]
+const listCop= [...list] // mesma coisa do objeto, pois, também é por referência
+
+// um exemplo que é um Deepfake e não Deepclone é
+list[4] === listCop[4] // true
+
+
+// Copiando valores de dentro do Array
+const [num1,num2] = list // num1 = 1, num2 = 2
+const [,,num3] = list // num3 = 3
+const [,,,...nums] = list // nums = [4,[1,2,3],5]
+const [,,,,[,inside2,inside3,inside4=4]] // inside2 = 2 inside3 = 3 inside4 = 4
+
 //OBJETO
-// Deepfake
+// Deepfake mesma coisa
 const objPri = {nome:"Jose", idade:22, tel:{pais:55, DDD:12, num:9999999}}
 const objCop = {...objPri} // Fazemos isso, pois se apenas fizessemos objCop = objPri
                            // Iriamos apenas copiar a referência
 
 // Copiando valores de dentro do objeto
-const {nome} = objPri // pega o valor da chave nome de dentro do objeto 
+const {nome} = objPri // pega o valor da chave nome de dentro do objeto
+
+const {sobrenome = "Santos"} = objPri // Pega o valor padrão
 
 const {nome: nomeVar} = objPri // pega o valor da chave nome e joga dentro de nomeVar
 
@@ -1900,18 +2224,14 @@ const {tel:{num}} = objPri // copia num para fora do objeto
 
 const {tel:{num:numero}} = objPri // copia o num para fora do objeto dentro de um const numero
 
-//ARRAY
-// Deepfake
-const list = [1,2,3,4, [1,2,3],5]
-const listCop= [...list] // mesma coisa do objeto, pois, também é po referência
+// Em um caso muito específico aonde você quer alterar duas variáveis que já existem
+// nos valores do array podemos utilizar a seguinte sintax
+let idade = 0
 
-// Copiando valores de dentro do Array
-const [num1,num2] = list // num1 = 1, num2 = 2
-const [,,num3] = list // num3 = 3
-const [,,,...nums] = list // nums = [4,[1,2,3],5]
-const [,,,,[,inside2,inside3]] // inside2 = 2 inside3 = 3
+({idade} = objPri) // Utilizamos essa sintax para explicitar ao código que queremos fazer uma atribuição
+                   // Caso não fizessimos o JavaScript entenderia como um bloco de código não desestruturação
 
-~~~
+```
 
 Agora para terminar a parte de variáveis de referência irei falar de uma classe chamada Date
 
@@ -1923,80 +2243,71 @@ Unix timestamp é basicamente quantos milésimos de segundos se passaram desde 1
 
 Porém em cima desse unix timestamp existe uma abstração e quem faz isso é o nossa querida classe Date e agora irei passar algumas dicas de como lidar com ela
 
-* new Date() -> é a função construtora dessa classe, ela cria um objeto data, esta função pode receber a data em unix timestamp ou seja o número de milésimos de segundos, ou em string, por padrão se não colocar nada ele irá criar uma data com o valor de agora
-* getYear() -> um método do objeto criado pela classe que devolve apenas o ano
-* getMonth() -> volta o mês (0-janeiro 11-dezembro)
-* getDate() -> volta o dia do mês
-* getDay() -> volta o dia da semana (0-domingo, 6-sábado)
-* getMinutes() -> volta os minutos
-* getSeconds() -> volta o segundos
-* getMileseconds() -> volta o mile segundos
-* now() -> volta agora em unix timestamp
-* getTimezoneOffset() -> volta a diferença entre hora local e GMT em minutos
-* toGMTString() -> volta data e hora no formato GMT
-* toLocaleString() -> volta a data e depende da onde você está ou seu SO ou navegador
-* toString() -> volta a data completa e depende da onde você está ou seu SO ou navegador 
+- new Date() -> é a função construtora dessa classe, ela cria um objeto data, esta função pode receber a data em unix timestamp ou seja o número de milésimos de segundos, ou em string, por padrão se não colocar nada ele irá criar uma data com o valor de agora
+- getYear() -> um método do objeto criado pela classe que devolve apenas o ano
+- getMonth() -> volta o mês (0-janeiro 11-dezembro)
+- getDate() -> volta o dia do mês
+- getDay() -> volta o dia da semana (0-domingo, 6-sábado)
+- getMinutes() -> volta os minutos
+- getSeconds() -> volta o segundos
+- getMileseconds() -> volta o mile segundos
+- now() -> volta agora em unix timestamp
+- getTimezoneOffset() -> volta a diferença entre hora local e GMT em minutos
+- toGMTString() -> volta data e hora no formato GMT
+- toLocaleString() -> volta a data e depende da onde você está ou seu SO ou navegador
+- toString() -> volta a data completa e depende da onde você está ou seu SO ou navegador
 
 Só um aviso, o browser muitas vezes vai saber aonde você estará e já colocara seu UTC na seu horário
 
-~~~javascript
-
-new Date() // Agora
-new Date(0) // 1/1/1970 pois é um integer então a classe lê como um unix timestamp
-const date = new Date(0)
-date.getYear() // 1970
-date.getMonth() // 0
-date.getDate() // 1
-date.getDay() // 4 ou seja quinta-feira
-date.getMinutes() // 0
-date.getSeconds() // 0
-date.getMilliseconds() // 0
-date.getTimezoneOffset() // 180
-date.toGMTString() // diaSemana, dd/mmm/yyyy hh:mm:ss GMT
-date.toLocaleString() // me Ex: dd/mm/yyyy hh:mm:ss
-date.toString() // me Ex: diaSeman mmm dd yyyy hh:mm:ss FMT-0300 (Horário Padrão de Brasília)
-Date.now() // Um numero grande kkk
-
-~~~
+```javascript
+new Date(); // Agora
+new Date(0); // 1/1/1970 pois é um integer então a classe lê como um unix timestamp
+const date = new Date(0);
+date.getYear(); // 1970
+date.getMonth(); // 0
+date.getDate(); // 1
+date.getDay(); // 4 ou seja quinta-feira
+date.getMinutes(); // 0
+date.getSeconds(); // 0
+date.getMilliseconds(); // 0
+date.getTimezoneOffset(); // 180
+date.toGMTString(); // diaSemana, dd/mmm/yyyy hh:mm:ss GMT
+date.toLocaleString(); // me Ex: dd/mm/yyyy hh:mm:ss
+date.toString(); // me Ex: diaSeman mmm dd yyyy hh:mm:ss FMT-0300 (Horário Padrão de Brasília)
+Date.now(); // Um numero grande kkk
+```
 
 Para alguns os _get_ existem também os sets, e para usá-los basta colocar o valor que você deseja altera, aqui alguns exemplos
 
-
-~~~javascript
-
-const date = new Date(0)
-date.setYear(2020)
-date.setMonth(7) // agosto
-date.setDate(18)
-date.setMinutes(12) 
-date.setSeconds(50)
-date.setMilliseconds(2)
-
-~~~
+```javascript
+const date = new Date(0);
+date.setYear(2020);
+date.setMonth(7); // agosto
+date.setDate(18);
+date.setMinutes(12);
+date.setSeconds(50);
+date.setMilliseconds(2);
+```
 
 Caso seu set seja maior que a quantidade normal de minutos por exemplo 60, ele irá acrescentar no próximo no caso horas e assim por diante
 
 Existe também como você pegar o valor ou alterar o valor usando UTC apenas colocando depois do set ou _get_ a palavra UTC
 
-~~~javascript
-
-
-const date = new Date(0)
-date.setUTCFullYear(2020)
-date.setUTCMonth(7) 
-date.setUTCDate(18)
-date.setUTCMinutes(12) 
-date.setUTCSeconds(50)
-date.setUTCMilliseconds(2)
-date.getUTCFullYear() 
-date.getUTCMonth() 
-date.getUTCDate() 
-date.getUTCDay() 
-date.getUTCMinutes() 
-date.getUTCSeconds() 
-
-~~~
-
+```javascript
+const date = new Date(0);
+date.setUTCFullYear(2020);
+date.setUTCMonth(7);
+date.setUTCDate(18);
+date.setUTCMinutes(12);
+date.setUTCSeconds(50);
+date.setUTCMilliseconds(2);
+date.getUTCFullYear();
+date.getUTCMonth();
+date.getUTCDate();
+date.getUTCDay();
+date.getUTCMinutes();
+date.getUTCSeconds();
+```
 
 Ufa, agora vamos para algumas funções e informações úteis na hora de se programar
 
@@ -2004,50 +2315,56 @@ Ufa, agora vamos para algumas funções e informações úteis na hora de se pro
 
 Bem o javascript tem alguns _pop-ups_ que já são prontos eles são
 
-* alert() -> uma função que recebe uma mensagem e cria um _pop-up_ 
-* confirm() -> mesma coisa que o _alert_, porém, contem dois botões de sim ou não e volta um valor _boolean_ contendo a resposta
-* prompt -> mesma coisa que o _alert_, porém, contem um _input_ e volta o valor do _input_ em uma string
+- alert() -> uma função que recebe uma mensagem e cria um _pop-up_
+- confirm() -> mesma coisa que o _alert_, porém, contem dois botões de sim ou não e volta um valor _boolean_ contendo a resposta
+- prompt -> mesma coisa que o _alert_, porém, contem um _input_ e volta o valor do _input_ em uma string
 
-~~~javascript
-
-alert("Message")
-const resp = confirm("msg") // true ou false
-const resp2 = prompt("msg") // qualquer string
-
-~~~
+```javascript
+alert("Message");
+const resp = confirm("msg"); // true ou false
+const resp2 = prompt("msg"); // qualquer string
+```
 
 Agora irei falar de algumas formas de falar dentro do console
 
-* console.log() -> escreve uma mensagem normal
-* console.warn() -> escreve uma mensagem em amarelo demonstrando perigo
-* console.error() -> escreve uma mensagem em vermelho demonstrando erro
+- console.log() -> escreve uma mensagem normal
+- console.warn() -> escreve uma mensagem em amarelo demonstrando perigo
+- console.error() -> escreve uma mensagem em vermelho demonstrando erro
+- console.table() -> desenha uma tabela quando é inserido um objeto ou lista dentro dele, caso não apenas executa o log
 
-~~~javascript
-console.log("info")
-console.warn("perigo")
-console.error("ERROOOOO")
-~~~
+```javascript
+console.log("info");
+console.warn("perigo");
+console.error("ERROOOOO");
+console.table([1, 2, 3, 4]);
+```
 
 Agora irei falar de funções que podemos utilizar para fazer o javascript dar uma dormidinha, já utilizei ele aqui mas irei re-abordá-lo
 
-* setInerval() -> recebe um função e o tempo que ele tem que demorar antes de executar e executa sem parar até você usar a função clearinterval
-* clearInterval() -> recebe um _timer_ e para de executá-lo
-* setTimeOut() -> recebe um função e o tempo que ele tem que demorar antes de executar e executa apenas uma vez
+- setInerval() -> recebe um função e o tempo que ele tem que demorar antes de executar e executa sem parar até você usar a função clearinterval
+- clearInterval() -> recebe um _timer_ e para de executá-lo
+- setTimeOut() -> recebe um função e o tempo que ele tem que demorar antes de executar e executa apenas uma vez
 
-~~~javascript
-const interval = setInterval(function (){console.log("oi")},2000) // deixa executar uns 10 segs
-clearInterval(interval)
-setTimeout(function (){console.log("oi")},2000) // deixa rolar uns 10 segs tmb observe
-~~~
+```javascript
+const interval = setInterval(function () {
+  console.log("oi");
+}, 2000); // deixa executar uns 10 segs
+clearInterval(interval);
+setTimeout(function () {
+  console.log("oi");
+}, 2000); // deixa rolar uns 10 segs tmb observe
+```
 
 Agora irei falar sobre algumas informações e funções que eu normalmente uso dentro dos meus projeto
 
-* window.location -> nele eu encontro o link que me encontro no momento e varias outras coisas
-* window.navigator.geolocation.getCurrentPosition() -> isso é uma função que pede permissão para o usuário do navegador para acessar sua posição atual. Só não funciona direito na China
-* document.getElementById() -> existe também por classe, tag e muitos outros 
-* Document.createElement() -> cria um objeto html com qualquer nome que você quiser
+- window.location -> nele eu encontro o link que me encontro no momento e varias outras coisas
+- window.navigator.geolocation.getCurrentPosition() -> isso é uma função que pede permição para o usuário do navegador para acessar sua posição atual. Só não funciona direito na China
+- document.getElementById() -> existe também por classe, tag e muitos outros
+- Document.createElement() -> cria um objeto html com qualquer nome que você quiser
 
 Essas duas funções são muiiito grandes em si, leiam sobre elas juro que elas são boas e vão te ajudar bastante caso não use Jquery!!!
+
+## 15.8 Eventos no Documento
 
 # 16. Conclusão e referência
 
@@ -2057,9 +2374,5 @@ Espero que isso ajude vocês! UM BEIJÃOOOOOO
 
 Referencias foi o site do MDN, OS CARS SÃO MT BOMSSSSSSSSSSSSSSSSSSSSSSS e um dos vários cursos que fiz na udemy [Udemy curso](https://www.udemy.com/share/1026xaAkYad11aTHg=/).
 
-Até a próxima 
+Até a próxima
 Att José Roberto
-
-
-
-
