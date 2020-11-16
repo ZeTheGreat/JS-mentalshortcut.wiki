@@ -40,7 +40,6 @@ Antes de tudo vamos nos organizar, primeiro antes de vir ver esta apostila tenha
     - 4.1.3 [Personalizados ou Custom](#413-personalizados)
   - 4.2 [Peculiaridades das Funções](#42-peculiaridades-das-funções)
 - 5. [Bibliotecas](#5-blibiotecas)
-
   - 5.1 [ReactRedux](#51-reactredux)
     - 5.1.1 [Redux](#511-redux)
       - 5.1.1.1 [Introdução ao Redux](#5111-introdução-ao-redux)
@@ -51,7 +50,6 @@ Antes de tudo vamos nos organizar, primeiro antes de vir ver esta apostila tenha
         - 5.1.1.2.4 [Extra](#51124-extra)
     - 5.1.2 [Integrando React e Redux](#512-integrando-react-e-redux)
   - 5.2 [ReactRouter](#52-reactrouter)
-
     - 5.2.1 [React-Router-Dom](#521-react-router-dom)
     - 5.2.2 [React-Router-Redux](#522-react-router-redux)
 
@@ -91,13 +89,13 @@ React então pega uma linguagem de alto nível e transforma para de baixo nível
 Algumas coisas que valem a pena ser dito são:
 
 - Programar as coisas de forma bagunçada dentro do React é meio que uma quebra no conceito da biblioteca, então é uma boa dica seguir as boas condutas na organização dos códigos e pastas!!
-- Quebrar os componentes de forma inteligente, pois lembrando, quanto mais inteligente for a sua forma de quebrar os mesmo, maior vai ser seu reaproveitamento de código!!
+- Quebrar os componentes de forma inteligente, quanto mais inteligente for a sua forma de quebrar os mesmo, maior vai ser seu reaproveitamento de código!!
 
 E para entender tudo isso vamos começar com quatro fundamentos básicos do React!
 
 ### 1.1.1 Component
 
-_Component_ é uma função ou classe que tem por finalidade criar e retornar um HTML através de JSX. Além de ser responsável por sua criação ele também é responsável por gerenciar os eventos que acontecem no html, como _click_, _focus_, _blur_ etc...
+_Component_ é uma função ou classe que tem por finalidade criar e retornar um HTML através de JSX. Além de ser responsável por sua criação ele também é responsável por gerenciar os eventos que acontecem no HTML, como _click_, _focus_, _blur_ etc...
 
 Dentro dos _component_ também podemos usar variáveis javascript em sua construção, isso será abordado melhor no futuro!
 
@@ -170,9 +168,29 @@ ReactDOM.render(<App />, document.getElementbyID("root"));
 
 ela é quem faz a renderização do _component_
 
+Existe também outra função muito importante do `ReactDOM` que é a `reactPortal`, essa função serve para caso precise invocar um componente fora do 'contexto' que ele está sendo criado
+
+Então imagine você está trabalhando em um componente dentro de diversas _tags_ e você deseja criar um componente que tem o tamanho da tela, como um _modal_, você infrentará algumas dificuldades utilizando o fluxo normal do React
+
+Pensando em evitar _bugs_ e dificuldades você pode utilizar o `createPortal` dessa forma:
+
+Primeiro no seu HTML deve criar uma `div` como a root
+
+```html
+<div id="portal"></div>
+```
+
+depois chamar em algum lugar a função `createPortal`
+
+```javascript
+ReactDOM.createPortal(<Modal />, document.getElementbyID("portal"));
+```
+
+**OBS: Isso fará mais sentido no futuro!! Não se preocupe agora**
+
 # 2. Princípios dos Componentes
 
-Dentro do React nós buscamos que algumas qualidades para todos os componentes. Essas qualidades são oque irão trazer maior performance e facilidade para mexer no seu código!
+Dentro do React nós buscamos algumas qualidades para todos os componentes. Essas qualidades são oque irão trazer maior performance e facilidade para mexer no seu código!
 
 E iremos abordá-las agora
 
@@ -237,7 +255,7 @@ Para resolvermos esse problema de configuração devemos usar um atributo dos co
 import React from "react";
 
 const CommentDetail = (props) => {
-  // recebendo props
+  // recebendo props     *
   return (
     <div className="ui container comments">
       <div className="comment">
@@ -261,11 +279,13 @@ const CommentDetail = (props) => {
 export default CommentDetail;
 ```
 
-Caso você passe apena so nome de uma propriedade sem valor ela será `true`
+Caso você passe apenas o nome de uma propriedade sem valor ela será `true`
 
 Uma nota, dentro do React podemos utilizar {chaves} para adicionar código javascript dentro do JSX
 
-Bom agora nosso componente consegue ser configurável, porém, e se eu precisar fazer algo maior? e precisar deste componente? Bom ai vamos a ultima qualidade
+Agora nosso componente consegue ser configurável, porém, e se eu precisar fazer algo maior? e precisar deste componente? 
+
+Bom ai vamos a ultima qualidade
 
 ## 2.3 Nesting
 
@@ -378,7 +398,7 @@ E também podemos ver como se passar um componente filho, que não precisa ser e
 
 Ok agora que sabemos como codar um componente vou passar sobre como fazer isso bem! Primeiro irei falar teoricamente sobre essas características e depois irei mostrar um exemplo para vocês poderem entender
 
-Essas boas práticas existem nos dois tipos de componentes funções e classes
+Essas boas práticas existem nos dois tipos de componentes funções e classes, não fique preso na sintax agora sobre _state_, componenete classe eu vou explicar depois
 
 Vamos começar entendendo a vida do componente
 
@@ -402,7 +422,7 @@ class Season extends React.Component {
       resultado = 'aproved'
     resultado = seasonConfig[resultado]
     return(
-      <p>resultado.text</p>
+      <p>{resultado.text}</p>
       <i nameClass={resultado.iconClass}></i>
     );
   }
@@ -446,15 +466,15 @@ class App extends React.Component {
   }
 
   render() {
-    return <div>this.auxRender()</div>;
+    return <div>{this.auxRender()}</div>;
   }
 }
 ReactDOM.render(<App />, document.getElementById("root"));
 ```
 
-Isso permite que você possa fazer coisas em volta desses blocos de JSX com muita mais facilidade, por exemplo imagina se você não tivesse essa função teria que muita mais dificuldade para envolver os blocos de código
+Isso permite que você possa fazer coisas em volta desses blocos de JSX com muita mais facilidade
 
-Apenas par facilitar a visualização, imagina que invés de apenas duas `div` teríamos uma cadeia gigante de JSX, teríamos que repetir tudo se não usássemos uma função para tirar a lógica do render
+Apenas para facilitar a visualização, imagina que invés de apenas duas `div` teríamos uma cadeia gigante de JSX que pode se repetir entre as duas decisões do _if_, teríamos que repetir tudo se não usássemos uma função para tirar a lógica do _render_ e envelopar exatamente oque queriamos que fosse mostrado
 
 ```javascript
 import React from "react";
@@ -484,7 +504,7 @@ Então evite ao máximo lógica de programação no `render`
 
 ### 2.5.4 Componentes Controlados
 
-Existe dentro do React um termo para objetos controlados e não controlados. A diferença entre eles é aonde a informação está alocada, no caso dos objetos controlados, a informação se encontra dentro do React, no caso dos não controlados se encontra dentro do DOM HTML
+Existe dentro do React um termo para objetos controlados e não controlados. A diferença entre eles é aonde a informação está alocada. No caso dos objetos controlados, a informação se encontra dentro do React, no caso dos não controlados se encontra dentro do DOM HTML apenas
 
 E no caso quando estamos programando no React sempre vamos querer manter os componente sobre nosso controle
 
@@ -513,7 +533,7 @@ class SearchBar extends React.Component {
 export default SearchBar;
 ```
 
-Por exemplo esse componente tem sobre seu controle a informação que está dentro do _value_ do _input_, isso faz mais simples para nós pegar o valor do componente, no caso não precisaríamos fazer uma consulta ao HTML com algum `document.querySelector()`
+Por exemplo esse componente tem sobre seu controle a informação que está dentro do _value_ do _input_, isso facilita para pegar o valor do componente, no caso não precisaríamos fazer uma consulta ao HTML com algum `document.querySelector()`
 
 um exemplo do mesmo objeto porém sem controle
 
@@ -549,7 +569,6 @@ class NumberInput extends React.Component {
 
   onFormSubmit = (event) => {
     event.preventDefault();
-    console.log(this);
 
     this.props.onSubmitInput(this.state.term);
   };
@@ -572,7 +591,6 @@ class NumberInput extends React.Component {
 
 const List = (props) => {
   const numbers = props.numbers.map((number) => {
-    console.log(number);
     return <p key={number}>{number}</p>;
   });
   return <div className="image-list">{numbers}</div>;
@@ -605,11 +623,11 @@ ReactDOM.render(<App />, document.querySelector("#root"));
 
 # 3. Classe React
 
-Até agora vimos os componentes apenas no formato de funções, com nosso conhecimento até agora somos muito limitados no quesito de alteração de conteúdo, por exemplo, se fosse necessário mudar algo escrito em um componente depois de tantos segundos, como faríamos isso??
+Vimos na maior parte até agora componentes de funções e poucas classes, porém, as funções são "limitadas" perante as classes existem diversas funcionalidades que as classes tem, como _state_, _life events_ etc...
 
 Dentro do React hoje em dia podemos fazer isso tanto por funções usando o sistemas de _hook_, porém, é mais fácil nós começarmos pela alteração feita pela classe
 
-Porém antes de abordarmos diretamente o conteúdo sobre alteração de estado vamos falar antes sobre os princípios básicos de uma classe
+Porém antes de abordarmos diretamente o conteúdo sobre as funcionalidades da classe vamos falar antes sobre os princípios básicos de uma classe
 
 ## 3.1 Os Princípios Sobre Classe
 
@@ -671,12 +689,17 @@ import React from "react";
 import ReactDOM from "react-dom";
 
 class App extends React.Component {
-  state = { sec: 0 }; // Podemos criar o state assim também
+  state = { sec: 0 , interval= false}; // Podemos criar o state assim também
   // Babel faz o constructor automáticamente para nós
   componentDidMount() {
-    setInterval(() => {
+    const interval = setInterval(() => {
       this.setState({ sec: this.state.sec + 1 });
     }, 1000);
+    this.setState({interval})
+  }
+
+  componentWillUnmount(){
+    clearInterval(this.state.interval)
   }
 
   render() {
@@ -688,7 +711,7 @@ ReactDOM.render(<App />, document.getElementById("root"));
 
 De acordo com as boas práticas devemos seguir essa sequência, não vai alterar o funcionamento muitas vezes, porém, mantem o código organizado
 
-Existem outros pontos da vida de um componente mas irei entrar neles depois, mas só para deixar aqui
+Existem outros pontos da vida de um componente eles não são muito utilizados, mas só para deixar aqui eles aqui caso algum dia você precise já sabe o básico ou pelo menos o nome
 
 - shouldComponentUpdate
 - getDevidedStateFromProps
@@ -696,15 +719,19 @@ Existem outros pontos da vida de um componente mas irei entrar neles depois, mas
 
 ## 3.3 Passando Informações
 
-Agora gostaria de fazer uma enfase sobre como funciona a forma mais simples de se passar informação de um componente pai para um filho
+Existe duas formas que eu conheço que se passa informação de um componente pai para o filho, `props` ou `context`
 
-Se você já ta entendendo React vai perceber que estou falando da parte do componente ser configurável, e agora vou explicar um pouco mais sobre esse _flow_
+Agora gostaria de fazer uma enfase sobre a forma mais simples de se passar informação de um componente pai para um filho `props`
+
+### 3.3.1 Props
+
+Se você já ta entendendo React, vai perceber que estou falando sobre a configuração do componente, a que sitei antes no capítulo [Configurable](#21-configurable)
 
 É bem simples passar a informação de um componente pai para o filho
 
 ```javascript
 import React from "react";
-
+// Pegando as informações passadas no componenete pai
 const ComponentChildren = (props) => {
   return <div>{props.info + props.info2}</div>;
 };
@@ -713,6 +740,7 @@ class ComponentFather extends React.Component {
   render() {
     return (
       <div>
+        {/** Inserindo as  informações para o componenete filho**/}
         <ComponentChildren info="val1" info2="val2" />
       </div>
     );
@@ -722,7 +750,7 @@ class ComponentFather extends React.Component {
 
 Mas e para passar de filho para pai? Ai as coisas podem começar a ser um pouco mais desafiadoras
 
-Um exemplo é fazermos isso através de _handlers_, basicamente criar uma função no componente pai e passar a referência da função para o filho e passar como input da função os valores do filho
+Um exemplo é fazermos isso através de _handlers_, basicamente criar uma função no componente pai e passar a referência da função para o filho e passar como input da função os valores do filho para o pai
 
 ```javascript
 import React from "react";
@@ -768,11 +796,92 @@ class SearchBar extends React.Component {
 }
 ```
 
-Neste exemplo podemos ver que no componente pai ou `App` eu passo a edentação da função criada nele chamada `onSearchSubmit` e dentro do filho recebo e coloco ela dentro do _form submit_, então toda vez que o botão disparar o _submit_ do _form_ essa função será chamada e disparada dentro do componente pai. Oque pode possibilitar um mundo todo de interações, como por exemplo um _dropdown_ que muda a cor de um objeto, um _input_ trocar o texto de algum paragrafo, executar uma pesquisa em uma lista etc...
+Neste exemplo podemos ver que no componente pai ou `App` é passado a indentação da função `onSearchSubmit` e dentro do filho recebo e coloco ela dentro do _form submit_, então toda vez que o botão disparar o _submit_ do _form_ essa função será chamada e disparada dentro do componente pai. O valor vai viajar de um componente para o outro através do _input_ do valor na função
+
+### 3.3.2 Context
+
+Dentro do React de forma nativa nós podemos passar qualquer informaçao de um componente pai para qualquer componente filho através do _context_, quando eu digo qualquer componente filho eu quero dizer que, tanto os filhos diretos quantos o "netos" podem ser acessados
+
+Pelo formato do Contexto você pode passar informações através de um valor _default_ ou por um componente chamado `Provider` e pode receber por dois jeitos também, por `this.context` e `Consumer`
+
+O primeiro passo para utilizar o contexto é criar-lo
+
+```javascript
+import React from 'react';
+
+const Context = React.createContext('english');
+
+export default Context
+
+```
+
+Com esse código estamos criando nosso contexto e colocando ele como valor inicial de `'english'`
+
+Tambem podemos criar uma classe que utiliza o contexto e devolve seu componente filho envelopado pelo contexto do pai
+
+
+```javascript
+export class LanguageStore extends React.Component {
+  state = {language : 'english'};
+
+  onLanguageChange = language => {
+    this.setState({ language });
+  };
+
+  render() {
+    return (
+      <Context.Provider
+        value={{ ...this.state, onLanguageChange: this.onLanguageChange }}
+      >
+        {this.props.children}
+      </Context.Provider>
+    );
+  }
+}
+```
+
+Por exemplo, nessa classe nós recebemos do `props` um componente filho e o envelopamos em um Context.Provider, isso irá passar para o componente filho o valor que estiver dentro da propriedad `value` do `Context.Provider`
+
+Mas e agora que colocamos este valor, como podemos retirar??
+
+Bom caso você utiliza apenas um contexto você pode utilizar dentro do `this` a propriedade `context`
+
+```javascript
+this.context.prop
+```
+
+Agora caso exista mais de um contexto ai tera que usar o `Comsumer`
+
+```javascript
+import React from 'react';
+import LanguageContext from '../contexts/LanguageContext';
+import ColorContext from '../contexts/ColorContext';
+
+class Button extends React.Component {
+  renderSubmit(language) {
+    return language === 'english' ? 'Submit' : 'Voorleggen';
+  }
+
+  render() {
+    return (
+      <button className={`ui button`}>
+        <LanguageContext.Consumer>
+          {({ language }) => this.renderSubmit(language)}
+        </LanguageContext.Consumer>
+      </button>
+    );
+  }
+}
+
+export default Button;
+
+```
+
+Contexto não é muito utilizado no React devido a existencia de uma ferramenta muito mais completa e facil de usar chamada Redux, irei abordala mais a frente na apostila então apenas tenha noção que existe contexto
 
 ## 3.4 Reference
 
-Quando queremos usar referência nos objetos do HTML podemos utilizar uma função do React chamada 'createRef', isto cria a possibilidade de utilizar o _hook_ do HTML "diferente do _hook_ do React" dentro do componente e acessar as suas propriedades dentro do HTML como altura, largura, visibilidade, se já foi carregado etc...
+Quando queremos usar referência nos objetos do HTML podemos utilizar uma função do React chamada 'createRef', isto cria um _link_ do React para o HTML, assim criando dentro do componente uma forma de acessar as propriedades da _tag_ gerada dentro do HTML como altura, largura, visibilidade, se já foi carregado etc...
 
 **OBS: não use ele como prioridade para criar _listeners_**
 
@@ -815,15 +924,13 @@ Agora que passamos pelo básico do formato componente por classe irei abordar o 
 
 Como eu disse, antigamente as funções eram bem mais limitas do que as classes, porém, hoje em dia com os _hooks_ podemos utilizar funções como _state_, _ref_ e muitas outras funções das classes nas funções
 
-Uma coisa que vale a pena falar é que não existe um uma forma de se programar melhor que a outra, é tudo questão de gosto e particularidade do projeto. Por exemplo a funções podem ser mais rápidas, porém, as classes são mais organizadas
+Uma coisa que vale a pena falar é que não existe um uma forma de se programar melhor que a outra, é tudo questão de gosto e particularidade do projeto. Por exemplo a funções podem ser mais rápidas de escrever, porém, as classes são mais organizadas
 
 Chega de enrolação bora paras as funções!!
 
 # 4. Function Hooks
 
-Dentro do React existe um sistema chamado _Hook_, o mesmo da a possibilidade de componentes funções terem as mesmas funções que os componentes classe
-
-Oque da como produto uma forma totalmente diferente de se criar componentes
+Dentro do React existe um sistema chamado _Hook_, o mesmo da a possibilidade de componentes funções terem as mesmas funções que os componentes classe oque da como produto uma forma totalmente diferente de se criar componentes
 
 ## 4.1 Os Hooks
 
@@ -835,15 +942,15 @@ Dentro dos primitivos existem os mais utilizados, e alguns que são para casos b
 
 ### 4.1.1 Primitivos Principais
 
-São os _hooks_ mais básicos e que são normalmente mais presentes nos
+São os _hooks_ mais básicos e que são normalmente mais presentes nos códigos
 
 Agora vamos entrar no detalhe sobre cada um dos primitivos
 
 #### 4.1.1.1 useState
 
-Este _hook_ quando instanciado recebe em sua função um valor que será o valor inicial e prove uma lista contendo dois valores, o primeiro uma referência para o valor inicial e o segundo uma referência para uma função que altera o valor da primeira
+Este _hook_ quando instanciado recebe em sua função um valor que será o inicial. Ao mesmo tempo provê uma lista contendo dois valores, o primeiro uma referência para o valor inicial e o segundo uma referência para uma função que altera o valor da primeira
 
-Quando o segundo valor é executado o componente será _re-reload_, vamos ao exemplo
+Quando o segundo valor é executado o componente será redenrizado novamente, vamos ao exemplo
 
 ```javascript
 import React, { useState } from "react";
@@ -861,7 +968,7 @@ function Counter({ initialCount }) {
 }
 ```
 
-Apenas um parentese diferente do _state_ da classe o da _hook_ não faz o _merge_ automático de um objeto
+Apenas um parentese diferente do _state_ da classe o do _hook_ não faz o _merge_ automático de um objeto
 
 A solução é fazer o merge através de uma função ou usar o reducer
 
@@ -892,28 +999,29 @@ O segundo valor pode ser três valores:
 - [val1, val2] -> executará a função quando o componente for renderizado e todas as vezes que as variáveis passadas na lista forem alteradas
 - [] -> executará a função apenas quando o componente renderizar
 
-A função do primeiro valor pode retornar outra função que nós denominamos de _cleaner_, essa função serve para caso você precise limpar algo entre um _effect_ e outro. O funcionamento dos ciclos é dado em 3 passos:
+A função do primeiro valor pode retornar outra função que nós denominamos de _cleaner_, essa função serve para caso você precise limpar algo entre um _effect_ e outro. O funcionamento dos ciclos é dado em 4 passos:
 
 - _Effect_ é chamado e executa o código
 - O _return_ é execudado na função e retorna a função _cleaner_
 - A função _cleaner_ fica salva esperando a próxima execução do _effect_
 - Quando o _effect_ vai ser disparado, antes é executado o _cleaner_
 
-Outro ponto sobre o primeiro valor é que o mesmo não pode ser uma função `async`, porém, pode passar uma função que contem uma função `async` e chamala, ou uma IIFE asincrona ou utilizar _promise_
+Outro ponto sobre o primeiro valor é que o mesmo não pode ser uma função `async`, porém, pode passar uma função que contem uma função `async` e chama-la, ou uma IIFE asincrona ou utilizar _promise_
 
 Por exemplo imagina um componente `Search` que demonstra uma lista com o resultado da pesquisa de um _input_, e o mesmo tem um _hook_ de `useState` que controla o valor. Temos outro _hook_ da mesma natureza, que por sua vez, controla o resultado da pesquisa. Como iriámos efetuar a pesquisa em si?
 
-Primeiro iriamos chamar o `useEffect`, passando as duas variáveis variáveis.
+Primeiro iriamos chamar o `useEffect`, passando as duas variáveis.
 
 A primeira seria uma função normal ou _arrow function_ que fará um _get_ em outra página contendo as informações da pesquisa
 
-O segundo valor será uma lista contendo o valor de um _hook_ de `useState` que será o valor que que queremos pesquisar, que iria dentro do get
+O segundo valor será uma lista contendo o valor de um _hook_ de `useState` que será o valor que que queremos pesquisar, que iria dentro do get o _input_
 
 Quando o valor da variável que passamos for alterada essa função será chamada e irá utilizar outro _hook_ de `useState` entregando o resultado do _get_ e renderizando novamente o componente
 
 ```javascript
 //aqui estão as três formas que falei sobre
 //sincronizar as funções dentro do useEffect
+// term é o valor do input
 
 // Criando uma função asyncrona
 useEffect(() => {
@@ -1032,6 +1140,8 @@ export default () => {
 
 Perceba que o _input_ altera o valor do _hook_ `term`, ao alterar o primeiro `useEffect` da um tempo de 1 segundo de espera para realizar a troca para a segundo _hook_ de _state_, que este por sua vez quando é alterado puxa um segundo _hook_ de _effect_ que faz a pesquisa dos valores com _get_ numa API do Wikipédia volta o valor e chama uma renderização do componente
 
+Caso queira estilo coloque o CDN do semantic-ui
+
 #### 4.1.1.3 useContext
 
 ### 4.1.2 Primitivos Adicionais
@@ -1077,9 +1187,11 @@ function TextInputFocus() {
 
 #### 4.1.2.7 useMemo
 
+Caso eu não tenha explicado algum _hook_ você pode conferir na [própria páginas deles](https://reactjs.org/docs/hooks-reference.html)
+
 ### 4.1.3 Personalizados
 
-Já o _hook_ Personalizao não se trata de uma função já programada, se trata sobre criar um _hook_ específico para a aplicação
+Já o _hook_ personalizao não se trata de uma função já programada, se trata sobre criar um _hook_ específico para a aplicação
 
 Todo _hook_ personalizado tem pelo menos um _hook_ primitivo
 
@@ -1087,11 +1199,11 @@ Todo _hook_ personalizado tem pelo menos um _hook_ primitivo
 
 Para criar seus _hooks_ personalizados requer um pouco de prática, pois, tem que se entender sobre os propósitos e fluxos de uma aplicação. Eu fiz um curso muito bom, inclusive o qual eu uso como principal inspiração para essa apostila aonde eu aprendi os quatros passos para se criar um _custom hook_
 
-Apenas para esclarecer o link do curso estará no final do texto e eu darei minha cara aos quatros passos
+Apenas para esclarecer o link do curso estará no final do texto. Agora eu darei meu jeito aos quatros passos
 
 - Primeiro passo é identificar qual é o propósito do seu código, entender oque ele tem que fazer, e separar eles por pequenos propósitos
 - Segundo é identificar quais são os _inputs_ desses códigos já separados
-- Depois Verificar o processo e identificar os _outputs_
+- Depois verificar o processo e identificar os _outputs_
 - E por último devemos separar os códigos em funções e verificar se os _inputs_ e _outpus_ são os mesmos
 
 Só lembrando que os _custom hooks_ devem focar na quantidade menor possível de propósito, para que seja mais facil de reutilizá-los
@@ -1133,7 +1245,7 @@ Bom agora que passamos pelo _hook_ vamos falar sobre a sintaxe, quem foi esperto
 
 Os componentes funções diferentemente dos de classes, tem um contexto diferente, devido a exatamente ao fato de serem funções
 
-Isso gera um problema, pois não podemos lincar direto a função no HTML, pois se não ele irá executar de uma vez quando o JSX for criado
+Isso gera um problema, pois não podemos criar _link_ direto a função no HTML, pois se não ele irá executar de uma vez quando o JSX for criado
 
 A forma de resolver é envelopando as funções em uma _arrow function_, pois assim a mesma irá rodar na criação do JSX entregando função que você deseja no JSX
 
@@ -1322,8 +1434,8 @@ Já Aqui temos dois `reducers`, que receberam as _actions_, os mesmos seguem alg
 
 - Não retornar `undefined`
 - Todo `reducer` recebe o valor do estado atual como primeiro valor da função, sendo a primeira vez que ele executa o valor vem como `undefined`, por isso sempre temos que colocar um valor padrão, para não dar erro na primeira regra
-- Não sair do contexto da função, seja _request_ ou um `document.selectQuery` etc...
-- não altera o valor do `reducer` "O primeiro valor da função", isso é uma regra pois dentro do Redux ele faz uma comparação dentro de seu código, que é caso o valor anterior for igual ao novo ele não alterará nada. Então é de extrema importância que você crie um valor novo toda vez que executar a alteração no `reducer`, caso não faça no futuro integrando com React você não atualizará o seu componente
+- Não sair do contexto da função, ou seja _request_ ou um `document.selectQuery` etc...
+- Não altera o valor do `reducer` "O primeiro valor da função", isso é uma regra pois dentro do Redux ele faz uma comparação dentro de seu código, que é caso o valor anterior for igual ao novo ele não alterará nada. Então é de extrema importância que você crie um valor novo toda vez que executar a alteração no `reducer`, caso não faça o Redux não perceberá sua alteração quando oo valor do `reducer` for uma variável de referência
 
 Ai rodamos uma função do Redux chamada `combineReducer` para unir os `reducers` em um único e colocar dentro do _store_
 
@@ -1340,13 +1452,19 @@ store.dispatch(createWithDraw("José", 200));
 store.dispatch(createDeposit("Bea", 500));
 ```
 
-E nas ultimas linha é quando ocorre realmente aquele ciclo que eu descrevi
+E nas ultimas linha é quando ocorre realmente aquele ciclo que eu descrevi, oque seria:
+
+- `createClient` ou qualquer _action creator_
+- _action_ criada
+- _dispatch_ da action para o `reducer`
+- `reducer` recebe a ação e executa seu código
+- _store_ é alterado
 
 ##### 5.1.1.2.4 Extra Reducer
 
 Nesta área gostaria de aprofundar um pouco no `reducer`, para deixar mais claro oque eu descrevi antes
 
-Então por exemplo se você realizar um `reducer` assim
+Então por exemplo se você realizar um `reducer` assim:
 
 ```javascript
 const reducerExemplo = (valorDoReducer, action) => {
@@ -1357,7 +1475,7 @@ const reducerExemplo = (valorDoReducer, action) => {
 
 O Redux não irá avisar o React que ocorreu uma mudança, pois o `valorDoReducer` continua o mesmo!!
 
-Caso esteja confuso é so verificar na apostila de Javascript sobre as variáveis de referência ou pesquisar no Google
+Caso esteja confuso é so verificar na [apostila de Javascript](https://github.com/ZeTheGreat/JS-mentalshortcut/wiki/JavaScript) sobre as variáveis de referência ou pesquisar no Google
 
 caso queira ver a parte do código que eu comentei a cima está em src/combineReducer dentro do repositório no final do arquivo, irei destacálo aqui
 
@@ -1416,14 +1534,14 @@ Primeiro, o Redux precisa que você centralize as informações para seu funcion
 
 O `Provider` recebe como parâmetro o objeto do Redux chamado `store` aonde nós centralizamos os dados. E como filho recebe o componente aonde queremos centralizar as informações da nossa aplicação muitas vezes o próprio `App`
 
-E para poder transitar os dados do componente `Provider` para todos os componentes filhos é necessário envolver os mesmos com o componente `Connect`
+E para poder transitar os dados do componente `Provider` para todos os componentes filhos é necessário envolver os mesmos com a função `connect`
 
 Agora vamos a sintaxe para entender melhor!
 
-Por exemplo imagina queremos uma aplicação que contem musicas, e quando o
+Por exemplo imagina queremos uma aplicação que contêm musicas, e quando o
 usuário escolhe uma música aparece ela maior do lado com informações
 
-Bom primeiro vamos criar a unica ação que é selecionar música
+Bom primeiro vamos criar a única ação que é selecionar música
 
 ```javascript
 // Action creator
@@ -1505,7 +1623,7 @@ de ser o arquivo `SongList` é exportado o resultado da linha maluca de _export_
 
 Vamo lá explicar essa linha
 
-A primeira coisa que acontece nessa linha é a função `connect` ela recebe duas variáveis a primeira é uma função que pega os dados do `state` e passa para o `props`, esse funcionamento e interno do ReactRedux, essa função receberá dois valores da biblioteca, a primeira o `state` do componente `connect` que está envelopando seu componente, e o segundo é o `ownProps`, neste caso eu não utilizo, porém é importante saber que caso precise, pode utilizar o valor dentro desta função
+A primeira coisa que acontece nessa linha é a função `connect` ela recebe duas variáveis a primeira é uma função que pega os dados do `state` e passa para o `props` do componente, esse funcionamento é interno do ReactRedux, essa função receberá dois valores da biblioteca, a primeira o `state` do componente `connect` que está envelopando seu componente, e o segundo é o `ownProps` ou o `props` do componente envelopado, neste caso eu não utilizo, porém é importante saber que caso precise, pode utilizar o valor dentro desta função
 
 O segundo é um objeto que contem as ações. Se você passar o segundo valor não vai precisar utilizar o dispatch, como neste exemplo
 
@@ -1604,7 +1722,7 @@ const x = async () => {
   return await y.get();
 };
 
-// Oque o computador lê
+// Oque o computador lê e esse aqui está indentado!
 
 ("use strict");
 
@@ -1715,8 +1833,8 @@ isso deixaria o _flow_ na nossa aplicação assim
 - 1 Comoponente é renderizado
 - 2 Componente executa seu ciclo `componentDidMount` ou `useEffect` aonde estará o _action creator_
 - 3 Dentro do _action creator_ é feito o ação que devolve uma função
-- 4 Ação vai para o _dispatch_ e é mandada para o Redux_thun
-- 5 Dentro do Redux*thunk é verificado o \_type* e no caso da função executado a mesma
+- 4 Ação vai para o _dispatch_ e é mandada para o Redux_thunk
+- 5 Dentro do Redux_thunk é verificado o _type_ e no caso da função executado a mesma
 - 6 A função retorna uma ação que já vai para o _dispatch_ automáticamente
 - 7 Em seguida vai para os `reducers`, aonde muda o _state_/_store_
 - 8 Com a mudança do _state_ o componente se _rerender_ terminando o ciclo
@@ -1743,6 +1861,227 @@ export const fetchUser = (id) => async (dispatch) => {
 
 Só lembrando essa _action creator_ seria disparada automaticamente no modelo de `connect` que mostrei anteriormente, e retornaria ao dispatch uma função, essa função iria para o _middleware_ que executaria ela, e mandaria no final o _dispatch_ novamente de um objeto completo!
 
+### 5.1.4 ReduxForm
+
+É uma biblioteca que auxilia a utilização do Redux dentro de formulários, através da automação da função `stateMaptoProps`, `actionCreators` e `reducers`
+
+Dentro dessa ferramenta existe vários tipos de _form_, [caso queira ver aqui está o link do site](https://redux-form.com/), depois de acessar é so ir na parte de _examples_ é a unica parte que me ajudou no site kkk
+
+Caso você não consiga ter acesso aos exemplos você pode voltar a versão do ReduxForm na URL por exemplo para a que [funciona no meu dia presente 8.2.2](https://redux-form.com/8.2.2/examples/)
+
+Claro que eu irei passar uma vez com vocês o básico, mas caso queiram entrar mais afundo está o link ai a disposição de vocês
+
+**OBS: Olhem o _Wizard form_ ele é super interessantes para se aprender**
+
+#### 5.1.4.1 Exemplo de ReduxForm
+
+Como dito anteriormente o ReduxForm já disponibiliza algumas partes tais como o `reducer` então no seu arquivo aonde você executa o `combineReducers`, função do Redux para unificar os `reducers` para criar um store, basta voce importa-lo e adicionalo
+
+```javascript
+import { combineReducers } from "redux";
+import { reducer as formReducer } from "redux-form";
+import authReducer from "./authReducer";
+
+export default combineReducers({
+  auth: authReducer,
+  form: formReducer,
+});
+```
+
+Após configurar seu `reducer` vamos ao componente, que por sua vez usará duas variáveis do ReduxForm, `Field` que é um componente para mapear os _inputs_ do _form_ e `reduxForm` que é uma função parecida com o `connect` do Redux
+
+Bom por partes, vamos começar com o `Field` o qual é um componente sem nenhum JSX ou HTML dentro dele, é apenas uma forma de ligar os dados do Redux com um _input_
+
+Então você deve passar um `component` para ser rendereizado, além de um nome para identificar dentro do `reducer`. Você também pode passar qualquer variável dentro dele, as variáveis irão para o componente filho
+
+Agora vamos entender oque acontece dentro do componente filho do `Field`!
+
+Dentro do componente é passado pelo menos duas variáveis:
+
+- `input`-> que contem os valores da _tag_ para fazer o sistema controlado de informação do React que eu já comentei no começo das aulas e as funções de alteração do objeto, como `onFocusChange`, `onClick` etc..
+- `meta`-> já essa variável virá os valores de erro, um dicionário grande que contem várias informações de erro
+- pode vir mais variáveis porém elas tem que ser colocadas dentro do `Field` como eu disse antes
+
+Então por exemplo, um componente _input_ utilizando `Field`
+
+```javascript
+renderInput = ({ input, label, meta }) => {
+  const className = `field ${meta.error && meta.touched ? "error" : ""}`;
+  return (
+    <div className={className}>
+      <label>{label}</label>
+      <input {...input} autoComplete="off" />
+      {this.renderError(meta)}
+    </div>
+  );
+};
+
+<Field name="title" component={this.renderInput} label="Enter Title" />;
+```
+
+Como pode ver temos uma função que volta um JSX, ela é passada dentro do `Field` como componente filho, outro valor que é colocado no campo é o nome, como dito antes ele é importante para mapear dentro do `reducer`, e o ultimo valor é uma variável solta para facilitar o uso do _input_
+
+Agora já dentro da função podemos observar na primeira linha que é feito uma verificação no `meta` para observa o status do _input_ com `meta.touched` e se tem erro `meta-erro` caso tenha é adiciona na classe do _input_ um estilo de erro
+
+Como dito antes também o `input` recebido pela função é o valor para fazer a _tracking_ do valor sem precisar acessar o _front_
+
+E pronto isso básicamente é a funcionalidade do `Field`!
+
+Agora gostaria de falar sobre o `reduxForm`!
+
+Esta função `reduxForm` tem como objetivo conectar o Componente criado com o Redux, além de adicionar algumas outras funcionalidades, como por exemplo:
+
+- validar-> esta função do `reduxForm` serve para podermos utilizar aquele objeto antes citado, o `meta`. Essa função vai receber um objeto contendo todos os `Field` do componente e retornará um objeto com as mesmas chaves contendo os erros do seu _form_
+- nomear o _form_-> ele recebe uma _string_ e nomea o componenete dentro de seu sistema, seria também conhecido como o nome do `reducer`, porque cada `form` é um `reducer`
+
+Quando se utiliza o `reduxForm` dentro do `props` além das informações do Redux, também é passado um `handleSubmit`, ele tem algumas funções tais como:
+
+- faz o papel do `ev.preventDefault` para não recarregar a page
+
+- Passa um objeto contendo todos os valores do _form_ para dentro da função que ele é _handler_
+
+Vou agora dar um exemplo completo de um componente que utilizaria o ReduxForm
+
+```javascript
+import React from "react";
+import { Field, reduxForm } from "redux-form";
+
+class StreamCreate extends React.Component {
+  renderError({ error, touched }) {
+    if (touched && error) {
+      return (
+        <div className="ui error message">
+          <div className="header">{error}</div>
+        </div>
+      );
+    }
+  }
+
+  renderInput = ({ input, label, meta }) => {
+    const className = `field ${meta.error && meta.touched ? "error" : ""}`;
+    return (
+      <div className={className}>
+        <label>{label}</label>
+        <input {...input} autoComplete="off" />
+        {this.renderError(meta)}
+      </div>
+    );
+  };
+
+  onSubmit(formValues) {
+    console.log(formValues);
+  }
+
+  render() {
+    return (
+      <form
+        onSubmit={this.props.handleSubmit(this.onSubmit)}
+        className="ui form error"
+      >
+        <Field name="title" component={this.renderInput} label="Enter Title" />
+        <Field
+          name="description"
+          component={this.renderInput}
+          label="Enter Description"
+        />
+        <button className="ui button primary">Submit</button>
+      </form>
+    );
+  }
+}
+
+const validate = (formValues) => {
+  const errors = {};
+
+  if (!formValues.title) {
+    errors.title = "You must enter a title";
+  }
+
+  if (!formValues.description) {
+    errors.description = "You must enter a description";
+  }
+
+  return errors;
+};
+
+export default reduxForm({
+  form: "streamCreate",
+  validate: validate, // ou validate
+})(StreamCreate);
+```
+
+Então vamos a explicação, esse é um componente que tem a funcionalidade ser um _form_ para criar _streams_
+
+Ele tem duas funções que devolvem JSX, a primeira `renderErro` ela é chamada dentro da segunda `renderInput` e tem como funcionalidade apenas gerar uma mensagem de erro que estará dentro de `meta`
+
+Já a segunda função é a responsável por criar os _inputs_, ela também verifica se tem erro
+
+A próxima função é o _submit_ do _form_, ele no caso é só um `console.log()`
+
+Depois temos o render do componente, perceba o `handleSubmit` dentro de `props` recebendo a função de _submit_
+
+Continue olhando e veja os campos `Field` recebendo a função de criar _input_
+
+Depois saindo já do componente temos a função que faz a validação, ela é passada dentro do `reduxForm`
+
+Esse componente será renderizado toda vez que ocorre uma mudança no _store_
+
+Existe uma coisa importante sobre o `reduxForm` que é o `initialValues` que se pode configurar através da chamada do componenete. Por exemplo, podemos um dia precisar que o `Field` com `name` de _title_ algum dia começe com um texto padrão de 'Insira seu texto'. Isso provavelmente irá acontecer quando se cria um _form_ para _edit_, aonde os valores do objetos são carregados no _input_
+
+O funcionamento é simples, sendo apenas passado como um objeto aonde a chave é nome do `Field` e o valor o valor do _input_
+
+Então no caso do componente assima nós iriamos chamalo utilizando:
+
+```javascript
+
+  const description = 'Escreva uma descrição'
+  <StreamCreate
+    initialValues={{title:'De um titulo', description:description}}
+    onSubmit={this.onSubmit}
+  />
+
+```
+
+E é isso _guys_ esse é o basico de ReduxForm!!
+
+### 5.1.5 Redux Dev Tols
+
+Existe uma extenção do Chorme que coloca um _compose_ dentro de toda página, a mesma pode ser acessada pelo nome `window.__Redux_Devtools_extension_compose__`, essa variável quando imbutida no seu código junto com a extenção no navegador permite você verificar seu _store_ de forma facilitada, tendo acesso aos passos, valores finais e muita outras coisas
+
+Permite até mesmo _debug_ de seu Redux, apenas nescessitando colocar no final da URL
+
+    ?debug_session=<someString>
+
+A String apenas será uma forma de diferenciar sua _session_ de _debug_
+
+Para colocar este _compose_ é muito simples basta ir aonde você cria seu _store_ e realizar essas linhas de código
+
+```javascript
+import React from "react";
+import ReactDOM from "react-dom";
+import { Provider } from "react-redux";
+import { applyMiddleware, createStore, compose } from "redux";
+
+import App from "./components/App";
+import reducers from "./reducers";
+
+const composeEnchancers =
+  window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+
+const store = createStore(reducers, composeEnchancers(applyMiddleware()));
+
+ReactDOM.render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+  document.querySelector("#root")
+);
+```
+
+Se você perceber o _compose_ pode ser o normal do Redux ou o do aplicativo, depende se o valor estará ou não inbutido dentor do objeto _window_ pela exteção do Chorme
+
+Apenas comentando que o _compose_ precisa adicionar algum _middleware_ então, caso não tenha nenhum apenas coloque a função vazia
+
 ## 5.2 ReactRouter
 
 Bom agoras vamos para biblioteca que ajuda a lidarmos com a navegação entre as páginas de uma aplicação React
@@ -1768,9 +2107,11 @@ agora vamos aos tipos de _router_
 
 depois que você escolhe qual tipo de _router_, deve-se criar as _route_ elas recebem na maioria das vezes três argumentos,
 
-- _path_ => em que URL essa rota irá ficar visível ele deve aparecer
+- _path_ => em que URL essa rota irá ficar visível ele deve aparecer, dentrro dela podemos criar variáveis com a utilização do `:nomeVar`, então qualquer variação após aquele caminho irá para essa rota e as variáveis serão passadas ao componente pelo `props`
 - _exact_ => essa é uma flag para dizer se o _path_ é exato, caso não seja ele aparecera de forma _eager_
 - _component_ => qual componente deve ser mostrado
+
+**OBS: Caso seja nescessário a apresentação de uma página por rota, pode se utilizar de um componente chamado `Switch`**
 
 Caso não tenha claro, vou exemplificar com código
 
@@ -1784,7 +2125,7 @@ Caso não tenha claro, vou exemplificar com código
     todos os path que tem a barra inicial
     <Route path="/" exact component={StreamList} />
     <Route path="/streams/create" exact component={StreamCreate} />
-    <Route path="/streams/edit" exact component={StreamEdit} />
+    <Route path="/streams/edit/:howClass/:id" exact component={StreamEdit} />
     <Route path="/streams/delete" exact component={StreamDelete} />
     <Route path="/streams/show" exact component={StreamShow} />
   </div>
@@ -1797,4 +2138,10 @@ Isso ocorre pois tudo é centralizado em arquivos na hora que o Babel compila o 
 
 **ENTÃO TOME MUITO CUIDADO EM FICAR RECARREGANDO UMA APLICAÇÃO REACT!!!!**
 
-### 5.2.2 React-Router-Redux
+Agora adentrando um pouco mais nas funcionalidades do `Router`, iremos falar rsobre alguns valores que são inseridos dentro do componente que é envolpado pelo componente `Route`
+
+Quando o componente é passado como propriedade para o `Route` ele irá receber dentro de seu `props` um objeto contendo várias informações úteis para navegação. Dentro do objeto tem várias propriedades mas as duas que eu mais utilizo são `match` e `history`, que por sua vez, tem as informações da página atual como `path`, `url` e `args` da URL e o historico de páginas que foi visitado
+
+No cado do `match` lembra que falei anteriormente sobre a as variáveis de URL? Então aqui que elas serão dispachadas
+
+Outra funcionalidade `history` é a "navegação programada", ou seja, caso precisemos redicericonar alguem, para alguma página específica após alguma ação, podemos utilizar simplismente a `history.push('/url')` e pronto, usuário redirecionado sem uso de _reload_
