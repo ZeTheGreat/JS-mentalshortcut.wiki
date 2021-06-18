@@ -75,10 +75,11 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
   - 12.1 [Herança classe objeto](#121-herança-classe-objeto)
   - 12.2 [Herança classe classe](#122-herança-classe-classe)
 - 13. [Sync](#13-sync)
-  - 13.1 [Promisse](#131-promisse)
+  - 13.1 [Promise](#131-promise)
   - 13.2 [Sync Await](#132-sync-await)
-  - 13.3 [XMLHTTPREQUEST](#133-xmlhttprequest)
-  - 13.4 [fetch](#134-fetch)
+  - 13.3 [Funções úteis](#133-funções-úteis)
+  - 13.4 [XMLHTTPREQUEST](#134-xmlhttprequest)
+  - 13.5 [fetch](#135-fetch)
 - 14. [Regex](#14-regex)
   - 14.1 [Base](#141-base)
   - 14.2 [Keywords](#142-keywords)
@@ -86,15 +87,20 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
   - 14.4 [Flags](#144-flags)
   - 14.5 [Retrovisor](#145-retrovisor)
   - 14.6 [Lookarround](#146-lookarround)
+  - 14.7 [Exemplos](#147-exemplos)
 - 15. [Dicas](#15-dicas)
   - 15.1 [String](#151-string)
   - 15.2 [Math & Number](#152-math--number)
   - 15.3 [Array](#153-array)
   - 15.4 [Object](#154-object)
-  - 15.5 [Desestruturação](#155-desestruturação)
-  - 15.6 [Date](#156-date)
-  - 15.7 [Utilidades do javascript](#157-utilidades-do-javascript)
-  - 15.8 [Eventos no Documento](#158-eventos-no-documento)
+  - 15.5 [Proxy](#155-proxy)
+  - 15.6 [Desestruturação](#156-desestruturação)
+  - 15.7 [Set](#157-set)
+  - 15.8 [Map](#158-map)
+  - 15.9 [Date](#159-date)
+  - 15.10 [Funções](#1510-funções)
+  - 15.11 [Intl](#1511-intl)
+  - 15.12 [Web Hack](#1512-web-hack)
 - 16. [Conclusão e referência](#16-conclusão-e-referência)
 
 <br></br>
@@ -245,11 +251,11 @@ Caso queira no futuro pegar seus códigos e passar para AST [acesse este link](h
 
 Após seus código ser passado para AST pouco a pouco o Java Script vai compilando e executando pouco a pouco. Apenas complementando que a cada execução o Java Script vai procurar optimizar essa compilação de AST para linguagem de máquina
 
-Existe duas divisões dentro do Java Script o _Call Stack_ e _Heap_, o _Call Stack_ é aonde fica guardado os contextos e suas variáveis em ordem de execução e o _Heap_ que é aonde fica os objetos guardados na memória
+Existe duas divisões dentro do Java Script o _Call Stack_ e o _Heap_, o _Call Stack_ é aonde fica guardado os contextos e suas variáveis em ordem de execução e o _Heap_ que é aonde fica os objetos guardados na memória
 
 Você entendera mais para frente oque são esses objetos mas por enquanto tenha em mente o valor da variável de referência
 
-O código é executado e as informações no AST começão a ir para o _Call Stack_, nesse passo ocorre o _hoisting_ das variáveis e caso nescessário objetos salvos no _Heap_. Você deve estar se perguntando oque é _hoisting_, de forma resumida é a pré criação de variáveis antes da execução do seu código, isso ocorre para que quando o contexto for criado dentro do _Call Stack_ as variáveis já estejam organizadas e atreladas cada uma a seu contexto
+O código é executado e as informações no AST começão a ir para o _Call Stack_, nesse passo ocorre o _hoisting_ das variáveis e funções e caso nescessário objetos salvos no _Heap_. Você deve estar se perguntando oque é _hoisting_, de forma resumida é a pré criação de variáveis antes da execução do seu código, isso ocorre para que quando o contexto for criado dentro do _Call Stack_ as variáveis já estejam organizadas e atreladas cada uma a seu contexto
 
 A execução dentro do _Call Stack_ é feita por uma **única _thread_**, a qual executa a linha e já parte para a próxima ou seja não esperando a finalização da execução da linha, isso que da ao Java Script a sua asincronidade
 
@@ -258,6 +264,8 @@ Um adendo, quando uma variável é utilizada dentro de um contexto, porém, ela 
 Então por exemplo imagina você executa um código básico como o sitado antes para o exemplo do AST executando em um _browser_.
 
 Teriamos dentro do _Call Stack_ em primeiro o contexto global contendo a variável `word`, logo em seguida teria o contexto da função `log()` recebendo `word` como argumento. e no _Heap_ teria os objetos padrões de um _browser_ tal como `window`, `document`, `console` etc...
+
+Também seguindo a lógica de linguagens de programações mais novas, o JavaScript tem um "_auto-cleaner_", que quando uma variável ou contexto não vai ser mais utilizado ele é apagado da memória
 
 Uma curiosidade, o contexto global so para quando a página é fechada no _browser_ ou aplicação para por enteiro!
 
@@ -276,6 +284,40 @@ Então por exemplo dentro do navegador temos algumas API ou _application program
 - etc...
 
 Podemos ligar ela com Node trazendo as ferramentas que baixamos no gerenciador de pacote Node, ou utilizar o Electron e suas API, o importante é entender que podemos vincular nossa engine com outras extenções a tornando cada vez mais poderosa!
+
+Aqui eu vou separar alguns nomes de APIs, _librarys_, compiladores, _package managers_, normas, etc...
+
+Vou dar uma breve descrição, acho importante você pelo menos ter o (\*)conhecimento/(+)noção básico sobre tudo isso...
+
+- Browser
+  - (\+)Geo Location -> API para pegar informações da localização do usuário
+  - (\*)DOM -> API para _linkar_ e controlar o JavaScript com HTML
+  - (\*)Event Listener -> API para observar os arquivos HTML
+  - (\*)Fetch -> API para fazer requisições HTTP
+  - (\+)IntersectionObserver -> Uma API que auxilia a obsevação sobre o HTML, porém de forma mais performatica
+- (\*)npm -> É um controlador de extenções para projetos JavaScript
+- (\*)Babel -> Compilador JavaScript que tranforma modelos novos em antigos
+- (\*)WebPack -> É um empacotador de códiogo de _"front"_ ele permite você importar exportar reduzir tamanho dos arquivos etc...
+- (+)Parcel -> Igual ao WebPack, porém, mais limitado e mais facil de usar
+- (+)Jquery -> Antiga biblioteca que está caindo em desuso, porém, já foi muito utilizado em criação de sistemas web
+- (+)LowDash -> Biblioteca que traz um monte de funções para auxiliar a programação
+- (+)Leaflet -> Biblioteca para facilitar o uso de mapas como StretMap ou GoogleMaps
+- (\*)React -> Biblioteca criada pelo Facebook para facilitar a criação de grandes aplicações
+- (\*)ReactNative -> Biblioteca criada pelo Facebook para criar apliações `mobile` em JavaScript
+- (+)Vue -> Biblioteca hoje mantida pelo Google para facilitar desenvolvimento de aplicações em JavaScript
+- (+)Angular -> Biblioteca antiga para facilitar desenvolvimento de aplicações grandes em JavaScript
+- (\*)NextJs -> Estrutura de projeto web-React que permite a construção de páginas web no _back end_ e muito mais
+- (\*)Node -> _Software_ que possibilita o desenvolvimento de JavaScript no _back end_
+- (+)Adonis -> É um _framework_ monolito em Java Script, muito robusto
+- (\*)Express -> É um _framework_ em Java Script, que ajuda na criação de um sevidor REST
+- (+)Nodemon -> É apenas uma exteção que atualiza seu servidor assim que um arquivo e salvo
+- (+)Core-js -> O Core-js é utilizado pelo Babel para garantir uma maior compatibilidade entre navegadores
+- (+)Regenerator Runtime -> Básicamente a mesma coisa que o Core-js, porém, para a parte asincrona ou função geradora
+- (+)Apolo -> Conjunto de ferramentas para facilitar o desenvolvimento com GraphQL
+- (\*)GraphQL -> Novo protocolo de conversa por HTTP que da mais autonomia ao _front end_
+- (\*)REST -> Padrão para receber e entregar requisições HTTP seguindo JSON
+- (\*)JSON -> Um objeto que normalmente já está no Java Script que facilita a tradução de Objetos em JSON e vice-versa através do [stringfy](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify) e [parse](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse)
+- (+)Axios -> Axios é um cliente HTTP baseado em Promises para fazer requisições
 
 ## 1.3 Iniciando
 
@@ -356,13 +398,34 @@ const name = "pedro";
 console.log(`Olá meu nome é ${name}`);
 ```
 
+O legal de _template string_ é que ela nos permite executar diversas coisas, como uma criação facilitada de HTML, construção de frases, quebra linhas e nos permite uma interação animal com funções!
+
+A interação básicamente é, você pode passar uma _template string_ como argumento e ela irá quebrar em duas listas uma contendo os valores inseridos dentro do template string, outra com a template string, porém, dividia entre as injeções de codigo, isso é chamado de _Tagged Template_
+
+```javascript
+const name = "bruno";
+const lastName = "alves";
+
+function build(template, ...values) {
+  console.log(template, values);
+  // template =  ["Olá meu nome é:", "", "e sobrenome é:", "" ]
+  // values = [name, lastName]
+}
+
+const newString = build`Olá meu nome é: ${name} e sobrenome é: ${lastName}`;
+```
+
+Como você pode ver você pode colocar diversas funcionalidades para alterar da forma que você quiser, pois você tera todos os valores dentro de um array!
+
 ## 2.3 Referência
 
 Variáveis de tipo de referência são as variáveis que não são ligadas diretamente ao valor.
 
 - Objetos Ex: {nome:"Luiz", idade:19}. Formato de dado que contem valores próprios, funções e muito mais;
 - Funções Ex: () =>{console.log(´Ola!´)}. Como se fosse um passo a passo para realizar alguma coisa;
-- Arrays Ex: [1,2,3], [1,"a",2]. Listas de variáveis primitivas ou de referência;
+- Arrays Ex: [1,2,3], [1,"a",2]. Listas de variáveis primitivas ou de referência com indexação;
+- Set Ex: [1,2,3,4]. São como listas, porém, não contem nenhum valor repitido nem index;
+- Map Ex: [[1,"a"], ["b",2]]. São listas, porém, seus você escolhe qualquer tipo de index para guardar o valor;
 - Regex Ex: /Olá/. Serve para pesquisar de forma mais rápida dentro de strings será explicada depois, isso aqui é muito grande;
 - etc.
 
@@ -389,7 +452,14 @@ lista = 89438 = [1,2,3]
 
 Agora fazendo a ligação com oque foi dito antes, as variáveis primitivas teram seu valor vinculadas diretas dentro do _Call Back_ da _engine_ do Java Script, já as variáveis referência terão dentro do _Call Back_ um _index_ que aponta para um lugar no _Heap_ ou memória que está salvo o verdadeiro valor da variável. Isso acontece porque muitas veze o valor da variável é maior doque o espaço utilizado no _Call Back_
 
-Uma coisa que pode te ajudar, muitas pessoa tem dificuldade em entender a diferença entre objeto e lista. A diferença é que uma usa index e a outra chave.
+Muitas pessoa tem dificuldade em entender a diferença entre `objeto`, `lista`, `set` e `map`, para não cair nesse erro preste atenção nesses detalhes!
+
+- Set - Uma lista de valores não reptidos que não tem **index**
+- WeakSet - Uma lista de objestos não repitios não tem **index**
+- Map - Uma lista de valores aonde se pode escolher qualquer tipo de **index**
+- WeakMap - Uma lista de objetos aonde se pode escolher qualquer tipo de **index**
+- Array - Uma lista de valores aonde o **index** é dado automáticamente com valores de 0 a n
+- Object - Uma "lista" de valores aonde o **index** pode ser qualquer valor de string
 
 ```javascript
 //       0 1 2 3
@@ -397,9 +467,18 @@ lista = [1, 2, 3, 4];
 lista[2]; // 3
 objeto = { nome: "Jorge", idade: 12 };
 objeto["nome"]; // Jorge
+setObj = new Set(1, 2, 3, 4, 4); // [1,2,3,4]
+setObj[2]; // undefined
+mapObj = new Map([
+  [1, 2],
+  [2, 3],
+]);
+mapObj.get(1); // 2
 ```
 
-Como foi dito um usa o index, mas oque é o index? Seguinte dentro da lista nós temos valores ordenados por uma contagem que começa de 0 até a quantidade de valores -1. Já no outro temos valores sendo ordenados por chaves, ou seja, outros valores do tipo string.
+Só lembrando que o `Set` e o `Map` são mais performáticos em questão de agilidade, porém, são menos comuns dentro do _browser_, então caso utilize eles recomendo fortemente utilizar junto um Babel
+
+Outro ponto, você viu que eu coloquei `WeakSet` e `WeakMap`, então eles são formas de aclopar fracamente um valor. Como dito antes `Set` e `Map` são performáticos, o `Weak` _version_ dos dois também tem esse princípio, eles servem para ajudar o _cleaner_ do JS limpar mais rápido os dados da memória
 
 ## 2.4 Criando variáveis
 
@@ -552,10 +631,8 @@ Após ver os comparadores, pode ter nascido uma duvida em sua cabeçá, mas e se
 Só uma palinha para vocês
 
 ```javascript
-(5 == 5 && 5 == 4)(
-  // false
-  5 == 5 || 5 == 4
-); // true
+5 == 5 && 5 == 4; // false
+5 == 5 || 5 == 4; // true
 !(5 == 5 && 5 == 4); // false
 ```
 
@@ -685,6 +762,8 @@ switch (x) {
 
 Funções são escopos aonde se alojam linhas de códigos que podem ser chamadas pelo nome da função, assim facilitando e reduzindo a repetição de código.
 
+No Javascript uma função é igual a um objeto, ele é salvo dentro de uma variável, existe várias formas de se instanciar essas funções e cada jeito tem sua implicação de como funcionará a criação da mesma!
+
 ## 9.1 Introdução as funções
 
 A função é como uma chave para abrir uma determinada porta. Admito fica um pouco confuso, porém, imagina você esta em um quarto trancado e deseja sair. Você tem um problema, e a função é a chave para sair do quarto, ou seja, a função é um objeto contendo passo a passo de como executar uma ação para resolver um determinado problema.
@@ -798,7 +877,7 @@ Fiquei atento também na hora de construir funções, sobre os parâmetros, as v
 
 ```javascript
 // valor default
-function func(a, b, c = 10) {
+function func(a, b, c = 10, d = c + 2) {
   return a + b + c;
 }
 func(10, 10); // 30
@@ -809,19 +888,43 @@ function func(a, b, ...c) {
 func(1, 2, 3, 4, 5, 6); // [3,4,5,6]
 ```
 
-Por exemplo na primeira função nós definimos que, caso não haja valor para c, quando a função for chamada o valor sera igual a 10.
-Na segunda temos o c vindo logo após o _Rest Patern_ (...) isto implica que depois dos dois primeiros valores a e b, todos os outros serão jogados para dentro de c como uma lista.
+Por exemplo na primeira função nós definimos que, caso não haja valor para `c`, quando a função for chamada o valor sera igual a 10 e mostramos também a possibilidade de usar argumento logo após sua declaração ainda dentro dos parênteses da função.
+
+Na segunda temos o `c` vindo logo após o _Rest Patern_ (...) isto implica que depois dos dois primeiros valores `a` e `b`, todos os outros serão jogados para dentro de `c` como uma lista.
 
 Existe uma função chamada IIFE _Imediatly invoked function expression_, ela permite você a isolar um escopo através de uma função que se auto chama automaticamente. Caso queira exportar alguma variável apenas instancia-la de forma global. E se quiser incluir uma variável basta colocar nos parenteses de fora.
 
 ```javascript
-let jquery = { funcao: "fingir ser o jquery" }(function () {
+(function () {
   console.log(jquery);
   vargolbal = 20;
 })(jquery);
 ```
 
 Essas funções por exemplo salvaram muito numa empresa aonde trabalhei, pois eles "neutralizavam", algumas instanciações de classes instanciadas duas vezes. Normalmente não da este erro, porém, era um site GIGANTE numa unica página que chamava diversas vezes várias extensões. E este escopo deu a liberdade de cada um instanciar da forma predileta cada extensão disponível
+
+Podemos também utilizar ela para fazer um escopo async sem precisar criar uma "função", por exemplo:
+
+```javascript
+(async function () {
+  const x = await new Promise((resolve, reject) =>
+    setTimeout(reject, 100, "foo")
+  );
+})();
+```
+
+Dica: Você pode utilizar o Promise para lidar com várias requisições ao mesmo tempo, por exemplo
+
+```javascript
+(async function () {
+  // Colocar o await aqui fária que você tenha requisições feitas 1 por vez
+  const req1 = fetch("url...");
+  const req2 = fetch("url...");
+
+  // Botando aqui, ele fará as requisições juntas e esperará todas terminarem
+  const promisses = await Promise.all([req1, req2]);
+})();
+```
 
 ## 9.3 Recursividade
 
@@ -936,6 +1039,23 @@ Como visto está função ela pelo fato de estar em um while(true) ela sempre qu
 É importante falar que toda vez que você da next() na sua função _yield_ você recebe um objeto contendo o _value_ e o _status_ como exemplificado no primeiro console
 
 Quando os passos da função acabar o resultado do value será _undefined_ e a variável _done_ true
+
+Uma utilização que existe para funções geradoras é quando quer percorrer um _iterable_ passo a passo.
+
+Para utilizar basta chamar classe Symbol é utilizar a propriedade _iterator_ para percorrer um _iterable_.
+
+```javascript
+const txt = "Robs";
+// Todo iterable tem uma propriedade erdada pelo pai, que tem a mesma referência que o Symbol.iterator, e eles apontam para uma função
+// Que tranforma o objeto iterable em uma função geradora
+const it = txt[Symbol.iterator]();
+
+console.log(it.next()); // {value: "R", done: false }
+console.log(it.next()); // {value: "o", done: false }
+console.log(it.next()); // {value: "b", done: false }
+console.log(it.next()); // {value: "s", done: false }
+console.log(it.next()); // {value: undefined, done: true }
+```
 
 Se pode também criar uma cadeia de funções geradoras, apenas colocando a função dentro de um _yield_ com \* da outra função
 
@@ -1070,6 +1190,13 @@ while (true) {
 # 11. Classes
 
 Classes são moldes para dados afim de facilitar a criação de objetos. Dentro do javascript **não existe classe**, essas classes são apenas abstrações.
+
+Existem algumas coisas positivas em usar esse "modelo" de programação e em 2020 foi o modo mais famoso de se programar em Java Script. Básicamente os beneficios de seguir esse formato de forma resumida é:
+
+- Abstração -> deixa o código mais facil de se utilizar
+- Encapsulação -> permite o código ser privado com _closure_
+- Herança -> permite que você reutilize código de outras áreas
+- Polimorfismo -> permite que o código reutilizado possa ser subiscrito
 
 ## 11.1 Introdução as classes
 
@@ -1238,6 +1365,7 @@ Agora neste último exemplo, temos um simulador de Classe, ela tenta imitar o fo
 
 ```javascript
 // Symbol para criar uma variável "protegida"
+// Para quebrar essa proteção bastaria você getOwnPropertySymbols eu explico dps
 const _idade = Symbol("idade");
 class Pessoa {
   constructor(nome, idade) {
@@ -1486,9 +1614,23 @@ Agora vamos para uma parte mais tranquila para relaxar nossas cabeças... Bem vi
 
 # 13. Sync
 
-Lembra que eu te falei sobre os _callbacks_? Então essa é a forma antiga de se resolver o paradigma da não sincronicidade do javascript. Hoje me dia nós resolvemos esses problemas com _promises_
+Lembra que eu te falei sobre os _callbacks_? Então essa é a forma antiga de se resolver o paradigma da não sincronicidade do javascript. Hoje me dia nós resolvemos esses problemas com uma forma mais moderna chamada _promise_
 
-## 13.1 Promisse
+Antes de irmos ao código de como trabalhar com isso, gostária de falar rapidamente como básicamente o JavaScript funciona no quesito `async`
+
+Bom, como já comentado antes JavaScript tem apenas uma _thread_ que executa o código, e o funcionamento dele é executar linha por linha sem esperar a finalização da linha passada. Mas para aonde vai essa linha que não foi finalizada? Isso depende muito onde você está executando, mas em linhas gerais existe um padrão no funcionamento que é o seguinte:
+
+O código fica em segundo plano executando e quando termina vai para alguma das filas de espera, como por exemplo _call back_, aonde é colocada para executar no _call stack_ do Java Script assim que o mesmo fica vazio.
+
+Um exemplo é o do _browser_ onde um _event listener_ de _load_ é adicionado a uma imagem... Este carregamento vai ficar executando em segundo plano até sua finalização, quando acabar será passado para o _call back_ e depois para o _call stack_ aonde será executado.
+
+Quando ocorre essa passagem de _call back_ para _call stack_ é oque as pessoas chamam de _event loop_.
+
+Lembra que eu falei que existem mais de uma fila? Então, dependendo do ambiente que o Java Script está sendo executado essas filas podem mudar... Por exemplo no _browser_, além do _call back_ existe também o _microservice queue_, que funciona básicamente igual ao _call stack_, porém ele tem preferência na hora de ser executado sobre o _call back_. Básicamente o _microservice queue_ são linhas de códigos criadas para serem executadas depois do fluxo normal de forma sincrona no meio do Java Script. Você pode criar uma através de uma função `queueMicrotask()`, **que eu não recomendo** ou por `promise` que é oque vamos aprender agora!
+
+**OBS: Eu ACREDITO que no JavaScript puro só exista o _microservice queue_, mas isso eu não tenho certeza... Eu acho que vale a pena você dar uma pesquisada e se achar a resposta disso poderia comentar aqui para me ajudar a deixar isso aqui tinindo!**
+
+## 13.1 Promise
 
 _Promises_ são objetos que podem ser bem sucedido ou mal sucedido ou em resolução "funcionou ou não ou em progresso", isso possibilita que elas possam fazer uma cascata de acontecimentos como nas _callback_
 
@@ -1564,9 +1706,13 @@ async function rodar() {
 rodar();
 ```
 
-Pronto olha que sintaxe linda! criamos uma função que permite variáveis await através da _keyword_ async, depois usando um _try_ rodamos nossas _promissies_, e caso alguma delas não de certo, elas irão terminar no _catch_
+Apenas lembrando toda função `async` tem como seu _return_ uma _promise_
 
-Uma nota, no default das promises todas elas irão parar quando uma voltar _rejected_
+Pronto olha que sintaxe linda! criamos uma função que permite variáveis await através da _keyword_ `async`, depois usando um _try_ rodamos nossas _promissies_, e caso alguma delas não de certo, elas irão terminar no _catch_
+
+Uma nota, no _default_ das _promises_ todas elas irão parar quando uma voltar _rejected_, por conta do `try` e `catch`
+
+## 13.3 Funções úteis
 
 Agora irei falar sobre algumas ferramentas super legais que existem dentro das _promisies_
 
@@ -1574,11 +1720,13 @@ Agora irei falar sobre algumas ferramentas super legais que existem dentro das _
 - race - > executa uma lista de _promisies_ e só entrega a primeira _promise_ que terminar. Não para as demais _promisies_
 - resolve - > retorna o valor de sucesso de uma função
 - reject - > retorna o valor de fracasso de uma função
+- any - > retorna a primeira que terminar positivamente e para as outras
+- allSettled -> executa uma lista de _promisies_, e entrega todas, rejeitadas ou não.
 
 Agora irei exemplificar em código essas funções
 
 ```javascript
-// função promisse para executar os exemplos
+// função promise para executar os exemplos
 function func(qualfunc, tempo){
     return new Promise((resolve, rejected) => {
         setTimeout(() =>{
@@ -1619,6 +1767,29 @@ function baixapagina(page){
 // neste caso você que já programou toda uma base para resolver as promises
 // não precisa fazer um if fora caso a pagina já exista
 
+// any
+// Criando as promises
+const promise1 = Promise.reject(0);
+const promise2 = new Promise((resolve) => setTimeout(resolve, 100, 'quick'));
+const promise3 = new Promise((resolve) => setTimeout(resolve, 500, 'slow'));
+
+// Criando Array
+const promises = [promise1, promise2, promise3];
+
+//Executando a função any que voltará a primeira promise que der certo, e para as outras
+Promise.any(promises).then((value) => console.log(value)); // "quick"
+
+// allSettled
+//Criando as promises e colocando em array
+const promise1 = Promise.resolve(3);
+const promise2 = new Promise((resolve, reject) => setTimeout(reject, 100, 'foo'));
+const promises = [promise1, promise2];
+
+// Executando allSettled executa todas e volta a resposta, mesmo sendo uma falha
+Promise.allSettled(promises).
+  then((results) => results.forEach((result) => console.log(result.status)));// "fulfilled" "rejected"
+
+
 ```
 
 Essas ferramentas são muito utilizadas em _requests_, ou seja quando se precisa de algo de fora do seu código e que você chama através um pedido http
@@ -1629,7 +1800,7 @@ até onde eu sei existe dois tipos padrões de _request_ no javascript o xml que
 
 Eu não uso nenhum dos dois hoje em dia, pois existem ferramentas que facilitam essas requisições, a minha predileta é Ajax do Jquery, porém existem pessoas que usam o Axios e ai vai por outros
 
-## 13.3 XMLHTTPREQUEST
+## 13.4 XMLHTTPREQUEST
 
 Neste local irei exemplificar como utilizar os dois nativos do javascript o XML
 
@@ -1662,9 +1833,9 @@ request(objConfig)
 
 Explicarei o código acima, primeiro este código é um xmlhttprequest, ele tem que ser envolvido em uma Promise para que o código não execute antes do termino da requisição, após isso temos que falar para o objeto xml qual sera o método, ou seja _get_, _post_, _delete_ ou _update_, depois falamos a url, ou seja o link da onde ele pega a informação
 
-Após isso colocamos um _listener_, que dispara quando o arquivo foi carregado ou _load_. Quando esse _trigger_ é disparado verificamos o status do request e usamos o comando de _promisse_ normal, neste exemplo eu uso then e _catch_
+Após isso colocamos um _listener_, que dispara quando o arquivo foi carregado ou _load_. Quando esse _trigger_ é disparado verificamos o status do request e usamos o comando de _promise_ normal, neste exemplo eu uso then e _catch_
 
-## 13.4 fetch
+## 13.5 fetch
 
 ```javascript
 var myHeaders = new Headers(); // Isso é para caso precise passar alguma chave de acesso
@@ -1693,7 +1864,7 @@ Já neste exemplo eu uso o _fetch_, está função não precisa estar em volta d
 
 Continuando crio um objeto contendo o formato do meu _request_ e apenas insiro dentro do _fetch_ o link e o objeto de configuração
 
-Como você deve ter reparado neste exemplo usei o async await try catch. Uma peculiaridade do _fetch_ é que ele devolve uma _promisse_, ou seja, antes de acessar a informação você deve rodar outra função que resultara na informação. Essas funções podem ser blob, Java Scripton, text etc...
+Como você deve ter reparado neste exemplo usei o async await try catch. Uma peculiaridade do _fetch_ é que ele devolve uma _promise_, ou seja, antes de acessar a informação você deve rodar outra função que resultara na informação. Essas funções podem ser blob, Java Scripton, text etc...
 Essas funções vão variar do tipo de dado que você está requirindo
 
 No código antes de você acessar a informação em si é recomendável você verificar o status do seu response, como é feito. Uma coisa que pode te levantar duvida é o _throw new Error_(), está classe irá ativar o _trigger_ do _catch_ e dará erro na função
@@ -1787,6 +1958,8 @@ Este intra regex são divididos em quatro
 - (?<=) Positive lookbehind -> Verifica se no começo da linha ou texto encontra o Regex que você escreveu dentro do grupo e as devolve
 - (?<!) Negative lookbehind -> Verifica se no começo da linha ou texto encontra o Regex que você escreve dentro do grupo e NÃO as devolve
 
+## 14.7 Exemplos
+
 Como dito antes agora alguns exemplos que você pode acabar utilizando mundo a fora ai
 
 ```javascript
@@ -1877,6 +2050,8 @@ Agora vamos para as funções presente dentro de uma string.
 - split() -> divide uma string quando encontrar uma string que você inserir, também pode colocar um segundo valor que limita a quantidade de divisões voltadas
 - charAt() -> pega o valor correspondente ao index dentro da _stirng_ parecido com []
 - charCodeAt() -> volta o valor em Unicode correspondente ao index
+- padStart() -> Uma função que adiciona uma string no começo da string que chama a função até chegar ao tamanho que você passa
+- padEnd() -> Uma função que adiciona uma string no final da string que chama a função até chegar ao tamanho que você passa
 
 Agora trarei alguns exemplos para facilitar a absorção
 
@@ -1909,6 +2084,10 @@ exp.split("b", 1); // ["aaaa"]
 str.charAt(1); // t
 // charCodeAt
 str.charCodeAt(1); // 116
+//padStart
+string.padStart(10, "oi"); // "oioiString"
+//padEnd
+string.padEnd(10, "oi"); // "Stringoioi"
 ```
 
 Pronto! agora vamos para os _numbers_ e _math_
@@ -1924,6 +2103,7 @@ Vamos começar pela lista dos _Numbers_
 - Number.isFinite() -> verifica se o valor passado nos argumentos do método é finito
 - parseInt() -> recebe uma string e transforma em numero
 - parseFloat() -> recebe uma string e transforma em um numero com casas decimais
+- Math.abs() -> recebe um número e passa ele para valor absoluto, ou seja positivo
 
 Agora os exemplos
 
@@ -1932,6 +2112,7 @@ Agora os exemplos
 const num1 = 1;
 const num2 = 3;
 const num3 = 15.55;
+const num4 = -15.55;
 // toString
 num3.toString(); // "15.55"
 // toFixed
@@ -1956,6 +2137,12 @@ parseInt("5"); // 5
 parseInt("5.5"); // 5
 parseFloat("5"); // 5
 parseFloat("5.5"); // 5.5
+
+Math.abs(num4); //  15.55
+Math.abs(num3); // 15.55
+
+// Bonus
++"23"; // vira number 23, a soma de um numero em string com nada é igual ao numero em number
 ```
 
 Agora vamos falar sobre as dicas matemáticas
@@ -2002,6 +2189,12 @@ Aqui irei falar sobre funções e delete
 - filter() -> é uma função que passa por todos os valores do array, essa função recebe uma função que executara em cada laço da iteração e caso o return seja true ele este valor será passado para a nova lista que sera o retorno do _filter_
 - map() -> é uma função que passa em todos o valores do array, e essa função também recebe uma função que executara em cada laço da iteração, porém no return da função que você passou, irá alterar o valor da iteração
 - delete -> uma palavra que se colocado na invocação do valor da lista deixa o valor _empty_
+- some() -> verifica se dentro da lista existe valores que passem em uma função que você oferece
+- every() -> verifica se todos elementos de uma lista passam em uma função que você oferece
+- flat() -> ele quebra listas dentro da lista que você utilizar essa função, ela recebe um parametro que é a quantidade de níveis você quer abrir. PS essa função retirar espaços em brancos
+- sort() -> essa função organiza sua lista através de uma função que você passa, caso resultado da sua função for r>=0 mantem r<0 troca a posição. A função que você passar só vai parar de executar quando toda a lista der positivo uma vez. Por padrão o _sort_ será alfabético
+- from() -> uma funçao que ajuda passar vários tipos de valores para array, ela tem como pirmeiro valor o que você quer passar para lista, e segundo uma função que vai fazer como o `map()`
+- find() -> volta o primeiro valor da lista que passe na função que você oferecer para a função
 
 ```javascript
 let lista = [];
@@ -2081,6 +2274,33 @@ result = list.splice(3, 300);
 const x = [1, 2, 3];
 delete x[0]; // [empty,2,3]
 delete x[2]; // [empty,2,empty]
+
+const listExemplo = [1, 2, 3, 4, [1, 2, 3, [1, 2, 3]]];
+
+listExemplo.some((valor) => {
+  return valor > 3;
+}); // verifica se alguem é maior que 3 espect: true
+listExemplo.every((valor) => {
+  return valor > 3;
+}); // verifica se todos os valores são maior que 3 espect: false
+const listaExemploFlated = listExemplo.flat(); // espected: [1,2,3,4,1,2,3,[1,2,3]]
+const listaExemploFlated2 = listExemplo.flat(infinity); // espected: [1,2,3,4,1,2,3,1,2,3]
+
+listaExemploFlated2.sort((val1, val2) => {
+  // sort de numeros crescentes
+  return val1 - val2;
+});
+
+listaExemploFlated2.sort((val1, val2) => {
+  // sort de numeros decrescentes
+  return val2 - val1;
+});
+
+const setObj = new Set([1, 2, 3, 4, 5]);
+Array.from(setObj); // [1,2,3,4,5]
+Array.from(setObj, (valor) => valor * 2); // [2,4,6,8,10]
+
+setObj.find((val) => val <= 4); // 4
 ```
 
 Agora vamos para as "listas com chaves" kkkkk. Brincadeira vamos para algumas dicas sobre objetos
@@ -2097,6 +2317,7 @@ Bom antes da lista apenas um aviso, muitas das minhas funções eu passei na par
 - assign() -> recebe dois ou mais objetos e "soma" os objetos
 - defineProperty() -> muda a configuração de uma propriedade, recebendo o objeto, a chave e a configurações como um objeto
 - delete -> deleta a chave do objeto
+- getOwnPropertySymbols -> Devolve uma lista com todos os symbols utilizados dentro de um objeto
 
 ```javascript
 const obj = { nome: "Pedro", idade: 12 };
@@ -2119,6 +2340,10 @@ Object.defineProperty(obj, "nome", {
   configurable: false,
 });
 delete obj4["prop"]; // retorno true e obj4 == {}
+
+// Isso pode fazer você acessar propriedades com symbol
+const obj5 = { [Symbol("name")]: "joão" };
+Object.getOwnPropertySymbols(obj5); // ["Symbol('name')"]
 ```
 
 Existe também uma coisa chamado _key interpolation_ que é o fato de utilizar uma varirável do JavaScript para ser uma chave dentro de um _array_
@@ -2181,61 +2406,144 @@ Teremos esse resultado, pois o fucionamento dessa ferramenta se consiste básica
 
 Antes de irmos para o ultimo objeto que irei abordar nesta apostila gostaria falar sobre um conceito chamado desestruturarão
 
-## 15.5 Desestruturação
+## 15.5 Proxy
 
-desestruturação é um termo que usamos no javascript para falar sobre o desmembramento de valores dentro de um objeto ou lista
+Proxy básicamente é uma Classe que te permite clonar e sobre-escrever um objeto, ou seja você pode copiar um objeto X (Jquery)
+e acrescentar ou alterar algum metodo!
+
+```javascript
+const obj = { name: "lucas", idade: 19 };
+
+const proxy = new Proxy(obj, {
+  get(target, name) {
+    console.log("get name");
+    return target[name];
+  },
+
+  set(target, name, value) {
+    console.log("setname");
+    target[name] = value;
+  },
+});
+
+proxy.name; // get name "lucas"
+proxy.name = "rodrigo"; // set name "rodrigo"
+```
+
+## 15.6 Desestruturação
+
+Desestruturação é um termo que usamos no javascript para falar sobre o desmembramento de valores dentro de um objeto ou lista
 
 Vou mostrar as possibilidades no código e já comentá-las
 
 ```javascript
-
 //ARRAY
 // "Deepfake" o porque é caso tenha outro objeto por referência
 // dentro do seu objeto, ele não sera clonado, e sim sua referência
-const list = [1,2,3,4, [1,2,3],5]
-const listCop= [...list] // mesma coisa do objeto, pois, também é por referência
+const list = [1, 2, 3, 4, [1, 2, 3], 5];
+const listCop = [...list]; // mesma coisa do objeto, pois, também é por referência
 
 // um exemplo que é um Deepfake e não Deepclone é
-list[4] === listCop[4] // true
-
+list[4] === listCop[4]; // true
 
 // Copiando valores de dentro do Array
-const [num1,num2] = list // num1 = 1, num2 = 2
-const [,,num3] = list // num3 = 3
-const [,,,...nums] = list // nums = [4,[1,2,3],5]
-const [,,,,[,inside2,inside3,inside4=4]] // inside2 = 2 inside3 = 3 inside4 = 4
+const [num1, num2] = list; // num1 = 1, num2 = 2
+const [, , num3] = list; // num3 = 3
+const [, , , ...nums] = list; // nums = [4,[1,2,3],5]
+const [, , , , [, inside2, inside3, inside4 = 4]]; // inside2 = 2 inside3 = 3 inside4 = 4
 
 //OBJETO
 // Deepfake mesma coisa
-const objPri = {nome:"Jose", idade:22, tel:{pais:55, DDD:12, num:9999999}}
-const objCop = {...objPri} // Fazemos isso, pois se apenas fizessemos objCop = objPri
-                           // Iriamos apenas copiar a referência
+const objPri = {
+  nome: "Jose",
+  idade: 22,
+  tel: { pais: 55, DDD: 12, num: 9999999 },
+};
+const objCop = { ...objPri }; // Fazemos isso, pois se apenas fizessemos objCop = objPri
+// Iriamos apenas copiar a referência
 
 // Copiando valores de dentro do objeto
-const {nome} = objPri // pega o valor da chave nome de dentro do objeto
+const { nome } = objPri; // pega o valor da chave nome de dentro do objeto
 
-const {sobrenome = "Santos"} = objPri // Pega o valor padrão
+const { sobrenome = "Santos" } = objPri; // Pega o valor padrão
 
-const {nome: nomeVar} = objPri // pega o valor da chave nome e joga dentro de nomeVar
+const { nome: nomeVar } = objPri; // pega o valor da chave nome e joga dentro de nomeVar
 
-const {tel:telefone} = objPri // telefone pega o objeto tel
+const { tel: telefone } = objPri; // telefone pega o objeto tel
 
-const {tel:{num}} = objPri // copia num para fora do objeto
+const {
+  tel: { num },
+} = objPri; // copia num para fora do objeto
 
-const {tel:{num:numero}} = objPri // copia o num para fora do objeto dentro de um const numero
+const {
+  tel: { num: numero },
+} = objPri; // copia o num para fora do objeto dentro de um const numero
 
 // Em um caso muito específico aonde você quer alterar duas variáveis que já existem
 // nos valores do array podemos utilizar a seguinte sintax
-let idade = 0
-
-({idade} = objPri) // Utilizamos essa sintax para explicitar ao código que queremos fazer uma atribuição
-                   // Caso não fizessimos o JavaScript entenderia como um bloco de código não desestruturação
-
+let idade = 0(({ idade } = objPri)); // Utilizamos essa sintax para explicitar ao código que queremos fazer uma atribuição
+// Caso não fizessimos o JavaScript entenderia como um bloco de código não desestruturação
 ```
 
-Agora para terminar a parte de variáveis de referência irei falar de uma classe chamada Date
+Agora vamos para os outros formatos de lista
 
-## 15.6 Date
+## 15.7 Set
+
+Vamos falar sobre a principais funções e propriedades do `Set`
+
+- size -> uma propriedade para ver o tamanho do set
+- has() -> uma função que verifica se o valor já existe dentro do set
+- add() -> uma função para adiciar algum valor ao set
+- delete() -> uma função que deleta algum valor do set
+- clear() -> uma função que limpa o set
+
+```javascript
+const arrayObj = [1, 2, 2, 2, 3, 3, 3, 4, 5, 6, 6, 2];
+const setObj = new Set(arrayObj);
+setObj.size; // 6
+setObj.has(2); // true
+setObj.has(10); // false
+setObj.add("Ola");
+setObj.size; // 7
+console.log(setObj); //  [1,2,3,4,5,6,'Ola']
+delete "Ola";
+console.log(setObj); //  [1,2,3,4,5,6]
+setObj.clear();
+console.log(setObj); //  []
+
+// Uma dica para criar Arrays sem nenhuma reptção
+const arrayRep[1,1,1,1,2,2,2,2,3,3,3,3];
+const arrayNoRep = [...new Set(arrayRep)];
+```
+
+Agora vamos continuar na ondas dos iteráveis
+
+## 15.8 Map
+
+Começando pelas propriedades e funções como sempre
+
+- size -> uma propriedade para ver o tamanho do map
+- set() -> uma função para adicionar um valor ao map, por chave depois valor
+- get() -> uma função para ver qual valor está em determinada chave dentro do map
+- has() -> uma função que verifica se existe uma chave dentro do map
+- delete() -> uma função que deleta uma chave e seu valor dentro de um map
+- clear() -> uma função que limpa o map
+
+```javascript
+const mapObj = new Map([
+  ["a", 2],
+  [2, 3],
+  ["m", 4],
+]);
+mapObj.size; // 3
+mapObj.set("key", "val");
+mapObj.has("key"); // true
+mapObj.has("val"); // false
+mapObj.delete("key"); // retirou pela chave
+mapObj.clear(); // limpou o map
+```
+
+## 15.9 Date
 
 Date é uma classe que lida com os horários dentro do javascript, ela no fundo vem de uma coisa chamada unix timestamp
 
@@ -2289,9 +2597,9 @@ date.setSeconds(50);
 date.setMilliseconds(2);
 ```
 
-Caso seu set seja maior que a quantidade normal de minutos por exemplo 60, ele irá acrescentar no próximo no caso horas e assim por diante
+Caso seu _set_ seja maior que a quantidade normal de minutos por exemplo 60, ele irá acrescentar no próximo no caso horas e assim por diante
 
-Existe também como você pegar o valor ou alterar o valor usando UTC apenas colocando depois do set ou _get_ a palavra UTC
+Existe também como você pegar o valor ou alterar o valor usando UTC apenas colocando depois do _set_ ou _get_ a palavra UTC
 
 ```javascript
 const date = new Date(0);
@@ -2311,7 +2619,98 @@ date.getUTCSeconds();
 
 Ufa, agora vamos para algumas funções e informações úteis na hora de se programar
 
-## 15.7 Utilidades do javascript
+## 15.10 Funções
+
+Dentro da funções existem algumas ferramentas que podem quebrar 1 galho violento as vezes
+
+- call() -> essa função permite você chamar uma função e escolher o escopo que ela rode
+- bind() -> essa função permite você setar um valor fixo para uma entrada dentro da sua função e seu escopo
+
+```javascript
+const obj1 = {
+  nome: "João",
+  falar: function (frase) {
+    console.log(`${this.nome} disse:${frase}`);
+  },
+};
+const obj2 = { nome: "Joana" };
+obj1.falar("Ola");
+const funcFalar = obj1.falar;
+funcFalar.call(obj2, "Ola");
+const funcFalarOi = funcFalar.bind(obj2, "Oi");
+funcFalarOi();
+```
+
+Agora vou passar sobre um formatador de números e datas
+
+## 15.11 Intl
+
+Intl é uma API para facilitar formatação de números e datas, por exemplo para você formatar uma data de qualquer UTC para qualquer outro UTC usando:
+
+```javascript
+const date = new Date(Date.UTC(2020, 11, 20, 3, 0, 0));
+
+new Intl.DateTimeFormat("en-US").format(date); // "12/20/2020
+new Intl.DateTimeFormat("en-GB").format(date); // "20/12/2020
+```
+
+Ou no caso dos números podemos passar para outras linguas, diferença de ponto e virgula etc...
+
+```javascript
+let numero = 123456.789;
+
+console.log(new Intl.NumberFormat("de-DE").format(numero)); //  123.456,789
+
+console.log(new Intl.NumberFormat("ar-EG").format(numero)); //  ١٢٣٤٥٦٫٧٨٩
+```
+
+Nos dois ainda existe uma opção de incluir opções, então por exemplo você pode criar um objeto de configuração...
+
+Nas configurações de data você pode colocar expecificações qual parte da data você quer por extenso o ou time/zone ou quantas casas de precisão etc...
+
+E nos números pode colocar a moeda, quantos digitos e etc...
+
+Agora alguns exemplos
+
+```javascript
+// DATE
+let date = new Date(Date.UTC(2012, 11, 20, 3, 0, 0, 200));
+
+let options = {
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  minute: "numeric",
+  second: "numeric",
+  hour12: false,
+  timeZone: "America/Los_Angeles",
+};
+console.log(new Intl.DateTimeFormat("en-US", options).format(date)); //12/19/2012, 19:00:00"
+
+options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+console.log(new Intl.DateTimeFormat("de-DE", options).format(date)); //"Donnerstag, 20. Dezember 2012"
+
+// NUM
+let numero = 123456.789;
+// o yen japonês não tem uma unidade menor
+console.log(
+  new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" }).format(
+    numero
+  )
+);
+// → ￥123,457
+
+// limitando a três dígitos significativos
+console.log(
+  new Intl.NumberFormat("en-IN", { maximumSignificantDigits: 3 }).format(numero)
+);
+// → 1,23,000
+```
+
+## 15.12 Web Hack
+
+Nesta parte vou falar sobre algumas dicas na hora de utilizar as API/funcionalidades que são integradas junto ao JS dentro dos navegadores
 
 Bem o javascript tem alguns _pop-ups_ que já são prontos eles são
 
@@ -2349,22 +2748,181 @@ Agora irei falar de funções que podemos utilizar para fazer o javascript dar u
 const interval = setInterval(function () {
   console.log("oi");
 }, 2000); // deixa executar uns 10 segs
-clearInterval(interval);
+
+clearInterval(interval); // quando passar os 10 segs a cima execute essa linha
+
 setTimeout(function () {
   console.log("oi");
 }, 2000); // deixa rolar uns 10 segs tmb observe
 ```
 
-Agora irei falar sobre algumas informações e funções que eu normalmente uso dentro dos meus projeto
+Agora irei falar sobre algumas ferramentas para ajudar a experiência do usuário.
 
-- window.location -> nele eu encontro o link que me encontro no momento e varias outras coisas
-- window.navigator.geolocation.getCurrentPosition() -> isso é uma função que pede permição para o usuário do navegador para acessar sua posição atual. Só não funciona direito na China
-- document.getElementById() -> existe também por classe, tag e muitos outros
-- Document.createElement() -> cria um objeto html com qualquer nome que você quiser
+Existe uma API chamada DOM dentro dos navegadores que é responsavel por interligar os códigos JavaScript com os próprios navegadores
 
-Essas duas funções são muiiito grandes em si, leiam sobre elas juro que elas são boas e vão te ajudar bastante caso não use Jquery!!!
+O DOM pega desdas _tags_ HTML até funcionamentos da _view_ do usuário, oque a torna muito grande e muito complexa. No caso do HTML ele pega as _tags_ e as tranforma em objetos _nodes_.
 
-## 15.8 Eventos no Documento
+Quase todo _node_ tem funções como:
+
+- `textContent`, a qual retorna todo o texto dentro do mesmo
+- `childNodes`, a qual os _nodes_ filhos dentro do mesmo
+- `parentNode`, a qual o _node_ pai do mesmo
+- `cloneNode`, a qual clona o mesmo
+- etc...
+
+Além de diversas funções todo _node_ tem 4 pontos importantes:
+
+- `Element`, que é um objeto da _tag_, como o `<p>, <div>, <a>, etc..`
+- `Text`, que é o texto da _node_
+- `Comment`, que é o comentário em cima dele no HTML
+- `Document`, que seria a _tag_ no documento HTML
+
+E é neste `Element` que existem a maioria das funções e propriedades que nós desenvolvedores utilizamos para mexer com HTML, como por exemplo:
+
+- `innerHTML` -> Altera todo o valor interno de uma _tag_, usando essa propriedade você sobrescreve tudo que tinha dentro da _tag_
+- `innerText` -> Altera o texto que existe dentro da _tag_, outra propriedade que sobscreve todo o texto que tinha dentro da _tag_
+- `children` -> Traz uma lista de objetos HTML ou `elemets` que são filhas desse `element`
+- `parentElement` -> Traz o `element` pai
+- `getElementById` -> Busca um `elemet` pelo ID
+- `getElementByClassName` -> busca um ou mais `elemets` pelo nome da classe ao mesmo atribuído, volta uma lista de `elements`
+- `querySelector` -> Busca dentro do DOM e retorna o **`NODE`**
+- `querySelectorAll` -> Traz uma lista de objetos **`NODE`**
+- `style` -> Um objeto que auxilia você a alterar as propriedades de estilo do `element`
+- `classList` -> Um Objeto que auxilia você a mexer com as classes do `element`
+- `inserAdjacentHTML` -> Inseri algum `node` após algum `element` específico
+- `appendChild` -> Inseri um `node` como filho de outro `node`
+- `removeChild` -> Remove algum `node` de um `node` pai
+- `left` -> Quanto o `element` está longe no eixo x do começo da tela
+- `top` -> Quanto o `element` está longe no eixo y do começo da tela
+- `nextElementSimbiling` -> Pega o próximo `element` filho
+- `previousElementSimbiling` -> Pega o `element` filho anterior
+- `closest` -> Pega o `element` mais perto do `element` que executa a função
+- `scrollToView` -> Uma função que movimenta a _view_ até o `element` que chamou a função, ela pode receber um objeto de configuração
+- etc...
+
+Essa API é tão grande que vale a pena você pesquisar sobre ela... Como aqui eu quero falar sobre Java Script eu só deixei as funções que eu mais uso, caso você queria utilizar algumas delas apenas busque `element.função` ou `element.propriedade` ou apena so nome com HTML depois fica a sua vontade!
+
+Outra coisa que também vale a pena deixar em evidencia são dois objetos que são fundamentais para os navegadores, `window` e `document`.
+
+Básicamente `document` é o documento HTML inteiro, todos os _nodes_ estão dentro dele e com ele que você fará sua primeira pesquisa dentro da API DOM
+
+Já o `window` é um Objeto que contém informações do usuário que está utilizando o navegador
+
+Agora eu vou destacar algumas das propriedades/funções que você pode utilizar desses dois objetos
+
+- window
+  - `PageXOffSet` -> Quanto a página escrolou no eixo x
+  - `PageYOffSet` -> Quanto a página escrolou no eixo y
+  - `scrollTo` -> Uma função que recebe três valores, quanto no eixo X é para mexer, quanto no eixo Y é para mexer e um objeto de configuração que diz como mexer
+  - `location` -> Um Objeto que contem a URL, link e muitas outras informações sobre aonde está aquela _tab_
+  - `navigator.geolocation.getCurrentPosition` -> Função que acessa a posição geografica daonde está sendo acessado o site
+- document
+  - `documentElement.ClientHeight` -> Ve qual o tamanho da altura da _view_ do usuário
+  - `documentElement.ClientWidht` -> Ve qual o tamanho da largura da _view_ do usuário
+  - `createElement` -> Função que cria um `element` de qualquer tag que quiser, sem precisar vincular ela com o HTML
+  - E todas as outras funções de `element` ou `node`, porque afinal ele também é um!
+
+Outra coisa que é MUITO importante dentro da DOM é a parte de _event listener_, que básicamente são funções que permitem você programador a observar os objetos do DOM e executar ações reativas as modificações do DOM.
+
+Então por exemplo podemos criar um _event listener_ para quando um botão é clickado, ou para quando o _pointer_ passa em cima de algum elemento etc...
+o uso é muito básico, apenas sendo pegar o objeto do DOM e executar uma função passando oque queremos observar e oque fazer quando ocorrer.
+
+```javascript
+const btn_submit = document.querySelector("#button");
+
+btn_submit.addEventListener("click", (ev) => {
+  console.log(ev.target);
+});
+```
+
+Um adendo é que a função que você passar para executar quando ocorrer o primeiro paramêtro, recebra em seu argumento um objeto chamado evento, que tera todas as informações sobre oque ocorreu, por exemplo: Com quem, em qual lugar da tela, oque etc...
+
+Nota que também vale a pena você ler no [site da mdn](https://developer.mozilla.org/pt-BR/docs/Web/API/EventListener) sobre todos os evento que existem.
+
+Uma coisa que também acontece dentro dessa parte de eventos é _bubbling effect_ que básicamente é o ato de que o efeito que ocorre em um elemento filho sobe até o docuento do DOM, isso quer dizer que você pode colocar um _listener_ no elemento pai e clickar no filho, que automáticamente em algum momento esse evento chegará no pai.
+
+O evento sobe de qualquer maneira a menos que você use uma função presente no objeto evento passado dentro da função `ev.stopPropagation()`.
+
+A propragação pode também ser alterada a ordem através de um terceio valor dentro do `addEventListener` que é uma _flag_ que quando `true` aumenta a prioridade colocando ele em primeira posição de execução.
+
+Esse é um daqueles casos que é muito mais facil de se aprender na prática doque se falando então eu montei um exemplo básico para você brincar e testar tudo que está escrito...
+
+```HTML
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .container {
+      width: 260px;
+      height: 170px;
+      background-color: maroon;
+      padding-top: 40px;
+    }
+
+    .outter {
+      width: 200px;
+      height: 80px;
+      background: orange;
+      margin: 0 auto;
+      padding-top: 35px;
+    }
+
+    #inner {
+      background: purple;
+      width: 100px;
+      height: 50px;
+      margin: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="outter">
+      <div id="inner"></div>
+    </div>
+  </div>
+
+  <script>
+    innerDiv = document.getElementById("inner");
+    innerDiv.addEventListener("click", function (e) {
+      console.log("PURPLE");
+      //e.stopPropagation(); // stops event from bubbling up the DOM
+    })
+
+    outterDiv = document.getElementsByClassName("outter")[0];
+    outterDiv.addEventListener("click", function () {
+      console.log("ORANGE");
+    }, true)
+
+    containerDiv = document.getElementsByClassName("container")[0];
+    containerDiv.addEventListener("click", function () {
+      console.log("RED");
+    })
+  </script>
+</body>
+
+</html>
+```
+
+Ai você vai colocando `true`, trocando o `console.log`, brincando com a ordem aprendendo esse efeito...
+
+Uma coisa que você também deve saber que quando você está utilizando um arquivo Java Script na web e quer que ela funcione em um escopo diferente do global, você pode escrever no começo do arquivo... **NO COMEÇO** a string `"use strict";`, isso fará que todo seu arquivo funcione dentro de um escopo de função
+
+Também existe outro fato sobre o uso de Java Script na Web que é quando você importa um arquivo você pode colocar duas flags:
+
+- **defered** que permite o carregamento do arquivo Java Script junto com o do HTML e CSS e depois da finalização dos 3 ele executa o arquivo JavaScript
+- **async** que permite o carregamento e execução instantanea do arquivo JavaScript junto com HTML e CSS
+
+no caso do normal ele vai carregar quando for chamado dentro do arquivo HTML, então caso não coloque nenhuma _flag_, deixe o JavaScript no final do seu arquivo
+
+**INTERSECTIONOBSERVER - ESTUDAR /./**
 
 # 16. Conclusão e referência
 
