@@ -758,6 +758,19 @@ switch (x) {
 }
 ```
 
+Dentro do `switch` também podemos utilizar um valor default
+
+```javascript
+switch (x) {
+  case 2:
+    console.log(2);
+    break;
+  default:
+    console.log(3);
+}
+```
+Normalmente deiamos o `default` por último e não colocamos o break!
+
 # 9 Funções
 
 Funções são escopos aonde se alojam linhas de códigos que podem ser chamadas pelo nome da função, assim facilitando e reduzindo a repetição de código.
