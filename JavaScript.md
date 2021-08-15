@@ -769,7 +769,7 @@ switch (x) {
     console.log(3);
 }
 ```
-Normalmente deixamos o `default` por último e não colocamos o break!
+Normalmente deixamos o `default` por último com ou sem `break`, pois como ele é o último, não teria problema deixa-lo sem break!
 
 # 9 Funções
 
