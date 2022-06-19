@@ -5,7 +5,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 - 1. [Introdução e Foco](#1-Introdução-e-Foco)
   - 1.1 [Princípios do TypeScript](#11-Princípios-do-TypeScript)
   - 1.2 [Curiosidades Sobre TypeScript](#12-Curiosidades-Sobre-TypeScript)
-- 2. [Type Annotations Conceitos](#1-Type-Annotations-Conceitos)
+- 2. [Type Annotations Conceitos](#2-type-annotations-conceitos)
   - 2.1 [Exemplos de Tipos](#21-Exemplos-de-Tipos)
     - 2.1.1 [Arrays e Tuplas](#211-Arrays-e-Tuplas)
     - 2.1.2 [Objetos](#212-Objetos)
@@ -37,7 +37,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     - 2.6.6 [Classe Abastratas com Dependência e Associação](#266-Classe-Abastratas-com-Dependência-e-Associação)
     - 2.6.7 [Interface](#267-Interface)
     - 2.6.8 [Usando Type Mais Classes](#268-Usando-type-mais-classes)
-  - 2.7 [Mas Para Oque Serve?](#27-Mas-Para-Oque-Serve?)
+  - 2.7 [Mas Para Oque Serve?](#27-Mas-Para-Oque-Serve)
 - 3. [Type Annotations Ferramentas](#3-Type-Annotations-Ferramentas)
   - 3.1 [Type Guard](#31-Type-Guard)
     - 3.1.1 [Validação Utilizando Typeof](#311-Validação-utilizando-typeof)
@@ -64,7 +64,7 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
     - 4.4.7 [Exclude](#447-Exclude)
     - 4.4.8 [Misturando](#448-Misturando)
 - 5. [Decorator](#5-Decorator)
-  - 5.1 [Decorator no TS](#51-DecDecorator-no-TSorator)
+  - 5.1 [Decorator no TS](#51-Decorator-no-TS)
   - 5.2 [Função Fábrica de Decorator](#52-Função-Fábrica-de-Decorator)
   - 5.3 [Decorator de Metodo](#53-Decorator-de-Metodo)
   - 5.4 [Decorator de Parametro](#54-Decorator-de-Parametro)
@@ -73,8 +73,6 @@ Antes de tudo vamos nos organizar, dentro desse texto irei abordar:
 - 6. [NameSpace](#6-NameSpace)
 - 7. [Conclusão e Referência](#7-Conclusão-e-referência)
 
-
-- 2.2 [xxxxx](#12-xxxxx)
 <br></br>
 <br></br>
 <br></br>
@@ -706,7 +704,7 @@ Então básicamente nesse trecho de código temos algumas coisas "novas":
 E nesse código nós também podemos perceber como funciona o paradigma da abstração, pois pegamos duas coisas super complexas (pessoa e empresa) e tranformamos em duas coisas muito simples!
 
 
-#### 2.6.2  Get e Set com Encapsulamento
+#### 2.6.2 Get e Set com Encapsulamento
 
 O encapsulamento entra muito bem quando falamos sobre `getters` e `setters`, pois eles básicamente fazem exatamente oque o encapsulamento faz
 
@@ -1072,7 +1070,7 @@ Para isso temos algumas ferramentas/dicas que podem nos ajudar e irei falar sobr
 
 Antes de irmos para essa validação é importante dizer que temos dois tipos de typeof e vamos abordalos separadamente
 
-#### 3.2.1.1 JS Typeof
+#### 3.1.1.1 JS Typeof
 
 Esse `typeof` é uma palavra reservada pelo JS para falar qual é o tipo de valor que tem dentro de uma variável
 
@@ -1084,7 +1082,7 @@ Esse `typeof` é uma palavra reservada pelo JS para falar qual é o tipo de valo
   }
 ```
 
-#### 3.2.1.2 TS Typeof
+#### 3.1.1.2 TS Typeof
 
 Já este `typeof` é utilizado pelo TS para pegar todas as propriedades de um objeto e jogar dentro de um tipo, afim de facilitar nossa vida como dev
 
